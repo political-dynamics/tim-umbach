@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-11-28T12:58:33+00:00",
-    "dawum_updated_at": "2026-11-27T08:38:23+01:00",
+    "generated_at": "2026-11-29T13:22:39+00:00",
+    "dawum_updated_at": "2026-11-29T11:47:47+01:00",
     "method_version": "1.0",
     "license": {
       "Name": "ODC Open Database License",
@@ -17,12 +17,12 @@
     },
     "candidate_search": {
       "status": "success",
-      "last_attempted_at": "2026-11-22T12:34:42+00:00",
+      "last_attempted_at": "2026-11-29T13:22:34+00:00",
       "requests_used": 4,
-      "last_successful_at": "2026-11-22T12:34:42+00:00",
-      "verified_candidates": 12,
+      "last_successful_at": "2026-11-29T13:22:34+00:00",
+      "verified_candidates": 11,
       "shared_daily_limit": 10,
-      "message": "Brave candidate search: weekly refresh not due; cached evidence used"
+      "message": "Brave candidate search: success (4/7 weekly requests, 11 names verified)"
     },
     "sources": [
       {
@@ -57,214 +57,32 @@
       "head_title": "Chancellor",
       "seat_count": 630,
       "poll_count": 12,
-      "latest_poll": "2026-11-27",
+      "latest_poll": "2026-11-29",
       "poll_only": {
         "parties": [
           {
             "party": "AfD",
             "color": "#4d91c6",
-            "vote": 27.0,
-            "low": 25.3,
-            "high": 28.8,
-            "seats": 196,
+            "vote": 26.9,
+            "low": 25.2,
+            "high": 28.6,
+            "seats": 195,
             "threshold_probability": 100
           },
           {
             "party": "CDU/CSU",
             "color": "#282828",
-            "vote": 19.6,
-            "low": 18.0,
-            "high": 21.3,
-            "seats": 142,
-            "threshold_probability": 100
-          },
-          {
-            "party": "Grüne",
-            "color": "#62a654",
-            "vote": 14.8,
-            "low": 13.4,
-            "high": 16.3,
-            "seats": 107,
-            "threshold_probability": 100
-          },
-          {
-            "party": "SPD",
-            "color": "#d64b4b",
-            "vote": 13.5,
-            "low": 12.2,
-            "high": 14.9,
-            "seats": 98,
-            "threshold_probability": 100
-          },
-          {
-            "party": "Linke",
-            "color": "#a44d8c",
-            "vote": 9.9,
-            "low": 8.5,
-            "high": 11.3,
-            "seats": 71,
-            "threshold_probability": 100
-          },
-          {
-            "party": "Sonstige",
-            "color": "#aaa19b",
-            "vote": 7.2,
-            "low": 5.2,
-            "high": 9.5,
-            "seats": 0,
-            "threshold_probability": 92
-          },
-          {
-            "party": "FDP",
-            "color": "#e9bf35",
-            "vote": 4.4,
-            "low": 3.0,
-            "high": 6.1,
-            "seats": 12,
-            "threshold_probability": 29
-          },
-          {
-            "party": "BSW",
-            "color": "#7d365f",
-            "vote": 3.4,
-            "low": 2.1,
-            "high": 5.0,
-            "seats": 4,
-            "threshold_probability": 10
-          }
-        ],
-        "coalitions": [
-          {
-            "name": "Kenya",
-            "parties": [
-              "CDU/CSU",
-              "SPD",
-              "Grüne"
-            ],
-            "majority_probability": 97,
-            "seat_share": 55.1,
-            "formation_prior": 68,
-            "formation_probability": 65,
-            "party_colors": [
-              "#282828",
-              "#d64b4b",
-              "#62a654"
-            ]
-          },
-          {
-            "name": "Black–red",
-            "parties": [
-              "CDU/CSU",
-              "SPD"
-            ],
-            "majority_probability": 0,
-            "seat_share": 38.1,
-            "formation_prior": 92,
-            "formation_probability": 0,
-            "party_colors": [
-              "#282828",
-              "#d64b4b"
-            ]
-          },
-          {
-            "name": "Black–green",
-            "parties": [
-              "CDU/CSU",
-              "Grüne"
-            ],
-            "majority_probability": 0,
-            "seat_share": 39.6,
-            "formation_prior": 55,
-            "formation_probability": 0,
-            "party_colors": [
-              "#282828",
-              "#62a654"
-            ]
-          },
-          {
-            "name": "Traffic light",
-            "parties": [
-              "SPD",
-              "Grüne",
-              "FDP"
-            ],
-            "majority_probability": 0,
-            "seat_share": 34.5,
-            "formation_prior": 24,
-            "formation_probability": 0,
-            "party_colors": [
-              "#d64b4b",
-              "#62a654",
-              "#e9bf35"
-            ]
-          },
-          {
-            "name": "Red–red–green",
-            "parties": [
-              "SPD",
-              "Linke",
-              "Grüne"
-            ],
-            "majority_probability": 0,
-            "seat_share": 43.9,
-            "formation_prior": 28,
-            "formation_probability": 0,
-            "party_colors": [
-              "#d64b4b",
-              "#a44d8c",
-              "#62a654"
-            ]
-          }
-        ],
-        "candidates": [
-          {
-            "name": "Friedrich Merz",
-            "party": "CDU/CSU",
-            "probability": 65,
-            "color": "#282828",
-            "source_status": "brave_verified",
-            "source_url": "https://www.merkur.de/politik/bundestagswahl-ere754863/",
-            "source_title": "News zur Bundestagswahl 2029: Alle Nachrichten zu Kanzlerkandidaten, Parteien, Wahlprogrammen",
-            "source_checked_at": "2026-11-22T12:34:42+00:00"
-          },
-          {
-            "name": "Franziska Brantner",
-            "party": "Grüne",
-            "probability": 0,
-            "color": "#62a654",
-            "source_status": "curated",
-            "source_url": "",
-            "source_title": "",
-            "source_checked_at": ""
-          }
-        ],
-        "unresolved_probability": 35
-      },
-      "economy": {
-        "parties": [
-          {
-            "party": "AfD",
-            "color": "#4d91c6",
-            "vote": 27.1,
-            "low": 25.3,
-            "high": 28.9,
-            "seats": 196,
-            "threshold_probability": 100
-          },
-          {
-            "party": "CDU/CSU",
-            "color": "#282828",
-            "vote": 20.0,
-            "low": 18.3,
-            "high": 21.7,
+            "vote": 19.8,
+            "low": 18.1,
+            "high": 21.5,
             "seats": 144,
             "threshold_probability": 100
           },
           {
             "party": "Grüne",
             "color": "#62a654",
-            "vote": 14.8,
-            "low": 13.4,
+            "vote": 14.7,
+            "low": 13.3,
             "high": 16.2,
             "seats": 107,
             "threshold_probability": 100
@@ -272,8 +90,8 @@
           {
             "party": "SPD",
             "color": "#d64b4b",
-            "vote": 13.8,
-            "low": 12.4,
+            "vote": 13.7,
+            "low": 12.3,
             "high": 15.2,
             "seats": 99,
             "threshold_probability": 100
@@ -282,37 +100,37 @@
             "party": "Linke",
             "color": "#a44d8c",
             "vote": 9.9,
-            "low": 8.5,
+            "low": 8.6,
             "high": 11.3,
-            "seats": 71,
+            "seats": 72,
             "threshold_probability": 100
           },
           {
             "party": "Sonstige",
             "color": "#aaa19b",
-            "vote": 7.0,
-            "low": 4.8,
-            "high": 9.0,
+            "vote": 7.4,
+            "low": 5.5,
+            "high": 9.4,
             "seats": 0,
-            "threshold_probability": 89
+            "threshold_probability": 96
           },
           {
             "party": "FDP",
             "color": "#e9bf35",
             "vote": 4.2,
-            "low": 2.7,
-            "high": 5.8,
+            "low": 2.8,
+            "high": 5.9,
             "seats": 10,
-            "threshold_probability": 26
+            "threshold_probability": 24
           },
           {
             "party": "BSW",
             "color": "#7d365f",
-            "vote": 3.2,
-            "low": 1.8,
-            "high": 4.7,
-            "seats": 2,
-            "threshold_probability": 6
+            "vote": 3.4,
+            "low": 2.1,
+            "high": 4.9,
+            "seats": 4,
+            "threshold_probability": 9
           }
         ],
         "coalitions": [
@@ -323,8 +141,8 @@
               "SPD",
               "Grüne"
             ],
-            "majority_probability": 99,
-            "seat_share": 55.6,
+            "majority_probability": 98,
+            "seat_share": 55.5,
             "formation_prior": 68,
             "formation_probability": 65,
             "party_colors": [
@@ -340,7 +158,7 @@
               "SPD"
             ],
             "majority_probability": 0,
-            "seat_share": 38.7,
+            "seat_share": 38.6,
             "formation_prior": 92,
             "formation_probability": 0,
             "party_colors": [
@@ -355,7 +173,7 @@
               "Grüne"
             ],
             "majority_probability": 0,
-            "seat_share": 39.9,
+            "seat_share": 39.7,
             "formation_prior": 55,
             "formation_probability": 0,
             "party_colors": [
@@ -371,7 +189,7 @@
               "FDP"
             ],
             "majority_probability": 0,
-            "seat_share": 34.4,
+            "seat_share": 34.3,
             "formation_prior": 24,
             "formation_probability": 0,
             "party_colors": [
@@ -407,7 +225,189 @@
             "source_status": "brave_verified",
             "source_url": "https://www.merkur.de/politik/bundestagswahl-ere754863/",
             "source_title": "News zur Bundestagswahl 2029: Alle Nachrichten zu Kanzlerkandidaten, Parteien, Wahlprogrammen",
-            "source_checked_at": "2026-11-22T12:34:42+00:00"
+            "source_checked_at": "2026-11-29T13:22:34+00:00"
+          },
+          {
+            "name": "Franziska Brantner",
+            "party": "Grüne",
+            "probability": 0,
+            "color": "#62a654",
+            "source_status": "curated",
+            "source_url": "",
+            "source_title": "",
+            "source_checked_at": ""
+          }
+        ],
+        "unresolved_probability": 35
+      },
+      "economy": {
+        "parties": [
+          {
+            "party": "AfD",
+            "color": "#4d91c6",
+            "vote": 26.9,
+            "low": 25.1,
+            "high": 28.8,
+            "seats": 195,
+            "threshold_probability": 100
+          },
+          {
+            "party": "CDU/CSU",
+            "color": "#282828",
+            "vote": 20.1,
+            "low": 18.4,
+            "high": 21.9,
+            "seats": 146,
+            "threshold_probability": 100
+          },
+          {
+            "party": "Grüne",
+            "color": "#62a654",
+            "vote": 14.7,
+            "low": 13.3,
+            "high": 16.1,
+            "seats": 106,
+            "threshold_probability": 100
+          },
+          {
+            "party": "SPD",
+            "color": "#d64b4b",
+            "vote": 13.9,
+            "low": 12.5,
+            "high": 15.4,
+            "seats": 101,
+            "threshold_probability": 100
+          },
+          {
+            "party": "Linke",
+            "color": "#a44d8c",
+            "vote": 9.9,
+            "low": 8.5,
+            "high": 11.2,
+            "seats": 72,
+            "threshold_probability": 100
+          },
+          {
+            "party": "Sonstige",
+            "color": "#aaa19b",
+            "vote": 7.2,
+            "low": 5.2,
+            "high": 9.1,
+            "seats": 0,
+            "threshold_probability": 92
+          },
+          {
+            "party": "FDP",
+            "color": "#e9bf35",
+            "vote": 4.0,
+            "low": 2.5,
+            "high": 5.5,
+            "seats": 8,
+            "threshold_probability": 20
+          },
+          {
+            "party": "BSW",
+            "color": "#7d365f",
+            "vote": 3.2,
+            "low": 1.7,
+            "high": 4.6,
+            "seats": 2,
+            "threshold_probability": 5
+          }
+        ],
+        "coalitions": [
+          {
+            "name": "Kenya",
+            "parties": [
+              "CDU/CSU",
+              "SPD",
+              "Grüne"
+            ],
+            "majority_probability": 99,
+            "seat_share": 56.1,
+            "formation_prior": 68,
+            "formation_probability": 65,
+            "party_colors": [
+              "#282828",
+              "#d64b4b",
+              "#62a654"
+            ]
+          },
+          {
+            "name": "Black–red",
+            "parties": [
+              "CDU/CSU",
+              "SPD"
+            ],
+            "majority_probability": 0,
+            "seat_share": 39.2,
+            "formation_prior": 92,
+            "formation_probability": 0,
+            "party_colors": [
+              "#282828",
+              "#d64b4b"
+            ]
+          },
+          {
+            "name": "Black–green",
+            "parties": [
+              "CDU/CSU",
+              "Grüne"
+            ],
+            "majority_probability": 0,
+            "seat_share": 40.1,
+            "formation_prior": 55,
+            "formation_probability": 0,
+            "party_colors": [
+              "#282828",
+              "#62a654"
+            ]
+          },
+          {
+            "name": "Traffic light",
+            "parties": [
+              "SPD",
+              "Grüne",
+              "FDP"
+            ],
+            "majority_probability": 0,
+            "seat_share": 34.2,
+            "formation_prior": 24,
+            "formation_probability": 0,
+            "party_colors": [
+              "#d64b4b",
+              "#62a654",
+              "#e9bf35"
+            ]
+          },
+          {
+            "name": "Red–red–green",
+            "parties": [
+              "SPD",
+              "Linke",
+              "Grüne"
+            ],
+            "majority_probability": 0,
+            "seat_share": 44.3,
+            "formation_prior": 28,
+            "formation_probability": 0,
+            "party_colors": [
+              "#d64b4b",
+              "#a44d8c",
+              "#62a654"
+            ]
+          }
+        ],
+        "candidates": [
+          {
+            "name": "Friedrich Merz",
+            "party": "CDU/CSU",
+            "probability": 65,
+            "color": "#282828",
+            "source_status": "brave_verified",
+            "source_url": "https://www.merkur.de/politik/bundestagswahl-ere754863/",
+            "source_title": "News zur Bundestagswahl 2029: Alle Nachrichten zu Kanzlerkandidaten, Parteien, Wahlprogrammen",
+            "source_checked_at": "2026-11-29T13:22:34+00:00"
           },
           {
             "name": "Franziska Brantner",
@@ -474,7 +474,7 @@
           {
             "party": "Linke",
             "color": "#a44d8c",
-            "vote": 7.8,
+            "vote": 7.7,
             "low": 6.0,
             "high": 9.7,
             "seats": 17,
@@ -598,9 +598,9 @@
             "probability": 81,
             "color": "#282828",
             "source_status": "brave_verified",
-            "source_url": "https://www.ruhrnachrichten.de/service/landtagswahl-2027-nrw-termine-25-april-ablauf-wahlalter-stimmzettel-briefwahl-parteien-kandidaten-w1264888-2002277751/",
-            "source_title": "Landtagswahl 2027 in NRW: Termine, Wahlalter, Briefwahl, Wahlkreise & mehr",
-            "source_checked_at": "2026-11-22T12:34:42+00:00"
+            "source_url": "https://www.morgenpost.de/politik/article413287403/landtagswahl-nordrhein-westfalen-nrw-2027-aktuelle-umfragen-19-oktober.html",
+            "source_title": "Umfrage NRW aktuell: Wo stehen die Parteien vor der Landtagswahl 2027?",
+            "source_checked_at": "2026-11-29T13:22:34+00:00"
           },
           {
             "name": "Mona Neubaur",
@@ -608,9 +608,9 @@
             "probability": 0,
             "color": "#62a654",
             "source_status": "brave_verified",
-            "source_url": "https://gruene-nrw.de/2026/11/gruene-nrw-waehlen-mona-neubaur-zur-spitzenkandidatin-fuer-die-landtagswahl-2027/",
-            "source_title": "Grüne NRW wählen Mona Neubaur zur Spitzenkandidatin für die Landtagswahl 2027 | GRÜNE NRW",
-            "source_checked_at": "2026-11-22T12:34:42+00:00"
+            "source_url": "https://gruene-nrw.de/2026/10/gruene-nrw-stellen-sich-fuer-die-landtagswahl-auf/",
+            "source_title": "Grüne NRW stellen sich für die Landtagswahl auf | GRÜNE NRW",
+            "source_checked_at": "2026-11-29T13:22:34+00:00"
           }
         ],
         "unresolved_probability": 19
@@ -631,7 +631,7 @@
             "color": "#4d91c6",
             "vote": 18.7,
             "low": 16.6,
-            "high": 20.9,
+            "high": 20.8,
             "seats": 41,
             "threshold_probability": 100
           },
@@ -657,7 +657,7 @@
             "party": "Linke",
             "color": "#a44d8c",
             "vote": 7.6,
-            "low": 5.6,
+            "low": 5.7,
             "high": 9.5,
             "seats": 16,
             "threshold_probability": 96
@@ -697,7 +697,7 @@
               "CDU",
               "Grüne"
             ],
-            "majority_probability": 79,
+            "majority_probability": 80,
             "seat_share": 51.9,
             "formation_prior": 90,
             "formation_probability": 37,
@@ -763,7 +763,7 @@
               "Linke"
             ],
             "majority_probability": 2,
-            "seat_share": 45.5,
+            "seat_share": 45.6,
             "formation_prior": 26,
             "formation_probability": 0,
             "party_colors": [
@@ -780,9 +780,9 @@
             "probability": 83,
             "color": "#282828",
             "source_status": "brave_verified",
-            "source_url": "https://www.ruhrnachrichten.de/service/landtagswahl-2027-nrw-termine-25-april-ablauf-wahlalter-stimmzettel-briefwahl-parteien-kandidaten-w1264888-2002277751/",
-            "source_title": "Landtagswahl 2027 in NRW: Termine, Wahlalter, Briefwahl, Wahlkreise & mehr",
-            "source_checked_at": "2026-11-22T12:34:42+00:00"
+            "source_url": "https://www.morgenpost.de/politik/article413287403/landtagswahl-nordrhein-westfalen-nrw-2027-aktuelle-umfragen-19-oktober.html",
+            "source_title": "Umfrage NRW aktuell: Wo stehen die Parteien vor der Landtagswahl 2027?",
+            "source_checked_at": "2026-11-29T13:22:34+00:00"
           },
           {
             "name": "Mona Neubaur",
@@ -790,9 +790,9 @@
             "probability": 0,
             "color": "#62a654",
             "source_status": "brave_verified",
-            "source_url": "https://gruene-nrw.de/2026/11/gruene-nrw-waehlen-mona-neubaur-zur-spitzenkandidatin-fuer-die-landtagswahl-2027/",
-            "source_title": "Grüne NRW wählen Mona Neubaur zur Spitzenkandidatin für die Landtagswahl 2027 | GRÜNE NRW",
-            "source_checked_at": "2026-11-22T12:34:42+00:00"
+            "source_url": "https://gruene-nrw.de/2026/10/gruene-nrw-stellen-sich-fuer-die-landtagswahl-auf/",
+            "source_title": "Grüne NRW stellen sich für die Landtagswahl auf | GRÜNE NRW",
+            "source_checked_at": "2026-11-29T13:22:34+00:00"
           }
         ],
         "unresolved_probability": 17
@@ -984,7 +984,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.stern.de/politik/deutschland/hamburger-buergerschaftswahl--alle-spitzenkandidaten-im-ueberblick-35510790.html",
             "source_title": "Hamburger Bürgerschaftswahl: Alle Spitzenkandidaten im Überblick | STERN.de",
-            "source_checked_at": "2026-11-22T12:34:42+00:00"
+            "source_checked_at": "2026-11-29T13:22:34+00:00"
           },
           {
             "name": "Katharina Fegebank",
@@ -994,7 +994,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.stern.de/politik/deutschland/hamburger-buergerschaftswahl--alle-spitzenkandidaten-im-ueberblick-35510790.html",
             "source_title": "Hamburger Bürgerschaftswahl: Alle Spitzenkandidaten im Überblick | STERN.de",
-            "source_checked_at": "2026-11-22T12:34:42+00:00"
+            "source_checked_at": "2026-11-29T13:22:34+00:00"
           }
         ],
         "unresolved_probability": 14
@@ -1175,7 +1175,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.stern.de/politik/deutschland/hamburger-buergerschaftswahl--alle-spitzenkandidaten-im-ueberblick-35510790.html",
             "source_title": "Hamburger Bürgerschaftswahl: Alle Spitzenkandidaten im Überblick | STERN.de",
-            "source_checked_at": "2026-11-22T12:34:42+00:00"
+            "source_checked_at": "2026-11-29T13:22:34+00:00"
           },
           {
             "name": "Katharina Fegebank",
@@ -1185,7 +1185,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.stern.de/politik/deutschland/hamburger-buergerschaftswahl--alle-spitzenkandidaten-im-ueberblick-35510790.html",
             "source_title": "Hamburger Bürgerschaftswahl: Alle Spitzenkandidaten im Überblick | STERN.de",
-            "source_checked_at": "2026-11-22T12:34:42+00:00"
+            "source_checked_at": "2026-11-29T13:22:34+00:00"
           }
         ],
         "unresolved_probability": 13

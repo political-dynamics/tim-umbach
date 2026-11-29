@@ -1,8 +1,9 @@
 {
-  "request_date_utc": "2026-11-28",
+  "request_date_utc": "2026-11-29",
   "request_count": 1,
-  "query": "Data Scientist",
-  "status": "error",
-  "updated_at": "2026-11-28T13:00:45+00:00",
-  "error_type": "URLError"
+  "query": "Data Analyst",
+  "status": "success",
+  "updated_at": "2026-11-29T13:24:30+00:00",
+  "listing_count": 14,
+  "accepted_results": 3
 }

@@ -1,11 +1,11 @@
 {
   "meta": {
-    "updated_at": "2026-11-28T12:58:33+00:00",
+    "updated_at": "2026-11-29T13:22:39+00:00",
     "location_count": 20,
     "official_source_count": 19,
     "brave_discovered_count": 0,
     "brave_status": [
-      "No eligible unresolved employer used the Brave fallback"
+      "Brave address discovery found no verified Hamburg address for FREE NOW"
     ],
     "nominatim_policy_url": "https://operations.osmfoundation.org/policies/nominatim/",
     "errors": []
@@ -239,7 +239,7 @@
   },
   "unresolved": {
     "FREE NOW": {
-      "last_attempted_at": "2026-10-29T10:53:09+00:00",
+      "last_attempted_at": "2026-11-29T13:22:39+00:00",
       "status": "Brave address discovery found no verified Hamburg address for FREE NOW"
     },
     "Hermes Germany": {
