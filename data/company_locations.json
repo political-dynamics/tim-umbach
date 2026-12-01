@@ -1,14 +1,16 @@
 {
   "meta": {
-    "updated_at": "2026-11-30T15:25:59+00:00",
+    "updated_at": "2026-12-01T22:37:11+00:00",
     "location_count": 20,
     "official_source_count": 19,
     "brave_discovered_count": 0,
     "brave_status": [
-      "No eligible unresolved employer used the Brave fallback"
+      "Brave address discovery found an official source for Hermes Germany"
     ],
     "nominatim_policy_url": "https://operations.osmfoundation.org/policies/nominatim/",
-    "errors": []
+    "errors": [
+      "Hermes Germany: no Hamburg geocode for Straße 89, 22419 Hamburg, Germany"
+    ]
   },
   "locations": {
     "ABOUT YOU": {
@@ -241,10 +243,6 @@
     "FREE NOW": {
       "last_attempted_at": "2026-11-29T13:22:39+00:00",
       "status": "Brave address discovery found no verified Hamburg address for FREE NOW"
-    },
-    "Hermes Germany": {
-      "last_attempted_at": "2026-10-31T10:23:11+00:00",
-      "status": "Brave address discovery found no verified Hamburg address for Hermes Germany"
     }
   }
 }

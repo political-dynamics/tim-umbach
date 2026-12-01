@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-11-30T15:25:59+00:00",
-    "dawum_updated_at": "2026-11-29T11:47:47+01:00",
+    "generated_at": "2026-12-01T22:37:11+00:00",
+    "dawum_updated_at": "2026-12-01T18:07:56+01:00",
     "method_version": "1.0",
     "license": {
       "Name": "ODC Open Database License",
@@ -57,33 +57,33 @@
       "head_title": "Chancellor",
       "seat_count": 630,
       "poll_count": 12,
-      "latest_poll": "2026-11-29",
+      "latest_poll": "2026-12-01",
       "poll_only": {
         "parties": [
           {
             "party": "AfD",
             "color": "#4d91c6",
-            "vote": 26.9,
-            "low": 25.2,
-            "high": 28.6,
-            "seats": 195,
+            "vote": 26.7,
+            "low": 25.0,
+            "high": 28.5,
+            "seats": 194,
             "threshold_probability": 100
           },
           {
             "party": "CDU/CSU",
             "color": "#282828",
             "vote": 19.8,
-            "low": 18.1,
-            "high": 21.5,
+            "low": 18.2,
+            "high": 21.4,
             "seats": 144,
             "threshold_probability": 100
           },
           {
             "party": "Grüne",
             "color": "#62a654",
-            "vote": 14.7,
+            "vote": 14.8,
             "low": 13.3,
-            "high": 16.2,
+            "high": 16.3,
             "seats": 107,
             "threshold_probability": 100
           },
@@ -91,7 +91,7 @@
             "party": "SPD",
             "color": "#d64b4b",
             "vote": 13.7,
-            "low": 12.3,
+            "low": 12.2,
             "high": 15.2,
             "seats": 99,
             "threshold_probability": 100
@@ -101,7 +101,7 @@
             "color": "#a44d8c",
             "vote": 9.9,
             "low": 8.6,
-            "high": 11.3,
+            "high": 11.4,
             "seats": 72,
             "threshold_probability": 100
           },
@@ -109,19 +109,19 @@
             "party": "Sonstige",
             "color": "#aaa19b",
             "vote": 7.4,
-            "low": 5.5,
-            "high": 9.4,
+            "low": 5.6,
+            "high": 9.5,
             "seats": 0,
             "threshold_probability": 96
           },
           {
             "party": "FDP",
             "color": "#e9bf35",
-            "vote": 4.2,
-            "low": 2.8,
-            "high": 5.9,
+            "vote": 4.3,
+            "low": 2.9,
+            "high": 5.8,
             "seats": 10,
-            "threshold_probability": 24
+            "threshold_probability": 23
           },
           {
             "party": "BSW",
@@ -142,7 +142,7 @@
               "Grüne"
             ],
             "majority_probability": 98,
-            "seat_share": 55.5,
+            "seat_share": 55.6,
             "formation_prior": 68,
             "formation_probability": 65,
             "party_colors": [
@@ -173,7 +173,7 @@
               "Grüne"
             ],
             "majority_probability": 0,
-            "seat_share": 39.7,
+            "seat_share": 39.9,
             "formation_prior": 55,
             "formation_probability": 0,
             "party_colors": [
@@ -189,7 +189,7 @@
               "FDP"
             ],
             "majority_probability": 0,
-            "seat_share": 34.3,
+            "seat_share": 34.4,
             "formation_prior": 24,
             "formation_probability": 0,
             "party_colors": [
@@ -206,7 +206,7 @@
               "Grüne"
             ],
             "majority_probability": 0,
-            "seat_share": 44.1,
+            "seat_share": 44.3,
             "formation_prior": 28,
             "formation_probability": 0,
             "party_colors": [
@@ -245,10 +245,10 @@
           {
             "party": "AfD",
             "color": "#4d91c6",
-            "vote": 26.9,
-            "low": 25.1,
-            "high": 28.8,
-            "seats": 195,
+            "vote": 26.8,
+            "low": 24.9,
+            "high": 28.6,
+            "seats": 194,
             "threshold_probability": 100
           },
           {
@@ -263,17 +263,17 @@
           {
             "party": "Grüne",
             "color": "#62a654",
-            "vote": 14.7,
+            "vote": 14.8,
             "low": 13.3,
-            "high": 16.1,
-            "seats": 106,
+            "high": 16.2,
+            "seats": 107,
             "threshold_probability": 100
           },
           {
             "party": "SPD",
             "color": "#d64b4b",
             "vote": 13.9,
-            "low": 12.5,
+            "low": 12.4,
             "high": 15.4,
             "seats": 101,
             "threshold_probability": 100
@@ -283,24 +283,24 @@
             "color": "#a44d8c",
             "vote": 9.9,
             "low": 8.5,
-            "high": 11.2,
+            "high": 11.3,
             "seats": 72,
             "threshold_probability": 100
           },
           {
             "party": "Sonstige",
             "color": "#aaa19b",
-            "vote": 7.2,
-            "low": 5.2,
-            "high": 9.1,
+            "vote": 7.3,
+            "low": 5.3,
+            "high": 9.2,
             "seats": 0,
-            "threshold_probability": 92
+            "threshold_probability": 93
           },
           {
             "party": "FDP",
             "color": "#e9bf35",
-            "vote": 4.0,
-            "low": 2.5,
+            "vote": 4.1,
+            "low": 2.6,
             "high": 5.5,
             "seats": 8,
             "threshold_probability": 20
@@ -308,7 +308,7 @@
           {
             "party": "BSW",
             "color": "#7d365f",
-            "vote": 3.2,
+            "vote": 3.1,
             "low": 1.7,
             "high": 4.6,
             "seats": 2,
@@ -324,7 +324,7 @@
               "Grüne"
             ],
             "majority_probability": 99,
-            "seat_share": 56.1,
+            "seat_share": 56.2,
             "formation_prior": 68,
             "formation_probability": 65,
             "party_colors": [
@@ -355,7 +355,7 @@
               "Grüne"
             ],
             "majority_probability": 0,
-            "seat_share": 40.1,
+            "seat_share": 40.2,
             "formation_prior": 55,
             "formation_probability": 0,
             "party_colors": [
@@ -371,7 +371,7 @@
               "FDP"
             ],
             "majority_probability": 0,
-            "seat_share": 34.2,
+            "seat_share": 34.3,
             "formation_prior": 24,
             "formation_probability": 0,
             "party_colors": [
@@ -388,7 +388,7 @@
               "Grüne"
             ],
             "majority_probability": 0,
-            "seat_share": 44.3,
+            "seat_share": 44.5,
             "formation_prior": 28,
             "formation_probability": 0,
             "party_colors": [
@@ -440,7 +440,7 @@
             "color": "#282828",
             "vote": 28.6,
             "low": 26.4,
-            "high": 30.8,
+            "high": 30.7,
             "seats": 63,
             "threshold_probability": 100
           },
@@ -448,7 +448,7 @@
             "party": "AfD",
             "color": "#4d91c6",
             "vote": 18.8,
-            "low": 16.7,
+            "low": 16.8,
             "high": 20.9,
             "seats": 41,
             "threshold_probability": 100
@@ -467,7 +467,7 @@
             "color": "#d64b4b",
             "vote": 16.0,
             "low": 14.3,
-            "high": 17.8,
+            "high": 17.7,
             "seats": 35,
             "threshold_probability": 100
           },
@@ -476,9 +476,9 @@
             "color": "#a44d8c",
             "vote": 7.7,
             "low": 6.0,
-            "high": 9.7,
+            "high": 9.6,
             "seats": 17,
-            "threshold_probability": 98
+            "threshold_probability": 99
           },
           {
             "party": "Sonstige",
@@ -515,10 +515,10 @@
               "CDU",
               "Grüne"
             ],
-            "majority_probability": 68,
+            "majority_probability": 69,
             "seat_share": 51.0,
             "formation_prior": 90,
-            "formation_probability": 34,
+            "formation_probability": 35,
             "party_colors": [
               "#282828",
               "#62a654"
@@ -595,7 +595,7 @@
           {
             "name": "Hendrik Wüst",
             "party": "CDU",
-            "probability": 81,
+            "probability": 82,
             "color": "#282828",
             "source_status": "brave_verified",
             "source_url": "https://www.morgenpost.de/politik/article413287403/landtagswahl-nordrhein-westfalen-nrw-2027-aktuelle-umfragen-19-oktober.html",
@@ -613,7 +613,7 @@
             "source_checked_at": "2026-11-29T13:22:34+00:00"
           }
         ],
-        "unresolved_probability": 19
+        "unresolved_probability": 18
       },
       "economy": {
         "parties": [
@@ -622,7 +622,7 @@
             "color": "#282828",
             "vote": 29.0,
             "low": 26.8,
-            "high": 31.3,
+            "high": 31.2,
             "seats": 64,
             "threshold_probability": 100
           },
@@ -630,7 +630,7 @@
             "party": "AfD",
             "color": "#4d91c6",
             "vote": 18.7,
-            "low": 16.6,
+            "low": 16.7,
             "high": 20.8,
             "seats": 41,
             "threshold_probability": 100
@@ -648,7 +648,7 @@
             "party": "SPD",
             "color": "#d64b4b",
             "vote": 16.0,
-            "low": 14.2,
+            "low": 14.3,
             "high": 17.7,
             "seats": 35,
             "threshold_probability": 100
@@ -712,7 +712,7 @@
               "CDU",
               "SPD"
             ],
-            "majority_probability": 64,
+            "majority_probability": 65,
             "seat_share": 50.8,
             "formation_prior": 72,
             "formation_probability": 24,
