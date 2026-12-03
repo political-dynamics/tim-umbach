@@ -1,9 +1,9 @@
 {
-  "request_date_utc": "2026-12-01",
+  "request_date_utc": "2026-12-03",
   "request_count": 1,
-  "query": "Experimentation",
+  "query": "Data Analyst",
   "status": "success",
-  "updated_at": "2026-12-01T22:39:01+00:00",
-  "listing_count": 50,
-  "accepted_results": 4
+  "updated_at": "2026-12-03T03:49:27+00:00",
+  "listing_count": 11,
+  "accepted_results": 2
 }
