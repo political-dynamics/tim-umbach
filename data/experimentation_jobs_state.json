@@ -1,9 +1,9 @@
 {
-  "request_date_utc": "2026-12-03",
+  "request_date_utc": "2026-12-04",
   "request_count": 1,
-  "query": "Data Analyst",
+  "query": "Product Analyst",
   "status": "success",
-  "updated_at": "2026-12-03T03:49:27+00:00",
-  "listing_count": 11,
-  "accepted_results": 2
+  "updated_at": "2026-12-04T05:14:36+00:00",
+  "listing_count": 8,
+  "accepted_results": 1
 }

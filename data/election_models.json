@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-03T03:47:55+00:00",
-    "dawum_updated_at": "2026-12-02T18:37:47+01:00",
+    "generated_at": "2026-12-04T05:12:46+00:00",
+    "dawum_updated_at": "2026-12-03T19:44:10+01:00",
     "method_version": "1.0",
     "license": {
       "Name": "ODC Open Database License",
@@ -57,32 +57,32 @@
       "head_title": "Chancellor",
       "seat_count": 630,
       "poll_count": 12,
-      "latest_poll": "2026-12-01",
+      "latest_poll": "2026-12-03",
       "poll_only": {
         "parties": [
           {
             "party": "AfD",
             "color": "#4d91c6",
-            "vote": 26.7,
-            "low": 25.0,
-            "high": 28.5,
-            "seats": 194,
+            "vote": 26.9,
+            "low": 25.1,
+            "high": 28.7,
+            "seats": 195,
             "threshold_probability": 100
           },
           {
             "party": "CDU/CSU",
             "color": "#282828",
-            "vote": 19.8,
-            "low": 18.2,
-            "high": 21.4,
-            "seats": 144,
+            "vote": 19.7,
+            "low": 18.1,
+            "high": 21.3,
+            "seats": 143,
             "threshold_probability": 100
           },
           {
             "party": "Grüne",
             "color": "#62a654",
-            "vote": 14.8,
-            "low": 13.3,
+            "vote": 14.7,
+            "low": 13.2,
             "high": 16.3,
             "seats": 107,
             "threshold_probability": 100
@@ -90,17 +90,17 @@
           {
             "party": "SPD",
             "color": "#d64b4b",
-            "vote": 13.7,
+            "vote": 13.8,
             "low": 12.2,
-            "high": 15.2,
-            "seats": 99,
+            "high": 15.4,
+            "seats": 100,
             "threshold_probability": 100
           },
           {
             "party": "Linke",
             "color": "#a44d8c",
             "vote": 9.9,
-            "low": 8.6,
+            "low": 8.5,
             "high": 11.4,
             "seats": 72,
             "threshold_probability": 100
@@ -108,17 +108,17 @@
           {
             "party": "Sonstige",
             "color": "#aaa19b",
-            "vote": 7.4,
-            "low": 5.6,
-            "high": 9.5,
+            "vote": 7.3,
+            "low": 5.1,
+            "high": 9.9,
             "seats": 0,
-            "threshold_probability": 96
+            "threshold_probability": 91
           },
           {
             "party": "FDP",
             "color": "#e9bf35",
-            "vote": 4.3,
-            "low": 2.9,
+            "vote": 4.2,
+            "low": 2.8,
             "high": 5.8,
             "seats": 10,
             "threshold_probability": 23
@@ -126,11 +126,11 @@
           {
             "party": "BSW",
             "color": "#7d365f",
-            "vote": 3.4,
-            "low": 2.1,
-            "high": 4.9,
+            "vote": 3.5,
+            "low": 2.2,
+            "high": 5.0,
             "seats": 4,
-            "threshold_probability": 9
+            "threshold_probability": 10
           }
         ],
         "coalitions": [
@@ -142,7 +142,7 @@
               "Grüne"
             ],
             "majority_probability": 98,
-            "seat_share": 55.6,
+            "seat_share": 55.5,
             "formation_prior": 68,
             "formation_probability": 65,
             "party_colors": [
@@ -173,7 +173,7 @@
               "Grüne"
             ],
             "majority_probability": 0,
-            "seat_share": 39.9,
+            "seat_share": 39.6,
             "formation_prior": 55,
             "formation_probability": 0,
             "party_colors": [
@@ -245,62 +245,62 @@
           {
             "party": "AfD",
             "color": "#4d91c6",
-            "vote": 26.8,
-            "low": 24.9,
-            "high": 28.6,
-            "seats": 194,
+            "vote": 26.9,
+            "low": 25.0,
+            "high": 28.9,
+            "seats": 195,
             "threshold_probability": 100
           },
           {
             "party": "CDU/CSU",
             "color": "#282828",
-            "vote": 20.1,
-            "low": 18.4,
-            "high": 21.9,
-            "seats": 146,
+            "vote": 20.0,
+            "low": 18.3,
+            "high": 21.8,
+            "seats": 145,
             "threshold_probability": 100
           },
           {
             "party": "Grüne",
             "color": "#62a654",
-            "vote": 14.8,
-            "low": 13.3,
+            "vote": 14.7,
+            "low": 13.2,
             "high": 16.2,
-            "seats": 107,
+            "seats": 106,
             "threshold_probability": 100
           },
           {
             "party": "SPD",
             "color": "#d64b4b",
-            "vote": 13.9,
+            "vote": 14.0,
             "low": 12.4,
-            "high": 15.4,
-            "seats": 101,
+            "high": 15.7,
+            "seats": 102,
             "threshold_probability": 100
           },
           {
             "party": "Linke",
             "color": "#a44d8c",
             "vote": 9.9,
-            "low": 8.5,
-            "high": 11.3,
+            "low": 8.4,
+            "high": 11.4,
             "seats": 72,
             "threshold_probability": 100
           },
           {
             "party": "Sonstige",
             "color": "#aaa19b",
-            "vote": 7.3,
-            "low": 5.3,
-            "high": 9.2,
+            "vote": 7.1,
+            "low": 4.6,
+            "high": 9.4,
             "seats": 0,
-            "threshold_probability": 93
+            "threshold_probability": 87
           },
           {
             "party": "FDP",
             "color": "#e9bf35",
-            "vote": 4.1,
-            "low": 2.6,
+            "vote": 4.0,
+            "low": 2.5,
             "high": 5.5,
             "seats": 8,
             "threshold_probability": 20
@@ -308,11 +308,11 @@
           {
             "party": "BSW",
             "color": "#7d365f",
-            "vote": 3.1,
-            "low": 1.7,
-            "high": 4.6,
+            "vote": 3.3,
+            "low": 1.8,
+            "high": 4.7,
             "seats": 2,
-            "threshold_probability": 5
+            "threshold_probability": 6
           }
         ],
         "coalitions": [
@@ -324,7 +324,7 @@
               "Grüne"
             ],
             "majority_probability": 99,
-            "seat_share": 56.2,
+            "seat_share": 56.1,
             "formation_prior": 68,
             "formation_probability": 65,
             "party_colors": [
@@ -355,7 +355,7 @@
               "Grüne"
             ],
             "majority_probability": 0,
-            "seat_share": 40.2,
+            "seat_share": 39.9,
             "formation_prior": 55,
             "formation_probability": 0,
             "party_colors": [
@@ -388,7 +388,7 @@
               "Grüne"
             ],
             "majority_probability": 0,
-            "seat_share": 44.5,
+            "seat_share": 44.4,
             "formation_prior": 28,
             "formation_probability": 0,
             "party_colors": [
@@ -564,7 +564,7 @@
               "FDP"
             ],
             "majority_probability": 0,
-            "seat_share": 37.5,
+            "seat_share": 37.4,
             "formation_prior": 40,
             "formation_probability": 0,
             "party_colors": [
@@ -621,7 +621,7 @@
             "party": "CDU",
             "color": "#282828",
             "vote": 29.0,
-            "low": 26.8,
+            "low": 26.9,
             "high": 31.2,
             "seats": 64,
             "threshold_probability": 100
@@ -631,7 +631,7 @@
             "color": "#4d91c6",
             "vote": 18.7,
             "low": 16.7,
-            "high": 20.8,
+            "high": 20.7,
             "seats": 41,
             "threshold_probability": 100
           },
@@ -658,7 +658,7 @@
             "color": "#a44d8c",
             "vote": 7.6,
             "low": 5.7,
-            "high": 9.5,
+            "high": 9.4,
             "seats": 16,
             "threshold_probability": 97
           },
@@ -796,6 +796,385 @@
           }
         ],
         "unresolved_probability": 17
+      }
+    },
+    "schleswig-holstein": {
+      "slug": "schleswig-holstein",
+      "label": "Schleswig-Holstein",
+      "election_label": "Landtag election",
+      "election_date": "2027",
+      "election_date_iso": "2027-12-31",
+      "head_title": "Minister-President",
+      "seat_count": 69,
+      "poll_count": 1,
+      "latest_poll": "2026-12-03",
+      "poll_only": {
+        "parties": [
+          {
+            "party": "CDU",
+            "color": "#282828",
+            "vote": 32.8,
+            "low": 31.2,
+            "high": 34.4,
+            "seats": 25,
+            "threshold_probability": 100
+          },
+          {
+            "party": "Grüne",
+            "color": "#62a654",
+            "vote": 18.9,
+            "low": 17.5,
+            "high": 20.3,
+            "seats": 14,
+            "threshold_probability": 100
+          },
+          {
+            "party": "AfD",
+            "color": "#4d91c6",
+            "vote": 15.9,
+            "low": 14.6,
+            "high": 17.3,
+            "seats": 12,
+            "threshold_probability": 100
+          },
+          {
+            "party": "SPD",
+            "color": "#d64b4b",
+            "vote": 13.0,
+            "low": 11.6,
+            "high": 14.4,
+            "seats": 10,
+            "threshold_probability": 100
+          },
+          {
+            "party": "SSW",
+            "color": "#3f74a8",
+            "vote": 6.1,
+            "low": 4.7,
+            "high": 7.5,
+            "seats": 5,
+            "threshold_probability": 83
+          },
+          {
+            "party": "Linke",
+            "color": "#a44d8c",
+            "vote": 5.1,
+            "low": 3.7,
+            "high": 6.6,
+            "seats": 2,
+            "threshold_probability": 49
+          },
+          {
+            "party": "FDP",
+            "color": "#e9bf35",
+            "vote": 4.1,
+            "low": 2.8,
+            "high": 5.6,
+            "seats": 1,
+            "threshold_probability": 20
+          },
+          {
+            "party": "Sonstige",
+            "color": "#aaa19b",
+            "vote": 4.1,
+            "low": 2.8,
+            "high": 5.7,
+            "seats": 0,
+            "threshold_probability": 21
+          }
+        ],
+        "coalitions": [
+          {
+            "name": "Black–green",
+            "parties": [
+              "CDU",
+              "Grüne"
+            ],
+            "majority_probability": 100,
+            "seat_share": 57.1,
+            "formation_prior": 91,
+            "formation_probability": 38,
+            "party_colors": [
+              "#282828",
+              "#62a654"
+            ]
+          },
+          {
+            "name": "Jamaica",
+            "parties": [
+              "CDU",
+              "Grüne",
+              "FDP"
+            ],
+            "majority_probability": 100,
+            "seat_share": 58.3,
+            "formation_prior": 58,
+            "formation_probability": 22,
+            "party_colors": [
+              "#282828",
+              "#62a654",
+              "#e9bf35"
+            ]
+          },
+          {
+            "name": "Black–red",
+            "parties": [
+              "CDU",
+              "SPD"
+            ],
+            "majority_probability": 55,
+            "seat_share": 50.5,
+            "formation_prior": 67,
+            "formation_probability": 16,
+            "party_colors": [
+              "#282828",
+              "#d64b4b"
+            ]
+          },
+          {
+            "name": "Black–red–yellow",
+            "parties": [
+              "CDU",
+              "SPD",
+              "FDP"
+            ],
+            "majority_probability": 71,
+            "seat_share": 51.7,
+            "formation_prior": 43,
+            "formation_probability": 12,
+            "party_colors": [
+              "#282828",
+              "#d64b4b",
+              "#e9bf35"
+            ]
+          },
+          {
+            "name": "Traffic light + SSW",
+            "parties": [
+              "SPD",
+              "Grüne",
+              "FDP",
+              "SSW"
+            ],
+            "majority_probability": 0,
+            "seat_share": 43.1,
+            "formation_prior": 30,
+            "formation_probability": 0,
+            "party_colors": [
+              "#d64b4b",
+              "#62a654",
+              "#e9bf35",
+              "#3f74a8"
+            ]
+          }
+        ],
+        "candidates": [
+          {
+            "name": "Daniel Günther",
+            "party": "CDU",
+            "probability": 88,
+            "color": "#282828",
+            "source_status": "brave_verified",
+            "source_url": "https://www.welt.de/politik/deutschland/article6af87ab39849eea0701e2d64/schleswig-holstein-guenther-will-cdu-bei-wahl-2027-wieder-ueber-40-prozent-fuehren.html",
+            "source_title": "Schleswig-Holstein: Günther will CDU bei Wahl 2027 wieder über 40 Prozent führen - WELT",
+            "source_checked_at": "2026-11-29T13:22:34+00:00"
+          },
+          {
+            "name": "Lasse Petersdotter",
+            "party": "Grüne",
+            "probability": 0,
+            "color": "#62a654",
+            "source_status": "brave_verified",
+            "source_url": "https://taz.de/Landtagswahl-Schleswig-Holstein-2027-Aminata-Toure-laeutet-Wahlkampf-ein/!6182248/",
+            "source_title": "Landtagswahl Schleswig-Holstein 2027: Aminata Touré läutet Wahlkampf ein | taz.de",
+            "source_checked_at": "2026-11-22T12:34:42+00:00"
+          }
+        ],
+        "unresolved_probability": 12
+      },
+      "economy": {
+        "parties": [
+          {
+            "party": "CDU",
+            "color": "#282828",
+            "vote": 33.3,
+            "low": 31.5,
+            "high": 35.2,
+            "seats": 25,
+            "threshold_probability": 100
+          },
+          {
+            "party": "Grüne",
+            "color": "#62a654",
+            "vote": 19.2,
+            "low": 17.7,
+            "high": 20.6,
+            "seats": 15,
+            "threshold_probability": 100
+          },
+          {
+            "party": "AfD",
+            "color": "#4d91c6",
+            "vote": 15.9,
+            "low": 14.5,
+            "high": 17.3,
+            "seats": 12,
+            "threshold_probability": 100
+          },
+          {
+            "party": "SPD",
+            "color": "#d64b4b",
+            "vote": 12.9,
+            "low": 11.5,
+            "high": 14.3,
+            "seats": 10,
+            "threshold_probability": 100
+          },
+          {
+            "party": "SSW",
+            "color": "#3f74a8",
+            "vote": 5.9,
+            "low": 4.5,
+            "high": 7.3,
+            "seats": 4,
+            "threshold_probability": 79
+          },
+          {
+            "party": "Linke",
+            "color": "#a44d8c",
+            "vote": 4.9,
+            "low": 3.5,
+            "high": 6.4,
+            "seats": 2,
+            "threshold_probability": 48
+          },
+          {
+            "party": "Sonstige",
+            "color": "#aaa19b",
+            "vote": 4.0,
+            "low": 2.5,
+            "high": 5.4,
+            "seats": 0,
+            "threshold_probability": 18
+          },
+          {
+            "party": "FDP",
+            "color": "#e9bf35",
+            "vote": 3.9,
+            "low": 2.5,
+            "high": 5.4,
+            "seats": 1,
+            "threshold_probability": 18
+          }
+        ],
+        "coalitions": [
+          {
+            "name": "Black–green",
+            "parties": [
+              "CDU",
+              "Grüne"
+            ],
+            "majority_probability": 100,
+            "seat_share": 57.8,
+            "formation_prior": 91,
+            "formation_probability": 37,
+            "party_colors": [
+              "#282828",
+              "#62a654"
+            ]
+          },
+          {
+            "name": "Jamaica",
+            "parties": [
+              "CDU",
+              "Grüne",
+              "FDP"
+            ],
+            "majority_probability": 100,
+            "seat_share": 58.8,
+            "formation_prior": 58,
+            "formation_probability": 21,
+            "party_colors": [
+              "#282828",
+              "#62a654",
+              "#e9bf35"
+            ]
+          },
+          {
+            "name": "Black–red",
+            "parties": [
+              "CDU",
+              "SPD"
+            ],
+            "majority_probability": 61,
+            "seat_share": 50.9,
+            "formation_prior": 67,
+            "formation_probability": 17,
+            "party_colors": [
+              "#282828",
+              "#d64b4b"
+            ]
+          },
+          {
+            "name": "Black–red–yellow",
+            "parties": [
+              "CDU",
+              "SPD",
+              "FDP"
+            ],
+            "majority_probability": 75,
+            "seat_share": 51.9,
+            "formation_prior": 43,
+            "formation_probability": 12,
+            "party_colors": [
+              "#282828",
+              "#d64b4b",
+              "#e9bf35"
+            ]
+          },
+          {
+            "name": "Traffic light + SSW",
+            "parties": [
+              "SPD",
+              "Grüne",
+              "FDP",
+              "SSW"
+            ],
+            "majority_probability": 0,
+            "seat_share": 42.8,
+            "formation_prior": 30,
+            "formation_probability": 0,
+            "party_colors": [
+              "#d64b4b",
+              "#62a654",
+              "#e9bf35",
+              "#3f74a8"
+            ]
+          }
+        ],
+        "candidates": [
+          {
+            "name": "Daniel Günther",
+            "party": "CDU",
+            "probability": 87,
+            "color": "#282828",
+            "source_status": "brave_verified",
+            "source_url": "https://www.welt.de/politik/deutschland/article6af87ab39849eea0701e2d64/schleswig-holstein-guenther-will-cdu-bei-wahl-2027-wieder-ueber-40-prozent-fuehren.html",
+            "source_title": "Schleswig-Holstein: Günther will CDU bei Wahl 2027 wieder über 40 Prozent führen - WELT",
+            "source_checked_at": "2026-11-29T13:22:34+00:00"
+          },
+          {
+            "name": "Lasse Petersdotter",
+            "party": "Grüne",
+            "probability": 0,
+            "color": "#62a654",
+            "source_status": "brave_verified",
+            "source_url": "https://taz.de/Landtagswahl-Schleswig-Holstein-2027-Aminata-Toure-laeutet-Wahlkampf-ein/!6182248/",
+            "source_title": "Landtagswahl Schleswig-Holstein 2027: Aminata Touré läutet Wahlkampf ein | taz.de",
+            "source_checked_at": "2026-11-22T12:34:42+00:00"
+          }
+        ],
+        "unresolved_probability": 13
       }
     },
     "hamburg": {
