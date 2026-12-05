@@ -1,12 +1,12 @@
 {
   "meta": {
-    "generated_at": "2026-12-04T05:14:43+00:00",
+    "generated_at": "2026-12-05T13:20:56+00:00",
     "mode": "daily live refresh + rolling fallback",
-    "job_count": 28,
+    "job_count": 32,
     "archived_job_count": 28,
     "location": "Hamburg",
-    "employer_office_mapped_job_count": 18,
-    "city_area_mapped_job_count": 3,
+    "employer_office_mapped_job_count": 19,
+    "city_area_mapped_job_count": 4,
     "salary_benchmark": "Bundesagentur für Arbeit Entgeltatlas 2025",
     "salary_benchmark_url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/129987?alter=3&region=5",
     "salary_benchmark_annual_eur": 77184,
@@ -20,7 +20,7 @@
     "market_salary_reference_source": "Entgeltatlas 2025 annualised median floor",
     "preference_excluded_count": 8,
     "brave_search_status": "Brave daily budget: success (10/10 requests used, 2 accepted)",
-    "experimentation_jobs_status": "Experimentation Jobs refresh: success (1 accepted)",
+    "experimentation_jobs_status": "Experimentation Jobs refresh: success (8 accepted)",
     "ba_jobs_status": "BA API refresh: error (0 detailed)",
     "errors": [
       "applike group: PermissionError: robots.txt does not allow collection: https://applike-group.com/jobs/"
@@ -223,9 +223,9 @@
       "date_posted": "2026-11-13",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-03",
-      "experimentation_query_date": "2026-12-03",
-      "last_seen": "2026-12-03",
+      "freshness": "Experimentation Jobs refresh 2026-12-05",
+      "experimentation_query_date": "2026-12-05",
+      "last_seen": "2026-12-05",
       "id": "68b07250813f",
       "application_deadline": "",
       "work_mode_fit": "fit",
@@ -267,9 +267,9 @@
       "date_posted": "2026-11-09",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-04",
-      "experimentation_query_date": "2026-12-04",
-      "last_seen": "2026-12-04",
+      "freshness": "Experimentation Jobs refresh 2026-12-05",
+      "experimentation_query_date": "2026-12-05",
+      "last_seen": "2026-12-05",
       "id": "0467258972f0",
       "application_deadline": "",
       "work_mode_fit": "fit",
@@ -381,7 +381,7 @@
       "discovery_source": "Brave Search API — daily request budget",
       "freshness": "Brave query 2026-11-06",
       "brave_query_date": "2026-11-06",
-      "last_seen": "2026-12-04",
+      "last_seen": "2026-12-05",
       "confirmed_by": "Brave Search API",
       "id": "824575981a81",
       "application_deadline": "",
@@ -464,7 +464,7 @@
       "discovery_source": "Brave Search API — daily request budget",
       "freshness": "Brave query 2026-08-17",
       "brave_query_date": "2026-08-17",
-      "last_seen": "2026-12-04",
+      "last_seen": "2026-12-05",
       "confirmed_by": "Brave Search API",
       "id": "3b8196ff9a6c",
       "application_deadline": "",
@@ -605,6 +605,84 @@
       "salary_confidence": "medium"
     },
     {
+      "title": "Data Analyst – Marketing Data Analytics",
+      "company": "ABOUT YOU",
+      "location": "Hamburg, Germany",
+      "work_mode": "Hybrid",
+      "level": "experienced",
+      "url": "https://experimentationjobs.com/job/about-you-data-analyst-marketing-data-analytics-hamburg-germany/",
+      "date_posted": "2026-12-04",
+      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Experimentation Jobs refresh 2026-12-05",
+      "experimentation_query_date": "2026-12-05",
+      "last_seen": "2026-12-05",
+      "id": "c6c7b4d269db",
+      "application_deadline": "",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 54,
+      "matched_skills": [
+        "Experimentation"
+      ],
+      "fit_reasons": [
+        "Role alignment: Senior Data Analyst",
+        "Skill overlap: Experimentation",
+        "Hamburg location"
+      ],
+      "skill_gaps": [],
+      "salary_min": 69000,
+      "salary_mid": 77000,
+      "salary_max": 85000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_confidence": "medium",
+      "map": {
+        "latitude": 53.549264,
+        "longitude": 9.995625,
+        "label": "ABOUT YOU · Hamburg office",
+        "precision": "verified employer office",
+        "address": "Domstraße 10, 20095 Hamburg, Germany",
+        "source_url": "https://corporate.aboutyou.de/en/legal-notice",
+        "osm_url": "https://www.openstreetmap.org/way/45851583",
+        "location_note": "Employer office reference; the vacancy may use another worksite."
+      }
+    },
+    {
+      "title": "Senior CRO & Funnel Marketing Manager",
+      "company": "Evolve Digital",
+      "location": "Germany (Remote)",
+      "work_mode": "Remote",
+      "level": "manager",
+      "url": "https://experimentationjobs.com/job/evolve-digital-senior-cro-and-funnel-marketing-manager-germany-remote/",
+      "date_posted": "2026-12-04",
+      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Experimentation Jobs refresh 2026-12-05",
+      "experimentation_query_date": "2026-12-05",
+      "last_seen": "2026-12-05",
+      "id": "2899156cf0d3",
+      "application_deadline": "",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Remote eligibility appears compatible with Hamburg",
+      "match_score": 48,
+      "matched_skills": [
+        "Experimentation",
+        "Product analytics"
+      ],
+      "fit_reasons": [
+        "Role alignment: Senior Data Analyst",
+        "Skill overlap: Experimentation, Product analytics"
+      ],
+      "skill_gaps": [],
+      "salary_min": 75000,
+      "salary_mid": 83000,
+      "salary_max": 91000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_confidence": "low"
+    },
+    {
       "title": "(Senior) CRO & Personalization-Consultant",
       "company": "Reply",
       "location": "Berlin, München or Hamburg, Germany",
@@ -741,9 +819,9 @@
       "date_posted": "2026-11-10",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-01",
-      "experimentation_query_date": "2026-12-01",
-      "last_seen": "2026-12-01",
+      "freshness": "Experimentation Jobs refresh 2026-12-05",
+      "experimentation_query_date": "2026-12-05",
+      "last_seen": "2026-12-05",
       "id": "3265de043115",
       "application_deadline": "",
       "work_mode_fit": "fit",
@@ -763,6 +841,47 @@
       "salary_currency": "EUR",
       "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
       "salary_confidence": "low"
+    },
+    {
+      "title": "CRO Manager – E-Commerce I Offer & Funnel",
+      "company": "Edubini",
+      "location": "Hamburg, Germany",
+      "work_mode": "Hybrid",
+      "level": "manager",
+      "url": "https://experimentationjobs.com/job/edubini-cro-manager-e-commerce-i-offer-and-funnel-hamburg-germany/",
+      "date_posted": "2026-12-04",
+      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Experimentation Jobs refresh 2026-12-05",
+      "experimentation_query_date": "2026-12-05",
+      "last_seen": "2026-12-05",
+      "id": "9e5444300ab2",
+      "application_deadline": "",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 43,
+      "matched_skills": [
+        "Experimentation",
+        "Product analytics",
+        "E-commerce"
+      ],
+      "fit_reasons": [
+        "Skill overlap: Experimentation, Product analytics, E-commerce",
+        "Hamburg location"
+      ],
+      "skill_gaps": [],
+      "salary_min": 75000,
+      "salary_mid": 83000,
+      "salary_max": 91000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_confidence": "low",
+      "map": {
+        "latitude": 53.55029,
+        "longitude": 9.99446,
+        "label": "Hamburg",
+        "precision": "city area"
+      }
     },
     {
       "title": "E-Commerce Consultant / CRO & Datenanalyst:in (m/w/d)",
@@ -1003,9 +1122,9 @@
       "date_posted": "2026-11-09",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-01",
-      "experimentation_query_date": "2026-12-01",
-      "last_seen": "2026-12-01",
+      "freshness": "Experimentation Jobs refresh 2026-12-05",
+      "experimentation_query_date": "2026-12-05",
+      "last_seen": "2026-12-05",
       "id": "a21171802bb1",
       "application_deadline": "",
       "work_mode_fit": "fit",
@@ -1031,6 +1150,38 @@
         "label": "Hamburg",
         "precision": "city area"
       }
+    },
+    {
+      "title": "Junior CRO & Shop-Konzeption Berater",
+      "company": "Evolve Digital",
+      "location": "Germany (Remote)",
+      "work_mode": "Remote",
+      "level": "junior",
+      "url": "https://experimentationjobs.com/job/evolve-digital-junior-cro-and-shop-konzeption-berater-germany-remote/",
+      "date_posted": "2026-12-04",
+      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Experimentation Jobs refresh 2026-12-05",
+      "experimentation_query_date": "2026-12-05",
+      "last_seen": "2026-12-05",
+      "id": "b5f42851b08e",
+      "application_deadline": "",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Remote eligibility appears compatible with Hamburg",
+      "match_score": 27,
+      "matched_skills": [
+        "Experimentation"
+      ],
+      "fit_reasons": [
+        "Skill overlap: Experimentation"
+      ],
+      "skill_gaps": [],
+      "salary_min": 48000,
+      "salary_mid": 53000,
+      "salary_max": 58000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_confidence": "low"
     },
     {
       "title": "Global Brand Health Consultant - Consumer Insights (all genders)",
@@ -1213,7 +1364,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-04"
+      "archived_at": "2026-12-05"
     },
     {
       "title": "Senior Business Analyst",
@@ -1261,7 +1412,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-04"
+      "archived_at": "2026-12-05"
     },
     {
       "title": "ESG Data & AI Manager (m/w/d)",
@@ -1309,7 +1460,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-04"
+      "archived_at": "2026-12-05"
     },
     {
       "title": "HR Manager Data Analytics and Systems (m/w/d)",
@@ -1355,7 +1506,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-04"
+      "archived_at": "2026-12-05"
     },
     {
       "title": "(Junior) Business Intelligence Developer – Data Warehouse (m/f/d)",
@@ -1403,7 +1554,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-04"
+      "archived_at": "2026-12-05"
     },
     {
       "title": "Senior Analytics Business Partner (m/w/d)",
@@ -1448,7 +1599,7 @@
         "location_note": "Selected Hamburg office from a Publicis Groupe agency; the vacancy may use another group worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-04"
+      "archived_at": "2026-12-05"
     },
     {
       "title": "Media Technology & Data Strategy Lead (all genders)",
@@ -1495,7 +1646,7 @@
         "location_note": "Selected Hamburg office from a Publicis Groupe agency; the vacancy may use another group worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-04"
+      "archived_at": "2026-12-05"
     },
     {
       "title": "Werkstudent Data, Analytics & AI (m/w/d)",
@@ -1540,7 +1691,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-04"
+      "archived_at": "2026-12-05"
     },
     {
       "title": "Global Category Merchandise Manager (f/m/d)",
@@ -1584,7 +1735,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-04"
+      "archived_at": "2026-12-05"
     },
     {
       "title": "Werkstudent Change Management & Transformation | Data & AI (w/m/d)",
@@ -1626,7 +1777,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-04"
+      "archived_at": "2026-12-05"
     },
     {
       "title": "Business Analyst – Digitales Marketing (m/w/d)",
@@ -1675,7 +1826,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-04"
+      "archived_at": "2026-12-05"
     },
     {
       "title": "(Senior) Digital Analytics Specialist (w/m/d)",

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-04T05:12:46+00:00",
-    "dawum_updated_at": "2026-12-03T19:44:10+01:00",
+    "generated_at": "2026-12-05T13:19:00+00:00",
+    "dawum_updated_at": "2026-12-05T10:26:33+01:00",
     "method_version": "1.0",
     "license": {
       "Name": "ODC Open Database License",
@@ -448,7 +448,7 @@
             "party": "AfD",
             "color": "#4d91c6",
             "vote": 18.8,
-            "low": 16.8,
+            "low": 16.9,
             "high": 20.8,
             "seats": 41,
             "threshold_probability": 100
@@ -476,7 +476,7 @@
             "color": "#a44d8c",
             "vote": 7.7,
             "low": 6.0,
-            "high": 9.6,
+            "high": 9.5,
             "seats": 17,
             "threshold_probability": 99
           },
@@ -547,7 +547,7 @@
               "CDU",
               "SPD"
             ],
-            "majority_probability": 57,
+            "majority_probability": 58,
             "seat_share": 50.3,
             "formation_prior": 72,
             "formation_probability": 23,
@@ -580,7 +580,7 @@
               "Grüne",
               "Linke"
             ],
-            "majority_probability": 2,
+            "majority_probability": 1,
             "seat_share": 45.5,
             "formation_prior": 26,
             "formation_probability": 0,
@@ -630,7 +630,7 @@
             "party": "AfD",
             "color": "#4d91c6",
             "vote": 18.7,
-            "low": 16.7,
+            "low": 16.8,
             "high": 20.7,
             "seats": 41,
             "threshold_probability": 100
@@ -649,7 +649,7 @@
             "color": "#d64b4b",
             "vote": 16.0,
             "low": 14.3,
-            "high": 17.7,
+            "high": 17.6,
             "seats": 35,
             "threshold_probability": 100
           },
@@ -657,7 +657,7 @@
             "party": "Linke",
             "color": "#a44d8c",
             "vote": 7.6,
-            "low": 5.7,
+            "low": 5.8,
             "high": 9.4,
             "seats": 16,
             "threshold_probability": 97
@@ -697,7 +697,7 @@
               "CDU",
               "Grüne"
             ],
-            "majority_probability": 80,
+            "majority_probability": 81,
             "seat_share": 51.8,
             "formation_prior": 90,
             "formation_probability": 37,
@@ -762,7 +762,7 @@
               "Grüne",
               "Linke"
             ],
-            "majority_probability": 2,
+            "majority_probability": 1,
             "seat_share": 45.6,
             "formation_prior": 26,
             "formation_probability": 0,
