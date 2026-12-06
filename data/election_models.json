@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-05T13:19:00+00:00",
+    "generated_at": "2026-12-06T13:29:11+00:00",
     "dawum_updated_at": "2026-12-05T10:26:33+01:00",
     "method_version": "1.0",
     "license": {
@@ -17,12 +17,12 @@
     },
     "candidate_search": {
       "status": "success",
-      "last_attempted_at": "2026-11-29T13:22:34+00:00",
+      "last_attempted_at": "2026-12-06T13:29:06+00:00",
       "requests_used": 4,
-      "last_successful_at": "2026-11-29T13:22:34+00:00",
-      "verified_candidates": 11,
+      "last_successful_at": "2026-12-06T13:29:06+00:00",
+      "verified_candidates": 12,
       "shared_daily_limit": 10,
-      "message": "Brave candidate search: weekly refresh not due; cached evidence used"
+      "message": "Brave candidate search: success (4/7 weekly requests, 12 names verified)"
     },
     "sources": [
       {
@@ -223,9 +223,9 @@
             "probability": 65,
             "color": "#282828",
             "source_status": "brave_verified",
-            "source_url": "https://www.merkur.de/politik/bundestagswahl-ere754863/",
-            "source_title": "News zur Bundestagswahl 2029: Alle Nachrichten zu Kanzlerkandidaten, Parteien, Wahlprogrammen",
-            "source_checked_at": "2026-11-29T13:22:34+00:00"
+            "source_url": "https://simple.wikipedia.org/wiki/2029_German_federal_election",
+            "source_title": "2029 German federal election - Simple English Wikipedia, the free encyclopedia",
+            "source_checked_at": "2026-12-06T13:29:06+00:00"
           },
           {
             "name": "Franziska Brantner",
@@ -405,9 +405,9 @@
             "probability": 65,
             "color": "#282828",
             "source_status": "brave_verified",
-            "source_url": "https://www.merkur.de/politik/bundestagswahl-ere754863/",
-            "source_title": "News zur Bundestagswahl 2029: Alle Nachrichten zu Kanzlerkandidaten, Parteien, Wahlprogrammen",
-            "source_checked_at": "2026-11-29T13:22:34+00:00"
+            "source_url": "https://simple.wikipedia.org/wiki/2029_German_federal_election",
+            "source_title": "2029 German federal election - Simple English Wikipedia, the free encyclopedia",
+            "source_checked_at": "2026-12-06T13:29:06+00:00"
           },
           {
             "name": "Franziska Brantner",
@@ -600,7 +600,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.morgenpost.de/politik/article413287403/landtagswahl-nordrhein-westfalen-nrw-2027-aktuelle-umfragen-19-oktober.html",
             "source_title": "Umfrage NRW aktuell: Wo stehen die Parteien vor der Landtagswahl 2027?",
-            "source_checked_at": "2026-11-29T13:22:34+00:00"
+            "source_checked_at": "2026-12-06T13:29:06+00:00"
           },
           {
             "name": "Mona Neubaur",
@@ -610,7 +610,7 @@
             "source_status": "brave_verified",
             "source_url": "https://gruene-nrw.de/2026/10/gruene-nrw-stellen-sich-fuer-die-landtagswahl-auf/",
             "source_title": "Grüne NRW stellen sich für die Landtagswahl auf | GRÜNE NRW",
-            "source_checked_at": "2026-11-29T13:22:34+00:00"
+            "source_checked_at": "2026-12-06T13:29:06+00:00"
           }
         ],
         "unresolved_probability": 18
@@ -782,7 +782,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.morgenpost.de/politik/article413287403/landtagswahl-nordrhein-westfalen-nrw-2027-aktuelle-umfragen-19-oktober.html",
             "source_title": "Umfrage NRW aktuell: Wo stehen die Parteien vor der Landtagswahl 2027?",
-            "source_checked_at": "2026-11-29T13:22:34+00:00"
+            "source_checked_at": "2026-12-06T13:29:06+00:00"
           },
           {
             "name": "Mona Neubaur",
@@ -792,7 +792,7 @@
             "source_status": "brave_verified",
             "source_url": "https://gruene-nrw.de/2026/10/gruene-nrw-stellen-sich-fuer-die-landtagswahl-auf/",
             "source_title": "Grüne NRW stellen sich für die Landtagswahl auf | GRÜNE NRW",
-            "source_checked_at": "2026-11-29T13:22:34+00:00"
+            "source_checked_at": "2026-12-06T13:29:06+00:00"
           }
         ],
         "unresolved_probability": 17
@@ -977,7 +977,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.welt.de/politik/deutschland/article6af87ab39849eea0701e2d64/schleswig-holstein-guenther-will-cdu-bei-wahl-2027-wieder-ueber-40-prozent-fuehren.html",
             "source_title": "Schleswig-Holstein: Günther will CDU bei Wahl 2027 wieder über 40 Prozent führen - WELT",
-            "source_checked_at": "2026-11-29T13:22:34+00:00"
+            "source_checked_at": "2026-12-06T13:29:06+00:00"
           },
           {
             "name": "Lasse Petersdotter",
@@ -1161,7 +1161,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.welt.de/politik/deutschland/article6af87ab39849eea0701e2d64/schleswig-holstein-guenther-will-cdu-bei-wahl-2027-wieder-ueber-40-prozent-fuehren.html",
             "source_title": "Schleswig-Holstein: Günther will CDU bei Wahl 2027 wieder über 40 Prozent führen - WELT",
-            "source_checked_at": "2026-11-29T13:22:34+00:00"
+            "source_checked_at": "2026-12-06T13:29:06+00:00"
           },
           {
             "name": "Lasse Petersdotter",
@@ -1363,7 +1363,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.stern.de/politik/deutschland/hamburger-buergerschaftswahl--alle-spitzenkandidaten-im-ueberblick-35510790.html",
             "source_title": "Hamburger Bürgerschaftswahl: Alle Spitzenkandidaten im Überblick | STERN.de",
-            "source_checked_at": "2026-11-29T13:22:34+00:00"
+            "source_checked_at": "2026-12-06T13:29:06+00:00"
           },
           {
             "name": "Katharina Fegebank",
@@ -1371,9 +1371,9 @@
             "probability": 4,
             "color": "#62a654",
             "source_status": "brave_verified",
-            "source_url": "https://www.stern.de/politik/deutschland/hamburger-buergerschaftswahl--alle-spitzenkandidaten-im-ueberblick-35510790.html",
-            "source_title": "Hamburger Bürgerschaftswahl: Alle Spitzenkandidaten im Überblick | STERN.de",
-            "source_checked_at": "2026-11-29T13:22:34+00:00"
+            "source_url": "https://www.ndr.de/nachrichten/hamburg/Buergerschaftswahl-Hamburg-So-lief-Triell-der-Spitzenkandidaten,triell208.html",
+            "source_title": "Bürgerschaftswahl Hamburg: So lief das Triell der Spitzenkandidaten | ndr.de",
+            "source_checked_at": "2026-12-06T13:29:06+00:00"
           }
         ],
         "unresolved_probability": 14
@@ -1554,7 +1554,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.stern.de/politik/deutschland/hamburger-buergerschaftswahl--alle-spitzenkandidaten-im-ueberblick-35510790.html",
             "source_title": "Hamburger Bürgerschaftswahl: Alle Spitzenkandidaten im Überblick | STERN.de",
-            "source_checked_at": "2026-11-29T13:22:34+00:00"
+            "source_checked_at": "2026-12-06T13:29:06+00:00"
           },
           {
             "name": "Katharina Fegebank",
@@ -1562,9 +1562,9 @@
             "probability": 4,
             "color": "#62a654",
             "source_status": "brave_verified",
-            "source_url": "https://www.stern.de/politik/deutschland/hamburger-buergerschaftswahl--alle-spitzenkandidaten-im-ueberblick-35510790.html",
-            "source_title": "Hamburger Bürgerschaftswahl: Alle Spitzenkandidaten im Überblick | STERN.de",
-            "source_checked_at": "2026-11-29T13:22:34+00:00"
+            "source_url": "https://www.ndr.de/nachrichten/hamburg/Buergerschaftswahl-Hamburg-So-lief-Triell-der-Spitzenkandidaten,triell208.html",
+            "source_title": "Bürgerschaftswahl Hamburg: So lief das Triell der Spitzenkandidaten | ndr.de",
+            "source_checked_at": "2026-12-06T13:29:06+00:00"
           }
         ],
         "unresolved_probability": 13
