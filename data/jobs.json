@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-07T15:20:47+00:00",
+    "generated_at": "2026-12-08T15:30:45+00:00",
     "mode": "daily live refresh + rolling fallback",
     "job_count": 33,
     "archived_job_count": 28,
@@ -20,7 +20,7 @@
     "market_salary_reference_source": "Entgeltatlas 2025 annualised median floor",
     "preference_excluded_count": 8,
     "brave_search_status": "Brave daily budget: success (10/10 requests used, 2 accepted)",
-    "experimentation_jobs_status": "Experimentation Jobs refresh: success (2 accepted)",
+    "experimentation_jobs_status": "Experimentation Jobs refresh: success (1 accepted)",
     "ba_jobs_status": "BA API refresh: error (0 detailed)",
     "errors": [
       "EDEKA: HTTPError: HTTP Error 403: Forbidden",
@@ -268,9 +268,9 @@
       "date_posted": "2026-11-09",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-07",
-      "experimentation_query_date": "2026-12-07",
-      "last_seen": "2026-12-07",
+      "freshness": "Experimentation Jobs refresh 2026-12-08",
+      "experimentation_query_date": "2026-12-08",
+      "last_seen": "2026-12-08",
       "id": "0467258972f0",
       "application_deadline": "",
       "work_mode_fit": "fit",
@@ -424,7 +424,7 @@
       "discovery_source": "Brave Search API — daily request budget",
       "freshness": "Brave query 2026-12-07",
       "brave_query_date": "2026-12-07",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-08",
       "id": "cd4bb7e73385",
       "application_deadline": "",
       "work_mode_fit": "fit",
@@ -451,7 +451,8 @@
         "source_url": "https://new-work.se/en/privacy-notice",
         "osm_url": "https://www.openstreetmap.org/relation/15812591",
         "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
+      },
+      "confirmed_by": "Brave Search API"
     },
     {
       "title": "Product Data Analyst (m/f/d) - Berlin | Freenow",
@@ -506,7 +507,7 @@
       "discovery_source": "Brave Search API — daily request budget",
       "freshness": "Brave query 2026-08-17",
       "brave_query_date": "2026-08-17",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-08",
       "confirmed_by": "Brave Search API",
       "id": "3b8196ff9a6c",
       "application_deadline": "",
@@ -1406,7 +1407,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-07"
+      "archived_at": "2026-12-08"
     },
     {
       "title": "Senior Business Analyst",
@@ -1454,7 +1455,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-07"
+      "archived_at": "2026-12-08"
     },
     {
       "title": "ESG Data & AI Manager (m/w/d)",
@@ -1502,7 +1503,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-07"
+      "archived_at": "2026-12-08"
     },
     {
       "title": "HR Manager Data Analytics and Systems (m/w/d)",
@@ -1548,7 +1549,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-07"
+      "archived_at": "2026-12-08"
     },
     {
       "title": "(Junior) Business Intelligence Developer – Data Warehouse (m/f/d)",
@@ -1596,7 +1597,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-07"
+      "archived_at": "2026-12-08"
     },
     {
       "title": "Senior Analytics Business Partner (m/w/d)",
@@ -1641,7 +1642,7 @@
         "location_note": "Selected Hamburg office from a Publicis Groupe agency; the vacancy may use another group worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-07"
+      "archived_at": "2026-12-08"
     },
     {
       "title": "Media Technology & Data Strategy Lead (all genders)",
@@ -1688,7 +1689,7 @@
         "location_note": "Selected Hamburg office from a Publicis Groupe agency; the vacancy may use another group worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-07"
+      "archived_at": "2026-12-08"
     },
     {
       "title": "Werkstudent Data, Analytics & AI (m/w/d)",
@@ -1733,7 +1734,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-07"
+      "archived_at": "2026-12-08"
     },
     {
       "title": "Global Category Merchandise Manager (f/m/d)",
@@ -1777,7 +1778,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-07"
+      "archived_at": "2026-12-08"
     },
     {
       "title": "Werkstudent Change Management & Transformation | Data & AI (w/m/d)",
@@ -1819,7 +1820,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-07"
+      "archived_at": "2026-12-08"
     },
     {
       "title": "Business Analyst – Digitales Marketing (m/w/d)",
@@ -1868,7 +1869,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-07"
+      "archived_at": "2026-12-08"
     },
     {
       "title": "(Senior) Digital Analytics Specialist (w/m/d)",

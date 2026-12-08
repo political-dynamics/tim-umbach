@@ -1,9 +1,9 @@
 {
-  "request_date_utc": "2026-12-07",
+  "request_date_utc": "2026-12-08",
   "request_count": 1,
   "detail_request_count": 0,
   "query": "Informatik",
   "status": "error",
-  "updated_at": "2026-12-07T15:20:41+00:00",
+  "updated_at": "2026-12-08T15:30:37+00:00",
   "error_type": "HTTPError"
 }
