@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-09T17:56:22+00:00",
+    "generated_at": "2026-12-10T19:42:12+00:00",
     "mode": "daily live refresh + rolling fallback",
-    "job_count": 33,
-    "archived_job_count": 28,
+    "job_count": 31,
+    "archived_job_count": 30,
     "location": "Hamburg",
-    "employer_office_mapped_job_count": 20,
+    "employer_office_mapped_job_count": 19,
     "city_area_mapped_job_count": 4,
     "salary_benchmark": "Bundesagentur für Arbeit Entgeltatlas 2025",
     "salary_benchmark_url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/129987?alter=3&region=5",
@@ -19,8 +19,8 @@
     "market_salary_reference_eur": 77184,
     "market_salary_reference_source": "Entgeltatlas 2025 annualised median floor",
     "preference_excluded_count": 8,
-    "brave_search_status": "Brave daily budget: success (10/10 requests used, 2 accepted)",
-    "experimentation_jobs_status": "Experimentation Jobs refresh: success (7 accepted)",
+    "brave_search_status": "Brave daily budget: success (10/10 requests used, 1 accepted)",
+    "experimentation_jobs_status": "Experimentation Jobs refresh: success (0 accepted)",
     "ba_jobs_status": "BA API refresh: error (0 detailed)",
     "errors": [
       "EDEKA: HTTPError: HTTP Error 403: Forbidden",
@@ -338,39 +338,6 @@
       "confirmed_by": "Brave Search API"
     },
     {
-      "title": "Staff AI Product Analyst, Product Management",
-      "company": "Grafana Labs",
-      "location": "Germany (Remote)",
-      "work_mode": "Remote",
-      "level": "staff",
-      "url": "https://experimentationjobs.com/job/grafana-staff-ai-product-analyst-germany-remote/",
-      "date_posted": "2026-07-05",
-      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
-      "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-10-10",
-      "experimentation_query_date": "2026-10-10",
-      "last_seen": "2026-10-10",
-      "id": "3064026fed12",
-      "application_deadline": "",
-      "work_mode_fit": "fit",
-      "work_mode_note": "Remote eligibility appears compatible with Hamburg",
-      "match_score": 60,
-      "matched_skills": [
-        "Experimentation"
-      ],
-      "fit_reasons": [
-        "Role alignment: Product Analyst",
-        "Skill overlap: Experimentation"
-      ],
-      "skill_gaps": [],
-      "salary_min": 87000,
-      "salary_mid": 97000,
-      "salary_max": 107000,
-      "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "medium"
-    },
-    {
       "title": "Senior Data Scientist (m/f/d)",
       "company": "ABOUT YOU",
       "location": "Hamburg area",
@@ -507,7 +474,7 @@
       "discovery_source": "Brave Search API — daily request budget",
       "freshness": "Brave query 2026-08-17",
       "brave_query_date": "2026-08-17",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "confirmed_by": "Brave Search API",
       "id": "3b8196ff9a6c",
       "application_deadline": "",
@@ -724,50 +691,6 @@
       "salary_currency": "EUR",
       "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
       "salary_confidence": "low"
-    },
-    {
-      "title": "(Senior) CRO & Personalization-Consultant",
-      "company": "Reply",
-      "location": "Berlin, München or Hamburg, Germany",
-      "work_mode": "Hybrid",
-      "level": "senior",
-      "url": "https://experimentationjobs.com/job/reply-senior-cro-personalization-consultant-berlin-munchen-hamburg-germany/",
-      "date_posted": "2026-09-06",
-      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
-      "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-10-10",
-      "experimentation_query_date": "2026-10-10",
-      "last_seen": "2026-10-10",
-      "id": "8fd24c6a7d23",
-      "application_deadline": "",
-      "work_mode_fit": "fit",
-      "work_mode_note": "Hybrid work in the Hamburg area is stated",
-      "match_score": 46,
-      "matched_skills": [
-        "Experimentation"
-      ],
-      "fit_reasons": [
-        "Role alignment: Senior Data Analyst",
-        "Skill overlap: Experimentation",
-        "Hamburg location"
-      ],
-      "skill_gaps": [],
-      "salary_min": 70000,
-      "salary_mid": 78000,
-      "salary_max": 86000,
-      "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "low",
-      "map": {
-        "latitude": 53.547634,
-        "longitude": 9.983684,
-        "label": "Reply · Hamburg office",
-        "precision": "verified employer office",
-        "address": "Admiralitätstraße 59, 20459 Hamburg, Germany",
-        "source_url": "https://www.reply.com/de/offices",
-        "osm_url": "https://www.openstreetmap.org/way/45403914",
-        "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
     },
     {
       "title": "Business Analyst (m/w/d) Business Intelligence",
@@ -1407,7 +1330,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-09"
+      "archived_at": "2026-12-10"
     },
     {
       "title": "Senior Business Analyst",
@@ -1455,7 +1378,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-09"
+      "archived_at": "2026-12-10"
     },
     {
       "title": "ESG Data & AI Manager (m/w/d)",
@@ -1503,7 +1426,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-09"
+      "archived_at": "2026-12-10"
     },
     {
       "title": "HR Manager Data Analytics and Systems (m/w/d)",
@@ -1549,7 +1472,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-09"
+      "archived_at": "2026-12-10"
     },
     {
       "title": "(Junior) Business Intelligence Developer – Data Warehouse (m/f/d)",
@@ -1597,7 +1520,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-09"
+      "archived_at": "2026-12-10"
     },
     {
       "title": "Senior Analytics Business Partner (m/w/d)",
@@ -1642,7 +1565,7 @@
         "location_note": "Selected Hamburg office from a Publicis Groupe agency; the vacancy may use another group worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-09"
+      "archived_at": "2026-12-10"
     },
     {
       "title": "Media Technology & Data Strategy Lead (all genders)",
@@ -1689,7 +1612,7 @@
         "location_note": "Selected Hamburg office from a Publicis Groupe agency; the vacancy may use another group worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-09"
+      "archived_at": "2026-12-10"
     },
     {
       "title": "Werkstudent Data, Analytics & AI (m/w/d)",
@@ -1734,7 +1657,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-09"
+      "archived_at": "2026-12-10"
     },
     {
       "title": "Global Category Merchandise Manager (f/m/d)",
@@ -1778,7 +1701,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-09"
+      "archived_at": "2026-12-10"
     },
     {
       "title": "Werkstudent Change Management & Transformation | Data & AI (w/m/d)",
@@ -1820,7 +1743,7 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-09"
+      "archived_at": "2026-12-10"
     },
     {
       "title": "Business Analyst – Digitales Marketing (m/w/d)",
@@ -1869,7 +1792,88 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "archive_reason": "Not rediscovered since 2026-07-20",
-      "archived_at": "2026-12-09"
+      "archived_at": "2026-12-10"
+    },
+    {
+      "title": "Staff AI Product Analyst, Product Management",
+      "company": "Grafana Labs",
+      "location": "Germany (Remote)",
+      "work_mode": "Remote",
+      "level": "staff",
+      "url": "https://experimentationjobs.com/job/grafana-staff-ai-product-analyst-germany-remote/",
+      "date_posted": "2026-07-05",
+      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Experimentation Jobs refresh 2026-10-10",
+      "experimentation_query_date": "2026-10-10",
+      "last_seen": "2026-10-10",
+      "id": "3064026fed12",
+      "application_deadline": "",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Remote eligibility appears compatible with Hamburg",
+      "match_score": 60,
+      "matched_skills": [
+        "Experimentation"
+      ],
+      "fit_reasons": [
+        "Role alignment: Product Analyst",
+        "Skill overlap: Experimentation"
+      ],
+      "skill_gaps": [],
+      "salary_min": 87000,
+      "salary_mid": 97000,
+      "salary_max": 107000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_confidence": "medium",
+      "archive_reason": "Not rediscovered since 2026-10-10",
+      "archived_at": "2026-12-10"
+    },
+    {
+      "title": "(Senior) CRO & Personalization-Consultant",
+      "company": "Reply",
+      "location": "Berlin, München or Hamburg, Germany",
+      "work_mode": "Hybrid",
+      "level": "senior",
+      "url": "https://experimentationjobs.com/job/reply-senior-cro-personalization-consultant-berlin-munchen-hamburg-germany/",
+      "date_posted": "2026-09-06",
+      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Experimentation Jobs refresh 2026-10-10",
+      "experimentation_query_date": "2026-10-10",
+      "last_seen": "2026-10-10",
+      "id": "8fd24c6a7d23",
+      "application_deadline": "",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 46,
+      "matched_skills": [
+        "Experimentation"
+      ],
+      "fit_reasons": [
+        "Role alignment: Senior Data Analyst",
+        "Skill overlap: Experimentation",
+        "Hamburg location"
+      ],
+      "skill_gaps": [],
+      "salary_min": 70000,
+      "salary_mid": 78000,
+      "salary_max": 86000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_confidence": "low",
+      "map": {
+        "latitude": 53.547634,
+        "longitude": 9.983684,
+        "label": "Reply · Hamburg office",
+        "precision": "verified employer office",
+        "address": "Admiralitätstraße 59, 20459 Hamburg, Germany",
+        "source_url": "https://www.reply.com/de/offices",
+        "osm_url": "https://www.openstreetmap.org/way/45403914",
+        "location_note": "Employer office reference; the vacancy may use another worksite."
+      },
+      "archive_reason": "Not rediscovered since 2026-10-10",
+      "archived_at": "2026-12-10"
     },
     {
       "title": "(Senior) Digital Analytics Specialist (w/m/d)",
