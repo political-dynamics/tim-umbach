@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Difference-in-differences plot</title>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="#fafbf9" stroke="#14665d" stroke-width="3"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#fafbf9" stroke="#245b91" stroke-width="3"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M32 17v31" stroke="#243631" stroke-width="2.5" stroke-dasharray="2 5"/>
-    <path d="M13 44l19-6 19-6" stroke="#14665d" stroke-width="5"/>
+    <path d="M32 17v31" stroke="#253248" stroke-width="2.5" stroke-dasharray="2 5"/>
+    <path d="M13 44l19-6 19-6" stroke="#245b91" stroke-width="5"/>
     <path d="M13 32l19-6 19-13" stroke="#a04431" stroke-width="5"/>
   </g>
 </svg>

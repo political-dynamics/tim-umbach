@@ -13,25 +13,25 @@
 .amrum-heading h2, .methodology h2 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.4rem); letter-spacing: -.045em; }
 .amrum-heading label, .amrum-heading > a { font-size: .8rem; }
 .map-tools { display: grid; gap: 12px; justify-items: end; }
-.amrum-page select { border: 1px solid var(--teal); border-radius: 7px; padding: 10px; margin-left: 8px; color: var(--ink); background: var(--paper); }
+.amrum-page select { border: 1px solid var(--blue); border-radius: 7px; padding: 10px; margin-left: 8px; color: var(--ink); background: var(--paper); }
 .muted, .small-note { color: var(--ink); line-height: 1.65; }
 .muted { font-size: .86rem; }
 .small-note { font-size: .76rem; }
 .season-control { display: grid; grid-template-columns: repeat(4,1fr); gap: 7px; margin-top: 26px; }
 .season-control button { border: 1px solid var(--mist); border-radius: 9px; background: transparent; padding: 13px 10px; color: var(--ink); cursor: pointer; font-weight: 750; text-align: left; }
 .season-control button small { display: block; font-size: .7rem; font-weight: 400; margin-top: 5px; }
-.season-control button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--paper); }
+.season-control button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--paper); }
 .season-dates { font-size: .78rem; min-height: 18px; color: var(--ink); }
 .apartment-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 24px 0 18px; }
 .apartment-card { padding: 23px 20px; border: 1px solid var(--mist); border-radius: 12px; background: var(--paper); position: relative; }
-.apartment-card.selected { outline: 2px solid var(--teal); outline-offset: -2px; }
+.apartment-card.selected { outline: 2px solid var(--blue); outline-offset: -2px; }
 .apartment-card h3 { margin: 0 0 8px; font-size: 1.2rem; letter-spacing: -.03em; }
 .flat-meta { margin: 0 0 22px; font-size: .74rem; color: var(--ink); }
 .price-label { font-size: .69rem; color: var(--ink); }
-.flat-price { display: block; margin-top: 7px; font-size: 2.65rem; letter-spacing: -.06em; color: var(--teal); line-height: 1.1; }
+.flat-price { display: block; margin-top: 7px; font-size: 2.65rem; letter-spacing: -.06em; color: var(--blue); line-height: 1.1; }
 .flat-range { margin: 9px 0 17px; font-size: .77rem; }
 .flat-tariff { border-top: 1px solid var(--mist); padding-top: 13px; font-size: .75rem; line-height: 1.6; min-height: 57px; }
-.flat-action { width: 100%; padding: 10px 6px; border: 1px solid var(--mist); border-radius: 6px; background: transparent; font-size: .74rem; font-weight: 700; color: var(--teal); cursor: pointer; }
+.flat-action { width: 100%; padding: 10px 6px; border: 1px solid var(--mist); border-radius: 6px; background: transparent; font-size: .74rem; font-weight: 700; color: var(--blue); cursor: pointer; }
 .flat-action[aria-pressed="true"] { background: var(--mist); }
 .amrum-page button:focus-visible, .amrum-page select:focus-visible, .amrum-page a:focus-visible, .amrum-page input:focus-visible { outline: 3px solid var(--persimmon); outline-offset: 3px; }
 .amrum-map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; border: 1px solid var(--mist); border-radius: 12px; overflow: hidden; background: var(--paper); margin-top: 20px; }
@@ -40,20 +40,20 @@
 .amrum-map-detail { padding: 25px; line-height: 1.55; overflow-wrap: anywhere; }
 .amrum-map-detail h3 { font-size: 1.4rem; letter-spacing: -.04em; margin: 0 0 8px; }
 .amrum-map-detail p { font-size: .8rem; }
-.amrum-map-detail strong.map-price { font-size: 2.2rem; color: var(--teal); letter-spacing: -.05em; }
+.amrum-map-detail strong.map-price { font-size: 2.2rem; color: var(--blue); letter-spacing: -.05em; }
 .map-detail-list { padding-left: 16px; font-size: .78rem; }
 .amrum-map-detail a { font-size: .8rem; }
 .amrum-legend { display: flex; gap: 22px; flex-wrap: wrap; margin: 16px 0; font-size: .73rem; color: var(--ink); }
 .amrum-legend i { display: inline-block; height: 9px; width: 9px; margin-right: 5px; border-radius: 50%; }
-.target-dot { background: var(--persimmon); }.peer-dot { background: var(--teal); }
-.amrum-pin { display: flex; width: max-content; padding: 6px 9px; border-radius: 20px; background: var(--teal); border: 2px solid var(--paper); color: var(--paper); font: 700 11px var(--font); white-space: nowrap; }
+.target-dot { background: var(--persimmon); }.peer-dot { background: var(--blue); }
+.amrum-pin { display: flex; width: max-content; padding: 6px 9px; border-radius: 20px; background: var(--blue); border: 2px solid var(--paper); color: var(--paper); font: 700 11px var(--font); white-space: nowrap; }
 .amrum-pin.target { background: var(--persimmon); font-size: 12px; padding: 8px 11px; }
 .amrum-pin.active { outline: 3px solid var(--persimmon); }
-.amrum-cluster { border-radius: 50%; background: var(--mist); border: 2px solid var(--paper); display: grid; place-items: center; color: var(--teal); font: 750 12px var(--font); }
+.amrum-cluster { border-radius: 50%; background: var(--mist); border: 2px solid var(--paper); display: grid; place-items: center; color: var(--blue); font: 750 12px var(--font); }
 .season-chart { display: grid; grid-template-columns: repeat(6,1fr); gap: 13px; margin: 30px 0; align-items: end; }
 .season-column { text-align: center; }
 .season-bar-box { height: 160px; display: flex; align-items: end; justify-content: center; }
-.season-bar { width: 70%; background: var(--teal); border-radius: 5px 5px 0 0; min-height: 8px; }
+.season-bar { width: 70%; background: var(--blue); border-radius: 5px 5px 0 0; min-height: 8px; }
 .season-column.selected .season-bar { background: var(--persimmon); }
 .season-column strong { display: block; font-size: .94rem; margin: 8px 0; }
 .season-column small { display: block; color: var(--ink); font-size: .68rem; min-height: 29px; }
@@ -83,9 +83,9 @@
 .history-chart svg { display: block; width: 100%; min-width: 560px; }
 .history-chart text { font: 12px var(--font); fill: var(--ink); }
 .history-grid { stroke: var(--mist); stroke-width: 1; }
-.history-line { fill: none; stroke: var(--teal); stroke-width: 2; stroke-dasharray: 5 5; }
+.history-line { fill: none; stroke: var(--blue); stroke-width: 2; stroke-dasharray: 5 5; }
 .history-reference { stroke: var(--persimmon); stroke-width: 1; stroke-dasharray: 3 5; }
-.history-chart circle { fill: var(--teal); stroke: var(--paper); stroke-width: 2; }
+.history-chart circle { fill: var(--blue); stroke: var(--paper); stroke-width: 2; }
 .history-chart circle:focus { fill: var(--persimmon); outline: none; stroke: var(--persimmon); stroke-width: 4; }
 #show-more-examples { border: 0; cursor: pointer; font-family: inherit; }
 #show-more-examples[hidden] { display: none; }

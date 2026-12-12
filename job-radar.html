@@ -6,13 +6,13 @@
     <meta name="description" content="Find Hamburg-area and Germany-remote jobs in analytics, consulting and economics.">
     <meta name="theme-color" content="#fafbf9">
     <title>Job Radar · Tim Umbach</title>
-    <link rel="icon" href="assets/difference-in-differences.svg?v=20261212-minimal" type="image/svg+xml" sizes="any">
+    <link rel="icon" href="assets/difference-in-differences.svg?v=20261212-blue" type="image/svg+xml" sizes="any">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css">
-    <link rel="stylesheet" href="assets/styles.css?v=20261212-minimal">
+    <link rel="stylesheet" href="assets/styles.css?v=20261212-blue">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js" defer></script>
-    <script src="assets/app.js?v=20261212-minimal" defer></script>
+    <script src="assets/app.js?v=20261212-blue" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#opportunities">Skip to the Job Radar</a>
@@ -70,6 +70,38 @@
           <strong id="saved-count">0</strong>
           <button id="show-saved" type="button">Show saved only</button>
         </article>
+      </section>
+
+      <section class="radar-chart-panel section-shell panel" aria-labelledby="radar-chart-title">
+        <div class="panel-heading">
+          <h2 id="radar-chart-title">Match and annual pay</h2>
+          <p class="chart-note">Bubble size reflects salary confidence</p>
+        </div>
+        <div id="opportunity-chart" class="chart" role="group" aria-label="Job match score and annual pay midpoints"></div>
+        <div class="chart-legend">
+          <span><i class="legend-dot advertised"></i>Employer range</span>
+          <span><i class="legend-dot estimated"></i>Estimate</span>
+        </div>
+      </section>
+
+      <section class="hamburg-map-panel section-shell panel" aria-labelledby="hamburg-map-title">
+        <div class="panel-heading">
+          <div>
+            <p class="overline">Where the work is</p>
+            <h2 id="hamburg-map-title">Hamburg opportunity map</h2>
+          </div>
+          <p class="chart-note">Verified employer offices where available · clusters expand · remaining city-only locations are approximate.</p>
+        </div>
+        <div class="hamburg-map-layout">
+          <div id="hamburg-map" class="hamburg-map" role="group" aria-label="Interactive map of Hamburg-area jobs">
+            <div class="loading-block"></div>
+          </div>
+          <aside id="map-role-detail" class="map-role-detail" aria-live="polite">
+            <p class="overline">Selected map point</p>
+            <h3>Loading locations…</h3>
+            <p>The latest active opportunities are being placed on the map.</p>
+          </aside>
+        </div>
       </section>
 
       <section id="opportunities" class="jobs-section section-shell" aria-labelledby="jobs-title">
@@ -137,26 +169,6 @@
         </div>
       </section>
 
-      <section class="hamburg-map-panel section-shell panel" aria-labelledby="hamburg-map-title">
-        <div class="panel-heading">
-          <div>
-            <p class="overline">Where the work is</p>
-            <h2 id="hamburg-map-title">Hamburg opportunity map</h2>
-          </div>
-          <p class="chart-note">Verified employer offices where available · clusters expand · remaining city-only locations are approximate.</p>
-        </div>
-        <div class="hamburg-map-layout">
-          <div id="hamburg-map" class="hamburg-map" role="group" aria-label="Interactive map of Hamburg-area jobs">
-            <div class="loading-block"></div>
-          </div>
-          <aside id="map-role-detail" class="map-role-detail" aria-live="polite">
-            <p class="overline">Selected map point</p>
-            <h3>Loading locations…</h3>
-            <p>The latest active opportunities are being placed on the map.</p>
-          </aside>
-        </div>
-      </section>
-
       <section class="company-landscape section-shell" aria-labelledby="company-landscape-title">
         <div class="section-title-row">
           <h2 id="company-landscape-title">Employers to follow</h2>
@@ -203,13 +215,11 @@
               <summary>How listings are checked</summary>
               <p>Each current role has a job-specific employer or Bundesagentur für Arbeit posting. The updater checks employer links daily and archives closed listings, expired application deadlines and roles last confirmed at least 60 days ago. Search engines and job boards help discover openings.</p>
             </details>
-            <details class="salary-method">
-              <summary>Compare salary ranges</summary>
+            <details>
+              <summary>How pay is estimated</summary>
               <p>Employer-published ranges are shown as advertised. The model adjusts indicative annual gross pay by role family and seniority. Estimated bands span ±18% for roles with a direct benchmark and ±25% for other roles.</p>
               <p id="salary-reference-copy"></p>
               <p><a href="https://web.arbeitsagentur.de/entgeltatlas/beruf/129987?alter=3&amp;region=5" target="_blank" rel="noopener noreferrer">Hamburg Data Scientist benchmark in Entgeltatlas ↗</a></p>
-              <div id="opportunity-chart" class="chart" role="group" aria-label="Job match score and annual pay midpoints"></div>
-              <div class="chart-legend"><span><i class="legend-dot advertised"></i>Employer range</span><span><i class="legend-dot estimated"></i>Estimate</span></div>
             </details>
             <details>
               <summary>How map locations are verified</summary>

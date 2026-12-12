@@ -161,17 +161,19 @@ function renderChart(jobs) {
     elements.chart.textContent = "No matching roles to compare.";
     return;
   }
-  const width = 720;
-  const height = 260;
+  const width = Math.max(240, elements.chart.clientWidth);
+  const height = width < 500 ? 210 : 260;
   const padding = { left: 47, right: 22, top: 18, bottom: 37 };
-  const xMin = 45;
+  const xMin = Math.min(40, Math.floor(Math.min(...points.map((job) => job.match_score)) / 10) * 10);
   const xMax = 100;
   const salaryValues = points.map((job) => job.salary_mid);
   const yMin = Math.min(50000, ...salaryValues);
   const yMax = Math.max(95000, ...salaryValues);
   const x = (value) => padding.left + ((value - xMin) / (xMax - xMin)) * (width - padding.left - padding.right);
   const y = (value) => height - padding.bottom - ((value - yMin) / (yMax - yMin)) * (height - padding.top - padding.bottom);
-  const xTicks = [50, 60, 70, 80, 90, 100];
+  const xStep = width < 400 ? 20 : 10;
+  const xTicks = [];
+  for (let value = Math.ceil(xMin / xStep) * xStep; value <= xMax; value += xStep) xTicks.push(value);
   const yTicks = [];
   const step = yMax - yMin > 70000 ? 20000 : 10000;
   for (let value = Math.ceil(yMin / step) * step; value <= yMax; value += step) yTicks.push(value);
@@ -182,11 +184,20 @@ function renderChart(jobs) {
   const dots = points.map((job) => {
     const advertised = sourceIsAdvertised(job);
     const radius = advertised ? 8 : job.salary_confidence === "medium" ? 6.5 : 5;
-    const fill = advertised ? "var(--teal)" : "var(--paper)";
-    return `<circle class="job-dot" data-job-id="${escapeHtml(job.id)}" cx="${x(Math.max(xMin, job.match_score))}" cy="${y(job.salary_mid)}" r="${radius}" fill="${fill}" stroke="var(--teal)" stroke-width="1.5"><title>${escapeHtml(job.company)} — ${escapeHtml(job.title)}: ${job.match_score} match, ${money(job.salary_mid, true)}</title></circle>`;
+    const fill = advertised ? "var(--blue)" : "var(--paper)";
+    const label = `${job.company} · ${job.title} · ${job.match_score}% match · ${money(job.salary_mid, true)} midpoint`;
+    return `<circle class="job-dot" data-job-id="${escapeHtml(job.id)}" role="button" tabindex="0" aria-label="${escapeHtml(label)}" cx="${x(job.match_score)}" cy="${y(job.salary_mid)}" r="${radius}" fill="${fill}" stroke="var(--blue)" stroke-width="1.5"><title>${escapeHtml(label)}</title></circle>`;
   }).join("");
-  elements.chart.innerHTML = `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${grids}${dots}<text class="axis-label" x="${width - padding.right}" y="${height - 2}" text-anchor="end">Match score →</text></svg>`;
-  elements.chart.querySelectorAll(".job-dot").forEach((dot) => dot.addEventListener("click", () => openJob(dot.dataset.jobId)));
+  elements.chart.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Vacancies">${grids}${dots}<text class="axis-label" x="${width - padding.right}" y="${height - 2}" text-anchor="end">Match score →</text></svg>`;
+  elements.chart.querySelectorAll(".job-dot").forEach((dot) => {
+    dot.addEventListener("click", () => openJob(dot.dataset.jobId));
+    dot.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openJob(dot.dataset.jobId);
+      }
+    });
+  });
 }
 
 function updateMapDetail(job) {
@@ -387,6 +398,7 @@ function openJob(id) {
 }
 
 function bindEvents() {
+  window.addEventListener("resize", () => renderChart(filteredJobs()));
   [elements.searchInput, elements.companyFilter, elements.matchFilter, elements.levelFilter, elements.salaryFilter].forEach((element) => element.addEventListener("input", renderJobs));
   elements.resetFilters.addEventListener("click", () => {
     elements.searchInput.value = "";
