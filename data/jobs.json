@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-12T10:52:28+00:00",
+    "generated_at": "2026-12-12T16:28:04+00:00",
     "mode": "Daily employer link check",
     "job_count": 21,
     "archived_job_count": 58,
@@ -19,7 +19,7 @@
     "published_salary_uplift_applied": false,
     "market_salary_reference_eur": 77184,
     "market_salary_reference_source": "Entgeltatlas 2025 annualised median floor",
-    "preference_excluded_count": 29,
+    "preference_excluded_count": 24,
     "brave_search_status": "Brave daily budget already used (10/10); skipped",
     "experimentation_jobs_status": "Experimentation Jobs daily refresh already used; cached",
     "ba_jobs_status": "BA API daily search already used; cached",
@@ -100,18 +100,6 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
       "match_score": 93,
-      "fit_reasons": [
-        "Role alignment: Product Analyst",
-        "Skill overlap: Experimentation, SQL, Product analytics, Python",
-        "Relevant e-commerce / retail domain"
-      ],
-      "salary_min": 65000,
-      "salary_mid": 87000,
-      "salary_max": 109000,
-      "salary_currency": "EUR",
-      "salary_source": "Estimate: indicative role-family and seniority model",
-      "salary_confidence": "low",
-      "archive_on": "2027-02-10",
       "matched_skills": [
         "Experimentation",
         "SQL",
@@ -122,7 +110,19 @@
         "Data visualization"
       ],
       "domain_fit": "retail",
-      "skill_gaps": []
+      "fit_reasons": [
+        "Role alignment: Product Analyst",
+        "Skill overlap: Experimentation, SQL, Product analytics, Python",
+        "Relevant e-commerce / retail domain"
+      ],
+      "skill_gaps": [],
+      "salary_min": 65000,
+      "salary_mid": 87000,
+      "salary_max": 109000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "archive_on": "2027-02-10"
     },
     {
       "title": "Senior Data Scientist (Senior Prozess- und Qualitätsmanager:in) m/w/d – AI Evaluation & Analytics",
@@ -289,11 +289,23 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 78,
+      "matched_skills": [
+        "BigQuery",
+        "SQL",
+        "Python",
+        "Stakeholder consulting",
+        "E-commerce",
+        "Data visualization"
+      ],
+      "domain_fit": "retail",
       "fit_reasons": [
         "Role alignment: Senior Data Analyst",
         "Skill overlap: BigQuery, SQL, Python, Stakeholder consulting",
         "Hamburg location",
         "Relevant e-commerce / retail domain"
+      ],
+      "skill_gaps": [
+        "dbt"
       ],
       "salary_min": 63000,
       "salary_mid": 77000,
@@ -311,19 +323,7 @@
         "osm_url": "https://www.openstreetmap.org/way/45851583",
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
-      "archive_on": "2027-02-10",
-      "matched_skills": [
-        "BigQuery",
-        "SQL",
-        "Python",
-        "Stakeholder consulting",
-        "E-commerce",
-        "Data visualization"
-      ],
-      "domain_fit": "retail",
-      "skill_gaps": [
-        "dbt"
-      ]
+      "archive_on": "2027-02-10"
     },
     {
       "title": "Consultant AI & Data Analytics / Data Science (m/w/d)",
@@ -766,11 +766,19 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 50,
+      "matched_skills": [
+        "Product analytics",
+        "E-commerce"
+      ],
+      "domain_fit": "retail",
       "fit_reasons": [
         "Role alignment: Analytics Manager",
         "Skill overlap: Product analytics, E-commerce",
         "Hamburg location",
         "Relevant e-commerce / retail domain"
+      ],
+      "skill_gaps": [
+        "GA4"
       ],
       "salary_min": 62000,
       "salary_mid": 83000,
@@ -784,15 +792,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-10",
-      "matched_skills": [
-        "Product analytics",
-        "E-commerce"
-      ],
-      "domain_fit": "retail",
-      "skill_gaps": [
-        "GA4"
-      ]
+      "archive_on": "2027-02-10"
     },
     {
       "title": "Senior Consultant (Gen) AI & Data Strategy (w/m/d)",
@@ -979,10 +979,17 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
       "match_score": 45,
+      "matched_skills": [
+        "E-commerce"
+      ],
+      "domain_fit": "retail",
       "fit_reasons": [
         "Role alignment: Analytics Manager",
         "Skill overlap: E-commerce",
         "Relevant e-commerce / retail domain"
+      ],
+      "skill_gaps": [
+        "GA4"
       ],
       "salary_min": 62000,
       "salary_mid": 83000,
@@ -990,14 +997,7 @@
       "salary_currency": "EUR",
       "salary_source": "Estimate: indicative role-family and seniority model",
       "salary_confidence": "low",
-      "archive_on": "2027-02-10",
-      "matched_skills": [
-        "E-commerce"
-      ],
-      "domain_fit": "retail",
-      "skill_gaps": [
-        "GA4"
-      ]
+      "archive_on": "2027-02-10"
     }
   ],
   "archived_jobs": [
