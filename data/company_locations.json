@@ -1,27 +1,16 @@
 {
   "meta": {
-    "updated_at": "2026-12-12T10:21:46+00:00",
-    "location_count": 21,
+    "updated_at": "2026-12-12T10:39:37+00:00",
+    "location_count": 20,
     "official_source_count": 19,
-    "brave_discovered_count": 1,
+    "brave_discovered_count": 0,
     "brave_status": [
-      "Brave address discovery found an official source for 1KOMMA5°"
+      "Brave address discovery skipped (10/10 requests used)"
     ],
     "nominatim_policy_url": "https://operations.osmfoundation.org/policies/nominatim/",
     "errors": []
   },
   "locations": {
-    "1KOMMA5°": {
-      "company": "1KOMMA5°",
-      "address": "Ballindamm 11, 20095 Hamburg, Germany",
-      "source_url": "https://1komma5.com/de/standorte/hamburg/",
-      "source_type": "Brave-discovered official company page",
-      "latitude": 53.554413,
-      "longitude": 9.999425,
-      "geocoder_label": "11, Ballindamm, Altstadt, Hamburg-Mitte, Hamburg, 20095, Deutschland",
-      "osm_url": "https://www.openstreetmap.org/way/43293530",
-      "geocoded_at": "2026-12-12T10:21:46+00:00"
-    },
     "ABOUT YOU": {
       "company": "ABOUT YOU",
       "address": "Domstraße 10, 20095 Hamburg, Germany",
