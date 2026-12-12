@@ -22,12 +22,7 @@ const elements = {
   profileLocation: $("#profile-location"),
   profileTags: $("#profile-tags"),
   strongMatchCount: $("#strong-match-count"),
-  medianSalary: $("#median-salary"),
-  salaryReferenceLabel: $("#salary-reference-label"),
-  salaryReferenceNumber: $("#salary-reference-number"),
-  salaryReferenceTitle: $("#salary-reference-title"),
   salaryReferenceCopy: $("#salary-reference-copy"),
-  salaryReferenceScale: $("#salary-reference-scale"),
   companyCount: $("#company-count"),
   jobCountLabel: $("#job-count-label"),
   savedCount: $("#saved-count"),
@@ -41,8 +36,8 @@ const elements = {
   searchInput: $("#search-input"),
   companyFilter: $("#company-filter"),
   matchFilter: $("#match-filter"),
+  levelFilter: $("#level-filter"),
   salaryFilter: $("#salary-filter"),
-  salaryFilterValue: $("#salary-filter-value"),
   resetFilters: $("#reset-filters"),
   jobList: $("#job-list"),
   hamburgMap: $("#hamburg-map"),
@@ -78,11 +73,20 @@ function initials(company) {
   return company.split(/\s+/).map((part) => part[0]).join("").replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase();
 }
 
-function median(values) {
-  if (!values.length) return 0;
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+const levels = {
+  student: ["Working student", "early"],
+  intern: ["Internship", "early"],
+  junior: ["Junior", "junior"],
+  mid: ["Mid-level", "mid"],
+  experienced: ["Level unspecified", "mid"],
+  senior: ["Senior", "senior"],
+  staff: ["Staff / principal", "senior"],
+  lead: ["Lead / director", "leadership"],
+  manager: ["Manager", "leadership"],
+};
+
+function jobLevel(job) {
+  return levels[job.level] || levels.experienced;
 }
 
 function sourceIsAdvertised(job) {
@@ -109,55 +113,23 @@ function updateProfile() {
 function updateOverview() {
   const strong = state.jobs.filter((job) => job.match_score >= 75);
   const companies = new Set(state.jobs.map((job) => job.company));
-  const opportunityMedian = median(strong.map((job) => job.salary_mid));
   elements.strongMatchCount.textContent = strong.length;
-  elements.medianSalary.textContent = money(opportunityMedian, true);
   elements.companyCount.textContent = companies.size;
   elements.jobCountLabel.textContent = `${state.jobs.length} opportunities tracked`;
   elements.savedCount.textContent = state.saved.size;
   elements.archiveCount.textContent = state.archivedJobs.length;
-  const publishedCount = Number(state.meta.published_salary_count || 0);
-  const publishedMedian = Number(state.meta.published_salary_median_eur || 0);
-  const comparableCount = Number(state.meta.comparable_published_salary_count || 0);
-  const minimumSample = Number(state.meta.published_salary_minimum_sample || 3);
-  const upliftApplied = Boolean(state.meta.published_salary_uplift_applied);
-  const marketReference = Number(state.meta.market_salary_reference_eur || state.meta.salary_benchmark_annual_eur);
-  elements.salaryReferenceNumber.textContent = money(marketReference);
-  elements.salaryReferenceScale.style.width = `${Math.max(0, Math.min(100, (marketReference - 50000) / 40000 * 100))}%`;
-  if (upliftApplied) {
-    elements.salaryReferenceLabel.textContent = "Live salary evidence";
-    elements.salaryReferenceTitle.textContent = "Published Data Scientist median";
-    elements.salaryReferenceCopy.textContent = `${comparableCount} comparable employer-published ranges raise this signal above the official Entgeltatlas floor.`;
-  } else {
-    elements.salaryReferenceLabel.textContent = "Official salary anchor";
-    elements.salaryReferenceTitle.textContent = "Hamburg Data Scientist median";
-    elements.salaryReferenceCopy.textContent = publishedCount
-      ? `${publishedCount} active published ${publishedCount === 1 ? "range has" : "ranges have"} a median midpoint of ${money(publishedMedian, true)}. ${minimumSample} comparable Data Scientist ranges are required to raise—but never lower—this anchor.`
-      : "No active employer range is available, so the signal uses the annualised Entgeltatlas median.";
-  }
-  const generated = state.meta.generated_at ? new Date(state.meta.generated_at) : null;
-  const dateText = generated && !Number.isNaN(generated.valueOf())
-    ? generated.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
-    : "snapshot";
-  const braveStatus = String(state.meta.brave_search_status || "");
-  const braveLabel = braveStatus.includes("success")
-    ? " · Brave updated"
-    : braveStatus.includes("already used") || braveStatus.includes("budget")
-      ? " · Brave budget used"
-      : "";
-  const experimentationStatus = String(state.meta.experimentation_jobs_status || "");
-  const experimentationLabel = experimentationStatus.includes("success")
-    ? " · Experimentation Jobs updated"
-    : experimentationStatus.includes("cached")
-      ? " · Experimentation Jobs cached"
-      : "";
-  const baStatus = String(state.meta.ba_jobs_status || "");
-  const baLabel = baStatus.includes("success") || baStatus.includes("partial")
-    ? " · BA updated"
-    : baStatus.includes("cached")
-      ? " · BA cached"
-      : "";
-  elements.dataStatus.textContent = `${state.meta.mode}${braveLabel}${experimentationLabel}${baLabel} · ${dateText}`;
+  const reference = Number(state.meta.market_salary_reference_eur);
+  const publishedCount = Number(state.meta.comparable_published_salary_count || 0);
+  elements.salaryReferenceCopy.textContent = reference
+    ? state.meta.published_salary_uplift_applied
+      ? `Comparable published Data Scientist ranges (${publishedCount}) give a median midpoint of ${money(reference)}.`
+      : `The Hamburg Data Scientist benchmark is ${money(reference)} in annual gross pay, based on Entgeltatlas.`
+    : "";
+  const generated = new Date(state.meta.generated_at);
+  const dateText = Number.isNaN(generated.valueOf())
+    ? "Date unavailable"
+    : generated.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  elements.dataStatus.textContent = `Snapshot ${dateText}`;
 }
 
 function populateCompanies() {
@@ -169,12 +141,14 @@ function filteredJobs() {
   const query = elements.searchInput.value.trim().toLowerCase();
   const company = elements.companyFilter.value;
   const minMatch = Number(elements.matchFilter.value);
+  const level = elements.levelFilter.value;
   const minSalary = Number(elements.salaryFilter.value) * 1000;
   const source = state.showArchived ? state.archivedJobs : state.jobs;
   return source.filter((job) => {
     const searchable = [job.title, job.company, job.location, ...(job.matched_skills || [])].join(" ").toLowerCase();
     return (!query || searchable.includes(query))
       && (!company || job.company === company)
+      && (!level || jobLevel(job)[1] === level)
       && job.match_score >= minMatch
       && job.salary_mid >= minSalary
       && (!state.savedOnly || state.saved.has(job.id));
@@ -183,6 +157,10 @@ function filteredJobs() {
 
 function renderChart(jobs) {
   const points = jobs.slice(0, 14);
+  if (!points.length) {
+    elements.chart.textContent = "No matching roles to compare.";
+    return;
+  }
   const width = 720;
   const height = 260;
   const padding = { left: 47, right: 22, top: 18, bottom: 37 };
@@ -194,7 +172,9 @@ function renderChart(jobs) {
   const x = (value) => padding.left + ((value - xMin) / (xMax - xMin)) * (width - padding.left - padding.right);
   const y = (value) => height - padding.bottom - ((value - yMin) / (yMax - yMin)) * (height - padding.top - padding.bottom);
   const xTicks = [50, 60, 70, 80, 90, 100];
-  const yTicks = [50000, 60000, 70000, 80000, 90000].filter((value) => value >= yMin && value <= yMax);
+  const yTicks = [];
+  const step = yMax - yMin > 70000 ? 20000 : 10000;
+  for (let value = Math.ceil(yMin / step) * step; value <= yMax; value += step) yTicks.push(value);
   const grids = [
     ...xTicks.map((value) => `<line class="grid-line" x1="${x(value)}" x2="${x(value)}" y1="${padding.top}" y2="${height - padding.bottom}"/><text x="${x(value)}" y="${height - 15}" text-anchor="middle">${value}</text>`),
     ...yTicks.map((value) => `<line class="grid-line" x1="${padding.left}" x2="${width - padding.right}" y1="${y(value)}" y2="${y(value)}"/><text x="${padding.left - 8}" y="${y(value) + 3}" text-anchor="end">€${value / 1000}k</text>`),
@@ -202,7 +182,7 @@ function renderChart(jobs) {
   const dots = points.map((job) => {
     const advertised = sourceIsAdvertised(job);
     const radius = advertised ? 8 : job.salary_confidence === "medium" ? 6.5 : 5;
-    const color = advertised ? "#743129" : "#aa9284";
+    const color = advertised ? "var(--teal-dark)" : "var(--sage)";
     return `<circle class="job-dot" data-job-id="${escapeHtml(job.id)}" cx="${x(Math.max(xMin, job.match_score))}" cy="${y(job.salary_mid)}" r="${radius}" fill="${color}" opacity=".9"><title>${escapeHtml(job.company)} — ${escapeHtml(job.title)}: ${job.match_score} match, ${money(job.salary_mid, true)}</title></circle>`;
   }).join("");
   elements.chart.innerHTML = `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${grids}${dots}<text class="axis-label" x="${width - padding.right}" y="${height - 2}" text-anchor="end">Match score →</text></svg>`;
@@ -227,7 +207,7 @@ function updateMapDetail(job) {
     : "";
   elements.mapRoleDetail.innerHTML = `<p class="overline">${escapeHtml(job.map?.label || "Hamburg area")}</p>
     <h3>${escapeHtml(job.title)}</h3>
-    <p>${escapeHtml(job.company)} · ${job.match_score}% match · ${money(job.salary_mid, true)}</p>
+    <p>${escapeHtml(job.company)} · ${job.match_score}% match</p>
     <strong class="map-address">${escapeHtml(address)}</strong>
     <span>${escapeHtml(job.work_mode || "Work mode not stated")} · ${employerOffice ? escapeHtml(job.map?.location_note || "verified office reference; vacancy worksite may differ") : "approximate city-level position"}</span>
     ${evidenceLinks}
@@ -240,10 +220,9 @@ function updateMapDetail(job) {
 }
 
 function jobMapIcon(job, active = false) {
-  const salaryClass = sourceIsAdvertised(job) ? "published" : "estimated";
   return window.L.divIcon({
     className: "job-map-icon-wrap",
-    html: `<span class="leaflet-job-marker ${salaryClass} ${active ? "active" : ""}"><i>${escapeHtml(initials(job.company))}</i></span>`,
+    html: `<span class="leaflet-job-marker ${active ? "active" : ""}"><i>${escapeHtml(initials(job.company))}</i></span>`,
     iconSize: [32, 38],
     iconAnchor: [16, 34],
   });
@@ -310,9 +289,6 @@ function renderHamburgMap(jobs = state.jobs) {
 
 function cardMarkup(job) {
   const saved = state.saved.has(job.id);
-  const salaryLabel = `${money(job.salary_min, true)}–${money(job.salary_max, true)}`;
-  const sourceClass = sourceIsAdvertised(job) ? "advertised" : "estimated";
-  const sourceLabel = sourceIsAdvertised(job) ? "Employer range" : `${job.salary_confidence} confidence estimate`;
   const tags = (job.matched_skills || []).slice(0, 3).map((skill) => `<span class="job-tag">${escapeHtml(skill)}</span>`).join("");
   const workFit = ["fit", "unclear", "mismatch"].includes(job.work_mode_fit) ? job.work_mode_fit : "unclear";
   const archiveNote = state.showArchived
@@ -324,12 +300,11 @@ function cardMarkup(job) {
     <button class="card-open" type="button" data-open-job="${escapeHtml(job.id)}" aria-label="Open ${escapeHtml(job.title)} details"></button>
     <div class="match-ring" style="--score:${job.match_score}"><span>${job.match_score}%</span></div>
     <div class="job-main">
-      <div class="job-kicker"><span class="company-avatar">${escapeHtml(initials(job.company))}</span>${escapeHtml(job.company)} · ${escapeHtml(job.level)}</div>
+      <div class="job-kicker"><span class="company-avatar">${escapeHtml(initials(job.company))}</span>${escapeHtml(job.company)} · ${escapeHtml(jobLevel(job)[0])}</div>
       <h3>${escapeHtml(job.title)}</h3>
       <div class="job-tags">${tags}${archiveNote}</div>
     </div>
     <div class="job-location"><p>Location</p><strong>${escapeHtml(job.location || "Not stated")}</strong><span class="work-fit ${workFit}">${escapeHtml(job.work_mode || "Work mode unclear")}</span><small>${escapeHtml(job.work_mode_note || "Verify work model")}</small></div>
-    <div class="job-salary"><p>Annual gross</p><strong>${salaryLabel}</strong><span class="salary-source ${sourceClass}">${escapeHtml(sourceLabel)}</span></div>
     <button class="save-button ${saved ? "saved" : ""}" type="button" data-save-job="${escapeHtml(job.id)}" aria-label="${saved ? "Remove from" : "Add to"} shortlist" aria-pressed="${saved}">${saved ? "★" : "☆"}</button>
   </article>`;
 }
@@ -363,14 +338,13 @@ function renderJobs() {
   const total = state.showArchived ? state.archivedJobs.length : state.jobs.length;
   const groups = groupJobsByCompany(jobs);
   elements.resultsLabel.textContent = `${groups.length} companies · ${jobs.length} of ${total} ${state.showArchived ? "archived" : "current"} opportunities`;
-  elements.salaryFilterValue.textContent = `€${elements.salaryFilter.value}k`;
   if (!jobs.length) {
-    elements.jobList.innerHTML = `<div class="empty-state"><strong>No ${state.showArchived ? "archived" : "current"} roles match these filters.</strong><p>Lower the salary or match threshold, or reset all filters.</p></div>`;
+    elements.jobList.innerHTML = `<div class="empty-state"><strong>No ${state.showArchived ? "archived" : "current"} roles match these filters.</strong><p>Try another seniority or reset the filters.</p></div>`;
   } else {
     elements.jobList.innerHTML = groups.map(companyGroupMarkup).join("");
   }
-  renderChart(jobs.length ? jobs : (state.showArchived ? state.archivedJobs : state.jobs));
-  if (!state.showArchived) renderHamburgMap(jobs.length ? jobs : state.jobs);
+  renderChart(jobs);
+  if (!state.showArchived) renderHamburgMap(jobs);
   elements.jobList.querySelectorAll("[data-open-job]").forEach((button) => button.addEventListener("click", () => openJob(button.dataset.openJob)));
   elements.jobList.querySelectorAll("[data-save-job]").forEach((button) => button.addEventListener("click", () => toggleSave(button.dataset.saveJob)));
   elements.jobList.querySelectorAll("[data-toggle-company]").forEach((button) => button.addEventListener("click", () => {
@@ -395,30 +369,31 @@ function openJob(id) {
   const gaps = (job.skill_gaps || []).map((gap) => `<span>${escapeHtml(gap)}</span>`).join("");
   const workFit = ["fit", "unclear", "mismatch"].includes(job.work_mode_fit) ? job.work_mode_fit : "unclear";
   elements.dialogContent.innerHTML = `<div class="dialog-inner">
-    <p class="overline">${escapeHtml(job.company)} · ${escapeHtml(job.level)}</p>
+    <p class="overline">${escapeHtml(job.company)} · ${escapeHtml(jobLevel(job)[0])}</p>
     <h2>${escapeHtml(job.title)}</h2>
     <div class="dialog-meta"><span>⌖ ${escapeHtml(job.location || "Location not stated")}</span><span>◫ ${escapeHtml(job.work_mode || "Work mode not stated")}</span><span>↻ ${escapeHtml(job.freshness || "Date not stated")}</span></div>
     <p class="work-fit-note ${workFit}"><strong>Work-model fit:</strong> ${escapeHtml(job.work_mode_note || "Needs verification on the job page")}</p>
-    <div class="dialog-score-grid">
-      <div class="dialog-score"><span>Profile match</span><strong>${job.match_score}%</strong></div>
-      <div class="dialog-score"><span>${advertised ? "Published salary" : "Estimated salary"}</span><strong>${money(job.salary_min, true)}–${money(job.salary_max, true)}</strong></div>
-    </div>
+    <p class="dialog-match"><strong>${job.match_score}% profile match</strong></p>
+    ${job.archive_reason ? `<p class="archive-note">${escapeHtml(job.archive_reason)}</p>` : `<a class="apply-link" href="${safeUrl(job.url)}" target="_blank" rel="noopener noreferrer">${job.ba_reference && job.url.includes("arbeitsagentur.de/jobsuche/jobdetail/") ? "Open BA vacancy" : "Open employer posting"} <span aria-hidden="true">↗</span></a>`}
     <h3>Why it matches</h3><ul class="reason-list">${reasons || "<li>General role and location alignment</li>"}</ul>
     <h3>Role snapshot</h3><p>${escapeHtml(roleSnapshot(job))}</p>
     ${gaps ? `<h3>Skills to validate</h3><div class="gap-list">${gaps}</div>` : ""}
-    <h3>Salary evidence</h3><p>${escapeHtml(job.salary_source)}. Confidence: ${escapeHtml(job.salary_confidence)}. This is annual gross base pay and excludes bonus, equity, pension, and benefits.</p>
-    <a class="apply-link" href="${safeUrl(job.url)}" target="_blank" rel="noopener noreferrer">Open original job <span>↗</span></a>
+    <details class="dialog-salary">
+      <summary>Annual pay · ${advertised ? "Employer range" : "Estimate"}</summary>
+      <p>${money(job.salary_min)}–${money(job.salary_max)} gross per year. ${advertised ? "Published by the employer." : escapeHtml(String(job.salary_source).replace(/^Estimate: /i, "")) + "."}</p>
+    </details>
   </div>`;
   elements.dialog.showModal();
 }
 
 function bindEvents() {
-  [elements.searchInput, elements.companyFilter, elements.matchFilter, elements.salaryFilter].forEach((element) => element.addEventListener("input", renderJobs));
+  [elements.searchInput, elements.companyFilter, elements.matchFilter, elements.levelFilter, elements.salaryFilter].forEach((element) => element.addEventListener("input", renderJobs));
   elements.resetFilters.addEventListener("click", () => {
     elements.searchInput.value = "";
     elements.companyFilter.value = "";
     elements.matchFilter.value = "0";
-    elements.salaryFilter.value = "60";
+    elements.levelFilter.value = "";
+    elements.salaryFilter.value = "0";
     state.savedOnly = false;
     state.expandedCompanies.clear();
     elements.showSaved.textContent = "Show saved only";
@@ -446,17 +421,24 @@ function setListingMode(showArchived) {
   elements.showArchived.classList.toggle("active", showArchived);
   elements.showCurrent.setAttribute("aria-pressed", String(!showArchived));
   elements.showArchived.setAttribute("aria-pressed", String(showArchived));
-  elements.jobsTitle.textContent = showArchived ? "Past opportunities, kept tidy." : "Best company matches first.";
+  elements.jobsTitle.textContent = showArchived ? "Archived openings" : "Current openings";
   renderJobs();
 }
 
 async function initialize() {
   try {
-    const [jobsResponse, profileResponse] = await Promise.all([fetch("data/jobs.json"), fetch("config/profile.json")]);
+    const [jobsResponse, profileResponse] = await Promise.all([fetch("data/jobs.json", { cache: "no-cache" }), fetch("config/profile.json")]);
     if (!jobsResponse.ok || !profileResponse.ok) throw new Error("Dashboard data could not be loaded");
     const jobsPayload = await jobsResponse.json();
-    state.jobs = jobsPayload.jobs;
-    state.archivedJobs = jobsPayload.archived_jobs || [];
+    const today = new Date().toISOString().slice(0, 10);
+    state.jobs = jobsPayload.jobs.filter((job) => !job.archive_on || job.archive_on > today);
+    const expired = jobsPayload.jobs.filter((job) => job.archive_on && job.archive_on <= today);
+    state.archivedJobs = [...expired.map((job) => ({
+      ...job,
+      archive_reason: job.application_deadline && job.application_deadline < today
+        ? `Application deadline passed on ${job.application_deadline}`
+        : `Last confirmed on ${job.last_verified}`,
+    })), ...(jobsPayload.archived_jobs || [])];
     state.meta = jobsPayload.meta;
     state.profile = await profileResponse.json();
     updateProfile();

@@ -55,15 +55,13 @@ Use official company career pages as the primary source, not scraped Google resu
 
 This prototype therefore uses:
 
-1. Permitted official career pages for Beiersdorf, Gebr. Heinemann, Freenet, EDEKA, Fielmann, Tchibo, Adobe, OTTO, HELM AG, and Publicis Groupe. ABOUT YOU and Google are included through Brave discovery; their current robots policies disallow this collector, so the direct sources are disabled. Maxingvest is monitored through Brave because its applications are routed through Tchibo's shared career center.
+1. Permitted official career pages and employer-run application systems. The watchlist includes Vattenfall, 1KOMMA5°, Hapag-Lloyd, HHLA, Maersk, Kühne+Nagel, DHL, Hermes, Picnic, and employers in consulting, research, retail, and technology.
 2. Up to ten Brave Web Search API requests per UTC day, guarded individually before each request.
-3. One daily refresh from Experimentation Jobs' public WP Job Manager listing route, which its `robots.txt` permits.
-4. One daily search through the community-documented BA Jobsuche endpoint, followed by at most ten detail requests for relevant candidates.
-5. A 60-day rolling lifecycle for roles without a stated deadline, plus an
-   archive for expired or no-longer-confirmed vacancies.
-6. Work-model labelling: relevant Hamburg-area and remote roles are retained, then marked as a fit, unclear, or likely mismatch. Unclear/on-site roles are ranked lower instead of silently discarded.
-7. Strict outbound-link validation: general search pages and aggregator result
-   pages are rejected; cards point to job-specific application or detail pages.
+3. One daily refresh from Experimentation Jobs' public listing route. Its applications are opened through the employer link embedded in the posting.
+4. One daily search through the community-documented BA Jobsuche endpoint, with at most ten vacancy detail requests.
+5. The collector opens job-specific application pages and checks that they still describe the role. Closed postings, generic redirects, and passed application deadlines move to the archive. Without a stated deadline, a role expires after 60 days since its last confirmation.
+6. Search and board results supply leads. Only an employer page check or a BA vacancy detail confirms availability. An outage preserves the last successful confirmation date.
+7. Work-model labelling and seniority filters. Hamburg-area and remote roles are ranked by profile fit, with the work-mode evidence on each card.
 8. A fully static HTML/CSS/JavaScript frontend that GitHub Pages can host.
    Results are grouped by company, mapped with Leaflet on OpenStreetMap tiles,
    clustered/spiderfied when locations overlap, and can be switched between
@@ -81,12 +79,10 @@ searches. This is not an official public BA API and may change without notice.
 From this folder:
 
 ```bash
-python scripts/collect_company_locations.py --offline
-python scripts/collect_jobs.py --offline
 python -m http.server 8000 --bind 0.0.0.0
 ```
 
-Because this project runs in a remote VM, open the VS Code **Ports** panel,
+Because the project is running in a remote VM, open the VS Code **Ports** panel,
 forward port `8000`, and use **Open in Browser** on the forwarded address. This
 is more reliable than opening `index.html` directly because browser `fetch()`
 does not load local JSON consistently from `file://` URLs on the Job Radar
@@ -119,13 +115,7 @@ This is an explicit one-time operation for a new installation. It records
 `bootstrap_completed_at`, skips the query already used that day, and refuses
 to run a second time. The scheduled workflow never passes this option.
 
-Career sites change frequently. The collector merges permitted live results,
-recent Brave, Experimentation Jobs, BA API discoveries, and a rolling copy of
-the last successful output, then deduplicates, applies safety exclusions, and
-labels work-model fit. A structured or text-extracted application deadline
-takes precedence; without one, the role moves to the archive after 60 days
-without confirmation. The dashboard shows the active collection mode in its
-header.
+The daily collector revisits previously confirmed listings alongside new candidates. The page shows the snapshot date, and each role records its last employer or BA check. The dashboard also enforces deadlines and expiry dates when a cached snapshot is loaded.
 
 Locally, the collector reads the Brave key from
 `../docu/brave_search_api_key`. It can alternatively read
@@ -140,7 +130,7 @@ cannot exceed ten requests that day—even when requests fail.
 - `config/sources.json`: allowlisted companies and link/location filters.
 - `config/discovery.json`: ten-request Brave budget, query set, company watchlist, location rules, and industry exclusions.
 - `config/company_locations.json`: official office-address evidence and geocoding policy settings.
-- `data/seed_jobs.json`: dated fallback only; refresh or remove entries when roles close.
+- `data/seed_jobs.json`: dated archive used by the offline collector.
 - `data/experimentation_jobs_cache.json`: 60-day cache of relevant niche-board listings.
 - `data/ba_jobs_cache.json`: 60-day cache of relevant BA API listings.
 - `data/company_locations.json`: cached employer-office coordinates and provenance.
@@ -180,14 +170,9 @@ Employer ranges are passed through unchanged and marked `high` confidence. Other
 - Data Scientist, Hamburg, age 25–54: €6,432 × 12 = €77,184.
 - Data Analyst, Hamburg: €6,447 × 12 = €77,364.
 
-The collector then applies a role-family factor, a seniority factor, and at most a small fit adjustment. The displayed range is ±10% around the midpoint. These are prioritization estimates, not compensation advice; bonuses, equity, pension, working hours, and benefits are excluded. The primary Data Scientist source is the Bundesagentur für Arbeit Entgeltatlas, data year 2025.
+Estimates use role and seniority. Estimated bands span ±18% for roles with a direct benchmark and ±25% for other roles. Junior, mid-level, senior, staff, lead, and manager roles use different factors. Personal match scores affect ranking only. The site shows compensation in each role’s expandable details and in an optional comparison.
 
-The salary evidence card uses the Entgeltatlas value as a floor. It can move
-upward only when at least three active, comparable Data Scientist vacancies
-publish a higher median midpoint; advertised ranges never reduce the anchor.
-All employer ranges remain visible unchanged, including ranges below the
-benchmark. This prevents a small or mixed-role sample from being misrepresented
-as a market correction.
+The optional Data Scientist comparison keeps the Entgeltatlas benchmark as its floor. It uses a higher median only when at least three comparable open Data Scientist vacancies publish ranges that support the increase. Employer ranges retain their original bounds.
 
 ## Tests
 

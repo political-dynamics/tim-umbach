@@ -1,32 +1,729 @@
 {
   "meta": {
-    "generated_at": "2026-12-11T20:52:59+00:00",
-    "mode": "daily live refresh + rolling fallback",
-    "job_count": 31,
-    "archived_job_count": 30,
+    "generated_at": "2026-12-12T10:15:02+00:00",
+    "mode": "Daily employer link check",
+    "job_count": 15,
+    "archived_job_count": 58,
     "location": "Hamburg",
-    "employer_office_mapped_job_count": 19,
-    "city_area_mapped_job_count": 4,
+    "retention_days": 60,
+    "employer_office_mapped_job_count": 2,
+    "city_area_mapped_job_count": 11,
     "salary_benchmark": "Bundesagentur für Arbeit Entgeltatlas 2025",
     "salary_benchmark_url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/129987?alter=3&region=5",
     "salary_benchmark_annual_eur": 77184,
-    "published_salary_count": 1,
-    "published_salary_median_eur": 77500,
-    "comparable_published_salary_count": 1,
-    "comparable_published_salary_median_eur": 77500,
+    "published_salary_count": 0,
+    "published_salary_median_eur": 0,
+    "comparable_published_salary_count": 0,
+    "comparable_published_salary_median_eur": 0,
     "published_salary_minimum_sample": 3,
     "published_salary_uplift_applied": false,
     "market_salary_reference_eur": 77184,
     "market_salary_reference_source": "Entgeltatlas 2025 annualised median floor",
-    "preference_excluded_count": 8,
-    "brave_search_status": "Brave daily budget: success (10/10 requests used, 2 accepted)",
-    "experimentation_jobs_status": "Experimentation Jobs refresh: success (2 accepted)",
-    "ba_jobs_status": "BA API refresh: error (0 detailed)",
+    "preference_excluded_count": 24,
+    "brave_search_status": "Brave API key unavailable; skipped",
+    "experimentation_jobs_status": "Experimentation Jobs daily refresh already used; cached",
+    "ba_jobs_status": "BA API daily search already used; cached",
     "errors": [
-      "applike group: PermissionError: robots.txt does not allow collection: https://applike-group.com/jobs/"
+      "EDEKA: PermissionError: robots.txt does not allow collection: https://verbund.edeka/karriere/stellenb%C3%B6rse/"
     ]
   },
   "jobs": [
+    {
+      "title": "Senior Product Analyst (m/f/d)",
+      "company": "Redcare Pharmacy",
+      "location": "Germany (Remote)",
+      "work_mode": "Remote",
+      "level": "senior",
+      "url": "https://jobs.smartrecruiters.com/Redcare-Pharmacy/744000159883687-senior-product-analyst-m-f-d-",
+      "date_posted": "2026-11-09",
+      "description": "Senior Product Analyst (m/f/d) Full-time Company Description About Redcare Pharmacy: As Europe’s No.1 e-pharmacy Redcare Pharmacy is powered by passionate teams and cutting-edge innovation. We strive to create a healthy collaborative work environment where every employee feels valued and inspired to contribute to our vision “Until every human has their health” . If you’re seeking a career that offers purpose and aligns with your values join us and start your #Redcareer today. About the Role Are you passionate about using data to shape Product decisions, challenge assumptions and drive measurable business impact? At Redcare Pharmacy, we're looking for a Senior Product Analyst to join our growing Product Analytics team, supporting two of our key business domains: Retail Media and Marketplace. As one of Europe's leading online pharmacies, we're continuously investing in our digital platform",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Employer page checked 2026-12-12",
+      "experimentation_query_date": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "id": "0467258972f0",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Remote eligibility appears compatible with Hamburg",
+      "match_score": 93,
+      "fit_reasons": [
+        "Role alignment: Product Analyst",
+        "Skill overlap: Experimentation, SQL, Product analytics, Python",
+        "Relevant e-commerce / retail domain"
+      ],
+      "salary_min": 65000,
+      "salary_mid": 87000,
+      "salary_max": 109000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "archive_on": "2027-02-10",
+      "matched_skills": [
+        "Experimentation",
+        "SQL",
+        "Product analytics",
+        "Python",
+        "Stakeholder consulting",
+        "E-commerce",
+        "Data visualization"
+      ],
+      "domain_fit": "retail",
+      "skill_gaps": []
+    },
+    {
+      "title": "Senior Data Scientist (Senior Prozess- und Qualitätsmanager:in) m/w/d – AI Evaluation & Analytics",
+      "company": "Vattenfall",
+      "location": "Hamburg",
+      "work_mode": "Hybrid / mobile work",
+      "level": "senior",
+      "url": "https://careers.vattenfall.com/de/de/job/senior-data-scientist-senior-prozess-und-qualitaetsmanager-in-m-w-d-ai-evaluation-and-analytics-in-hamburg-jid-53579",
+      "date_posted": "2026-12-09T09:23:53+00:00",
+      "valid_through": "2126-12-09T09:23:53+00:00",
+      "description": "Für die Vattenfall Europe Sales GmbH suchen wir eine:n Senior Data Scientist (Senior Prozess- und Qualitätsmanager:in) m/w/d – AI Evaluation & Analytics am Standort Berlin oder Hamburg. Im Bereich Transformation & Innovation entwickeln und betreiben wir KI-Services, die bereits heute im Kundenservice und Vertrieb produktiv eingesetzt werden. Damit diese Systeme zuverlässig, wirtschaftlich und verantwortungsvoll arbeiten, brauchen wir belastbare Messmethoden und klare Entscheidungen auf Basis von Daten. In dieser Senior-Rolle kümmerst du dich um die Qualität von Machine-Learning-Modellen, generativen KI-Anwendungen und AI Agents. Du verbindest Data Science, Statistik und technisches Verständnis mit dem Blick für Kundennutzen und operative Wirkung. Deine Analysen fließen direkt in Modell-, Freigabe- und Verbesserungsentscheidungen ein. Deine Aufgaben Du entwickelst Evaluierungsstrategien f",
+      "discovery_source": "Official career page",
+      "application_deadline": "2027-01-09",
+      "last_verified": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "freshness": "Employer page checked 2026-12-12",
+      "id": "81e836bc2435",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 87,
+      "fit_reasons": [
+        "Role alignment: Data Scientist",
+        "Skill overlap: SQL, Product analytics, Python, Statistics & econometrics",
+        "Hamburg location"
+      ],
+      "salary_min": 71000,
+      "salary_mid": 86000,
+      "salary_max": 101000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
+      "salary_confidence": "medium",
+      "map": {
+        "latitude": 53.55805,
+        "longitude": 9.98999,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-01-10",
+      "matched_skills": [
+        "SQL",
+        "Product analytics",
+        "Python",
+        "Statistics & econometrics",
+        "Machine learning",
+        "Data visualization"
+      ],
+      "domain_fit": "",
+      "skill_gaps": []
+    },
+    {
+      "title": "DTC Analytics & Automations Manager – More Nutrition (gn)",
+      "company": "The Quality Group",
+      "location": "Hamburg, Germany",
+      "work_mode": "",
+      "level": "manager",
+      "url": "https://job-boards.eu.greenhouse.io/thequalitygroupgmbh1/jobs/4858123101",
+      "date_posted": "",
+      "valid_through": "",
+      "description": "DTC Analytics & Automations Manager – More Nutrition (gn) Deutschland, remote Get the job You will build the analytical backbone of DTC at More Nutrition, enabling structured, scalable and data-driven decision-making across all commercial levers. Your goal is to move DTC from reactive analysis to proactive performance management, while establishing robust frameworks, playbooks and scalable systems to support our next growth phase. You will leverage automation and AI as key enablers to increase speed, depth and scalability of insights across the organization. As one of the fastest-growing DTC businesses in Germany, you will play a key role in shaping how data drives our path toward €1Bn+ international expansion. Your Mission End-to-End DTC Performance Analytics You own and evolve DTC performance analysis across traffic, conversion, revenue and customer behavior You identify key drivers of",
+      "discovery_source": "Official career page",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "freshness": "Employer page checked 2026-12-12",
+      "id": "2bf751e1bebd",
+      "work_mode_fit": "unclear",
+      "work_mode_note": "Hybrid or remote policy is not stated; verify on the job page",
+      "match_score": 85,
+      "fit_reasons": [
+        "Role alignment: Analytics Manager",
+        "Skill overlap: Causal inference, SQL, Product analytics, Stakeholder consulting",
+        "Hamburg location",
+        "Relevant e-commerce / retail domain"
+      ],
+      "salary_min": 75000,
+      "salary_mid": 91000,
+      "salary_max": 107000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
+      "salary_confidence": "medium",
+      "map": {
+        "latitude": 53.54881,
+        "longitude": 10.00317,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-10",
+      "matched_skills": [
+        "Causal inference",
+        "SQL",
+        "Product analytics",
+        "Stakeholder consulting",
+        "E-commerce",
+        "Data pipelines",
+        "Data visualization"
+      ],
+      "domain_fit": "retail",
+      "skill_gaps": []
+    },
+    {
+      "title": "Data / BI Analyst - Operations (m/w/d)",
+      "company": "1KOMMA5°",
+      "location": "Hamburg, Germany",
+      "work_mode": "Hybrid",
+      "level": "experienced",
+      "url": "https://1komma5grad.jobs.personio.com/job/2884173?language=en",
+      "date_posted": "",
+      "valid_through": "",
+      "description": "Data / BI Analyst - Operations (m/w/d) Hamburg, Berlin Vollzeit Festanstellung Apply for this job 1KOMMA5° Bei 1KOMMA5° verfolgen wir eine Vision: Living on wind and sunlight forever for free . Dafür bauen wir mit Heartbeat AI das Energiesystem der Zukunft. Bist du dabei? Wir bringen regionales Handwerk und skalierbare Software zusammen: Solar, Speicher, Wärmepumpe und E-Mobilität denken wir nicht einzeln, sondern steuern sie als intelligentes, integriertes Gesamtsystem in unserem virtuellen Kraftwerk. Direkt verbunden mit dem Strommarkt – in Echtzeit, vollautomatisiert. So wird Energie dann genutzt, wenn sie erneuerbar verfügbar und besonders günstig ist. Bis 2030 wollen wir 1,5 Millionen Haushalte auf erneuerbare Energien umstellen. Über 3.000 Menschen arbeiten jeden Tag daran, an mehr als 80 Standorten weltweit, von Finnland bis Australien. Du willst Verantwortung übernehmen und Lösun",
+      "discovery_source": "Official career page",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "freshness": "Employer page checked 2026-12-12",
+      "id": "214868b183e1",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 80,
+      "fit_reasons": [
+        "Role alignment: Operations Analyst",
+        "Skill overlap: BigQuery, SQL, Product analytics, Stakeholder consulting",
+        "Hamburg location"
+      ],
+      "salary_min": 54000,
+      "salary_mid": 72000,
+      "salary_max": 90000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "map": {
+        "latitude": 53.54429,
+        "longitude": 9.98999,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-10",
+      "matched_skills": [
+        "BigQuery",
+        "SQL",
+        "Product analytics",
+        "Stakeholder consulting",
+        "Data pipelines",
+        "Data visualization"
+      ],
+      "domain_fit": "",
+      "skill_gaps": []
+    },
+    {
+      "title": "Data Analyst - Marketing Data Analytics (all genders)",
+      "company": "ABOUT YOU",
+      "location": "Hamburg, Germany",
+      "work_mode": "Hybrid",
+      "level": "experienced",
+      "url": "https://jobs.smartrecruiters.com/ABOUTYOUGmbH/744000164134259-data-analyst-marketing-data-analytics-all-genders-",
+      "date_posted": "2026-12-04",
+      "description": "Data Analyst - Marketing Data Analytics (all genders) Vollzeit Vergütung: EUR 60000 - EUR 70000 - jährlich Unternehmensbeschreibung ABOUT YOU gehört zu den am schnellsten wachsenden E-Commerce-Unternehmen Europas. Mit Standorten in Hamburg und Berlin bringen wir Mode und Technologie zusammen. Unsere Mission ist es, Online-Shopping neu zu denken und persönlicher zu gestalten. Dafür braucht es mehr als nur gute Ideen. Es braucht Menschen, die Eigeninitiative zeigen und den Status quo hinterfragen. Wir setzen auf flache Hierarchien, direkte Kommunikation und pragmatische Entscheidungen. Bei uns gibt es keine langen Abstimmungswege. Wir arbeiten engagiert und legen gleichzeitig Wert darauf, die gemeinsame Zeit zu genießen, sei es beim Team-Lunch, bei After-Work-Drinks, auf Firmenevents oder bei einem schnellen Kaffee zwischen zwei Meetings. Stellenbeschreibung Als Marketing-Data-Analytics-Te",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Employer page checked 2026-12-12",
+      "experimentation_query_date": "2026-12-11",
+      "last_seen": "2026-12-12",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "id": "c6c7b4d269db",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 78,
+      "fit_reasons": [
+        "Role alignment: Senior Data Analyst",
+        "Skill overlap: BigQuery, SQL, Python, Stakeholder consulting",
+        "Hamburg location",
+        "Relevant e-commerce / retail domain"
+      ],
+      "salary_min": 63000,
+      "salary_mid": 77000,
+      "salary_max": 91000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
+      "salary_confidence": "medium",
+      "map": {
+        "latitude": 53.549264,
+        "longitude": 9.995625,
+        "label": "ABOUT YOU · Hamburg office",
+        "precision": "verified employer office",
+        "address": "Domstraße 10, 20095 Hamburg, Germany",
+        "source_url": "https://corporate.aboutyou.de/en/legal-notice",
+        "osm_url": "https://www.openstreetmap.org/way/45851583",
+        "location_note": "Employer office reference; the vacancy may use another worksite."
+      },
+      "archive_on": "2027-02-10",
+      "matched_skills": [
+        "BigQuery",
+        "SQL",
+        "Python",
+        "Stakeholder consulting",
+        "E-commerce",
+        "Data visualization"
+      ],
+      "domain_fit": "retail",
+      "skill_gaps": [
+        "dbt"
+      ]
+    },
+    {
+      "title": "Data Science Lead (f/m/d)",
+      "company": "applike group",
+      "location": "Hamburg",
+      "work_mode": "Remote",
+      "level": "lead",
+      "url": "https://applike-group.com/jobs/0bf61ff2-3549-4e2e-a895-dda8416469d4/",
+      "date_posted": "2026-11-23T00:00:00+00:00",
+      "valid_through": "",
+      "description": "Data Science Lead The adjoe Ads Data Science team owns the entire bidding algorithm that decides which ad you are most likely to enjoy from start to finish: conversion prediction, user quality estimation, and bid shading. Every bid adjoe placed in an ad auction is the output of ML models making 50 billion predictions daily, trained on data from our mobile SDKs that capture real user behavior at scale. The team moves fast: new ideas tested offline, A/B tests launched in production within minutes. We rely on industry-proven state of the art technology, adapted to our needs and self-hosted where it matters: PyTorch and TensorFlow for modeling, Trino and Athena for querying a 350TB Iceberg data lake, Airflow and Ray for orchestrating our different training pipelines across multiple GPU clusters. Models are built on 600+ features and trained on 200 million data points, with the full ML lifecy",
+      "discovery_source": "Official career page",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "freshness": "Employer page checked 2026-12-12",
+      "id": "9780d6dc8993",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Remote eligibility appears compatible with Hamburg",
+      "match_score": 73,
+      "fit_reasons": [
+        "Role alignment: Data Scientist",
+        "Skill overlap: Experimentation, SQL, Python, Stakeholder consulting",
+        "Hamburg location"
+      ],
+      "salary_min": 63000,
+      "salary_mid": 84000,
+      "salary_max": 105000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "map": {
+        "latitude": 53.559077,
+        "longitude": 10.00924,
+        "label": "applike group · Hamburg office",
+        "precision": "verified employer office",
+        "address": "An der Alster 42, 20099 Hamburg, Germany",
+        "source_url": "https://applike-group.com/imprint/",
+        "osm_url": "https://www.openstreetmap.org/node/7146806439",
+        "location_note": "Employer office reference; the vacancy may use another worksite."
+      },
+      "archive_on": "2027-02-10",
+      "matched_skills": [
+        "Experimentation",
+        "SQL",
+        "Python",
+        "Stakeholder consulting",
+        "Machine learning",
+        "Data visualization"
+      ],
+      "domain_fit": "product",
+      "skill_gaps": [
+        "Airflow",
+        "PyTorch"
+      ]
+    },
+    {
+      "title": "Senior Consultant (Gen) AI & Data Scientist | AI Garage (w/m/d)",
+      "company": "Capgemini Invent",
+      "location": "Hamburg, Germany",
+      "work_mode": "Hybrid",
+      "level": "senior",
+      "url": "https://job-boards.eu.greenhouse.io/capgeminideutschlandgmbh/jobs/4100638101",
+      "date_posted": "",
+      "valid_through": "",
+      "description": "Senior Consultant (Gen) AI & Data Scientist | AI Garage (w/m/d) Berlin, Frankfurt am Main, Hamburg, Köln, München, Stuttgart Apply Wir bei Capgemini Invent glauben, dass unterschiedliche Perspektiven den Wandel vorantreiben. Als innovative Transformationsberater vereinen wir unsere strategischen, kreativen und wissenschaftlichen Fähigkeiten und arbeiten eng mit unseren Kunden zusammen, um zukunftsweisende Lösungen zu entwickeln. Hilf uns dabei, den Wandel voranzutreiben, der auf die Herausforderungen unserer Kunden von heute und morgen zugeschnitten ist. Informiert und validiert durch Wissenschaft und Daten. Verstärkt durch Kreativität und Design. Und das alles auf der Grundlage von Technologien. Deine Rolle Als (Gen) AI & Data Scientist entwickelst du innovative datengetriebene Lösungen und begleitest unsere Kund:innen von der ersten Idee bis zur erfolgreichen Implementierung mit messba",
+      "discovery_source": "Official career page",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "freshness": "Employer page checked 2026-12-12",
+      "id": "1dc898ded085",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 67,
+      "fit_reasons": [
+        "Role alignment: Data Scientist",
+        "Skill overlap: Python, Machine learning",
+        "Hamburg location"
+      ],
+      "salary_min": 61000,
+      "salary_mid": 81000,
+      "salary_max": 101000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "map": {
+        "latitude": 53.54499,
+        "longitude": 9.99129,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-10",
+      "matched_skills": [
+        "Python",
+        "Machine learning"
+      ],
+      "domain_fit": "",
+      "skill_gaps": []
+    },
+    {
+      "title": "Senior Data Scientist & ML Analyst (m/w/d)",
+      "company": "Vattenfall",
+      "location": "Hamburg, Germany",
+      "work_mode": "Hybrid",
+      "level": "senior",
+      "url": "https://careers.vattenfall.com/global/job/senior-data-scientist-and-ml-analyst-m-w-d-in-hamburg-jid-53424",
+      "date_posted": "",
+      "valid_through": "",
+      "description": "Senior Data Scientist & ML Analyst (m/w/d) __vacancyopjusttionswidget.opt-Type of Employment__ Full-time __vacancyopjusttionswidget.opt-Brands__ Vattenfall __vacancyopjusttionswidget.opt-Unit__ Customers & Solutions __vacancyopjusttionswidget.opt-Category__ Sales __vacancyopjusttionswidget.opt-Location __ Hamburg __vacancyopjusttionswidget.opt-Job Type__ Professional __vacancyopjusttionswidget.opt-Employment Type__ Permanent __jobinformationwidget.freetext.ExternalReference__ REF13092B Share This vacancy has now expired. Please see similar roles below... Wir bei der Vattenfall Europe Sales GmbH suchen dich als Senior Data Scientist & ML Analyst (m/w/d) für Berlin oder Hamburg zur Verstärkung unseres Teams Customer Insight innerhalb der Abteilung Business Intelligence . In dieser Rolle übernimmst du Verantwortung für die Entwicklung, den Betrieb und die Weiterentwicklung geschäftsrelevant",
+      "discovery_source": "Official career page",
+      "application_deadline": "2026-12-14",
+      "last_verified": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "freshness": "Employer page checked 2026-12-12",
+      "id": "0edff86f5a88",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 67,
+      "fit_reasons": [
+        "Role alignment: Data Scientist",
+        "Skill overlap: Python, Machine learning",
+        "Hamburg location"
+      ],
+      "salary_min": 71000,
+      "salary_mid": 86000,
+      "salary_max": 101000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
+      "salary_confidence": "medium",
+      "map": {
+        "latitude": 53.54845,
+        "longitude": 10.00564,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2026-12-15",
+      "matched_skills": [
+        "Python",
+        "Machine learning"
+      ],
+      "domain_fit": "",
+      "skill_gaps": [
+        "Spark"
+      ]
+    },
+    {
+      "title": "Senior Business Analyst",
+      "company": "Vattenfall",
+      "location": "Hamburg",
+      "work_mode": "Hybrid / mobile work",
+      "level": "senior",
+      "url": "https://careers.vattenfall.com/job/senior-business-analyst-in-hamburg-jid-53604",
+      "date_posted": "2026-12-11T12:34:34+00:00",
+      "valid_through": "2126-12-11T12:34:34+00:00",
+      "description": "Are you passionate about working at the intersection of business and IT in an industry undergoing significant transformation and facing complex challenges? At Vattenfall, you will drive improvements that create real business value, today and for the future. Working closely with the business and a broad range of decision-makers, you will help shape meaningful change, contribute to Vattenfall’s important role in the Nordic electricity market, and support the development of a more sustainable energy system. As a Senior Business Analyst , you will lead business analysis and requirements management from the initial idea through to implementation. Acting as a key link between business and IT, you will collaborate with senior decision-makers, business stakeholders, and technical specialists, including Solution Architects and Product Owners. Combining strategic thinking with hands-on execution,",
+      "discovery_source": "Official career page",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "freshness": "Employer page checked 2026-12-12",
+      "id": "059b4d5b44c5",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 59,
+      "fit_reasons": [
+        "Role alignment: Business Analyst",
+        "Skill overlap: Stakeholder consulting",
+        "Hamburg location"
+      ],
+      "salary_min": 61000,
+      "salary_mid": 81000,
+      "salary_max": 101000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "map": {
+        "latitude": 53.55142,
+        "longitude": 10.00576,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-10",
+      "matched_skills": [
+        "Stakeholder consulting"
+      ],
+      "domain_fit": "product",
+      "skill_gaps": []
+    },
+    {
+      "title": "Intern - Business Insights & Analytics Consultant (gn)",
+      "company": "The Quality Group",
+      "location": "Hamburg, Germany",
+      "work_mode": "Hybrid",
+      "level": "intern",
+      "url": "https://job-boards.eu.greenhouse.io/thequalitygroupgmbh1/jobs/5055785101",
+      "date_posted": "",
+      "valid_through": "",
+      "description": "Intern - Business Insights & Analytics Consultant (gn) Hamburg (hybrid) Get the job Start: ab sofort | Level: Intern | Location: Hamburg,hybrid | Arbeitszeit: Vollzeit (40h/Woche) Du interessierst dich für Datenanalyse und willst wissen, wie aus Zahlen strategische Entscheidungen entstehen? Dann bewirb dich bei uns! Wir suchen einen Intern Business Insights & Analytics Consultant (gn) . Dich erwarten spannende Projekte, moderne BI-Tools und die Chance, echte Einblicke in datengetriebene Unternehmenssteuerung zu bekommen. Werde Teil unseres Teams – wir freuen uns auf dich! Deine Mission bei uns Du erstellst regelmäßige Berichte und Dashboards für das Top-Management mit klaren Handlungsempfehlungen. Du unterstützt bei datenbezogene Anfragen und führst eigenverantwortlich Analysen durch – insbesondere mit SQL. Du generierst strategisch relevante Insights durch eine Kombination aus internen",
+      "discovery_source": "Official career page",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "freshness": "Employer page checked 2026-12-12",
+      "id": "efe75d9c0263",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 52,
+      "fit_reasons": [
+        "Role alignment: Data Analytics Consultant",
+        "Skill overlap: SQL, Product analytics, E-commerce, Data visualization",
+        "Hamburg location",
+        "Relevant e-commerce / retail domain"
+      ],
+      "salary_min": 22000,
+      "salary_mid": 30000,
+      "salary_max": 38000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "map": {
+        "latitude": 53.54817,
+        "longitude": 9.98152,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-10",
+      "matched_skills": [
+        "SQL",
+        "Product analytics",
+        "E-commerce",
+        "Data visualization"
+      ],
+      "domain_fit": "retail",
+      "skill_gaps": []
+    },
+    {
+      "title": "Senior Consultant Data & Innovation I Data Driven Government (w/m/d)",
+      "company": "Capgemini Invent",
+      "location": "Hamburg, Germany",
+      "work_mode": "Hybrid",
+      "level": "senior",
+      "url": "https://job-boards.eu.greenhouse.io/capgeminideutschlandgmbh/jobs/4100651101",
+      "date_posted": "",
+      "valid_through": "",
+      "description": "Senior Consultant Data & Innovation I Data Driven Government (w/m/d) Berlin, Frankfurt am Main, Hamburg, Köln, München, Stuttgart Apply Wir bei Capgemini Invent glauben, dass unterschiedliche Perspektiven den Wandel vorantreiben. Als innovative Transformationsberater vereinen wir unsere strategischen, kreativen und wissenschaftlichen Fähigkeiten und arbeiten eng mit unseren Kunden zusammen, um zukunftsweisende Lösungen zu entwickeln. Hilf uns dabei, den Wandel voranzutreiben, der auf die Herausforderungen unserer Kunden von heute und morgen zugeschnitten ist. Informiert und validiert durch Wissenschaft und Daten. Verstärkt durch Kreativität und Design. Und das alles auf der Grundlage von Technologien. Deine Rolle Als Senior Consultant im Bereich Data Driven Government gestaltest du gemeinsam mit unseren Kund:innen aus dem öffentlichen Sektor datenbasierte Lösungen, um staatliche Prozesse",
+      "discovery_source": "Official career page",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "freshness": "Employer page checked 2026-12-12",
+      "id": "577625399817",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 51,
+      "fit_reasons": [
+        "Role alignment: Senior Data Analyst",
+        "Skill overlap: Machine learning",
+        "Hamburg location"
+      ],
+      "salary_min": 61000,
+      "salary_mid": 81000,
+      "salary_max": 101000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "map": {
+        "latitude": 53.54803,
+        "longitude": 9.98164,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-10",
+      "matched_skills": [
+        "Machine learning"
+      ],
+      "domain_fit": "",
+      "skill_gaps": []
+    },
+    {
+      "title": "CRO Manager - E-Commerce I Offer & Funnel (m/w/d)",
+      "company": "Edubini",
+      "location": "Hamburg, de",
+      "work_mode": "Hybrid / mobile work",
+      "level": "manager",
+      "url": "https://join.com/companies/edubini/17001112-cro-manager-e-commerce-i-offer-und-funnel-m-w-d",
+      "date_posted": "2026-11-05T12:12:37.937Z",
+      "description": "Über diese Rolle Du liebst es, den Engpass im Funnel zu finden und $100 Million Offers zu bauen? Als CRO Manager (m/w/d) verantwortest du die Performance unseres Onlineshops vom ersten Klick auf die Ad bis zum letzten Upsell. Du analysierst den Funnel von A bis Z, findest den Engpass und löst ihn mit besseren Offers, Funnels und Tests. Wir sind ein schnell wachsendes E-Commerce Scale Up mit Sitz in der Speicherstadt Hamburg. Unsere Mission ist es, Kinder mit innovativen Produkten für das lebenslange Lernen zu begeistern und das Leben von Millionen Familien liebevoller und bunter zu gestalten. Bewirb dich jetzt und gestalte aktiv die Zukunft eines dynamischen Unternehmens mit! Deine Aufgaben Offer Building: Du entwickelst Offers, Bundles und Angebotsmechaniken auf Basis von Consumer Psychology, die Conversion Rate und AOV steigern. Funnel Building: Du konzipierst Listicles, Advertorials,",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Employer page checked 2026-12-12",
+      "experimentation_query_date": "2026-12-09",
+      "last_seen": "2026-12-12",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "id": "9e5444300ab2",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 50,
+      "fit_reasons": [
+        "Role alignment: Analytics Manager",
+        "Skill overlap: Product analytics, E-commerce",
+        "Hamburg location",
+        "Relevant e-commerce / retail domain"
+      ],
+      "salary_min": 62000,
+      "salary_mid": 83000,
+      "salary_max": 104000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "map": {
+        "latitude": 53.55728,
+        "longitude": 9.99411,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-10",
+      "matched_skills": [
+        "Product analytics",
+        "E-commerce"
+      ],
+      "domain_fit": "retail",
+      "skill_gaps": [
+        "GA4"
+      ]
+    },
+    {
+      "title": "Senior Consultant (Gen) AI & Data Strategy (w/m/d)",
+      "company": "Capgemini Invent",
+      "location": "Hamburg, Germany",
+      "work_mode": "Hybrid",
+      "level": "senior",
+      "url": "https://job-boards.eu.greenhouse.io/capgeminideutschlandgmbh/jobs/4100659101",
+      "date_posted": "",
+      "valid_through": "",
+      "description": "Senior Consultant (Gen) AI & Data Strategy (w/m/d) Berlin, Frankfurt am Main, Hamburg, Köln, München, Stuttgart Apply Wir bei Capgemini Invent glauben, dass unterschiedliche Perspektiven den Wandel vorantreiben. Als innovative Transformationsberater vereinen wir unsere strategischen, kreativen und wissenschaftlichen Fähigkeiten und arbeiten eng mit unseren Kunden zusammen, um zukunftsweisende Lösungen zu entwickeln. Hilf uns dabei, den Wandel voranzutreiben, der auf die Herausforderungen unserer Kunden von heute und morgen zugeschnitten ist. Informiert und validiert durch Wissenschaft und Daten. Verstärkt durch Kreativität und Design. Und das alles auf der Grundlage von Technologien. Deine Rolle Als Senior Consultant im Bereich (Gen) AI & Data Strategy gestaltest du datengetriebene Transformationen und entwickelst innovative AI-Strategien für unsere Kunden. Konzeption innovativer, dateng",
+      "discovery_source": "Official career page",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "freshness": "Employer page checked 2026-12-12",
+      "id": "ae34df76e683",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 47,
+      "fit_reasons": [
+        "Role alignment: Senior Data Analyst",
+        "Hamburg location"
+      ],
+      "salary_min": 61000,
+      "salary_mid": 81000,
+      "salary_max": 101000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "map": {
+        "latitude": 53.54958,
+        "longitude": 9.99282,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-10",
+      "matched_skills": [],
+      "domain_fit": "",
+      "skill_gaps": []
+    },
+    {
+      "title": "Analytics - Future Leaders Graduate Program",
+      "company": "Picnic",
+      "location": "Hamburg, Germany",
+      "work_mode": "",
+      "level": "junior",
+      "url": "https://jobs.picnic.app/en/jobs/JUP8O80C",
+      "date_posted": "",
+      "valid_through": "",
+      "description": "Analytics - Future Leaders Graduate Program Graduate Programs 📍Hamburg Apply Directly Real ownership. Real impact. Builder from day one. Tricks of the trade Your Picnic Path Your superpowers Why Picnic? Picnic Perks FAQ Real ownership. Real impact. Builder from day one. Are you an ambitious graduate ready to tackle complex , real-world challenges at the intersection of data, business strategy and tech? The Analytics - Future Leaders Graduate role at Picnic is your launchpad for exceptional talents. From day one, you join a team, own a part of the business, and become an expert in your field. Tricks of the trade Lead with ambition : Bring your relentless determination, creativity, and grit. Take the driver’s seat and redefine the grocery shopping experience for millions. You will be expected to think independently, move fast, and deliver results Steep learning curve : Your growth comes fr",
+      "discovery_source": "Official career page",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "freshness": "Employer page checked 2026-12-12",
+      "id": "7129f653899d",
+      "work_mode_fit": "unclear",
+      "work_mode_note": "Hybrid or remote policy is not stated; verify on the job page",
+      "match_score": 47,
+      "fit_reasons": [
+        "Role alignment: Analytics Manager",
+        "Skill overlap: SQL, Python, E-commerce",
+        "Hamburg location",
+        "Relevant e-commerce / retail domain"
+      ],
+      "salary_min": 48000,
+      "salary_mid": 59000,
+      "salary_max": 70000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
+      "salary_confidence": "medium",
+      "map": {
+        "latitude": 53.54775,
+        "longitude": 10.00588,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-10",
+      "matched_skills": [
+        "SQL",
+        "Python",
+        "E-commerce"
+      ],
+      "domain_fit": "retail",
+      "skill_gaps": []
+    },
+    {
+      "title": "Senior Conversion Rate Optimization Manager (m/w/d)",
+      "company": "Your Closet",
+      "location": "Rheinbach",
+      "work_mode": "Remote",
+      "level": "manager",
+      "url": "https://deinschrank-recruiting.jobs.personio.de/job/2873513",
+      "date_posted": "2026-11-03",
+      "description": "Stellenausschreibung Mit unserer Marke deinSchrank.de stehen wir für maßgefertigte Möbel „Made in Germany“. In unserer eigenen Produktion fertigen wir in Losgröße 1 und begeistern Kundinnen und Kunden in ganz Europa – überwiegend über unsere digitalen Kanäle. Unser Marketing bauen wir gerade neu auf. Ein zentraler Hebel für unser Wachstum ist eine konsequent getestete Customer Experience – vom ersten Besuch über die Planung im Konfigurator bis zur Bestellung. Dafür suchen wir zum nächstmöglichen Zeitpunkt – remote aus ganz Deutschland – eine erfahrene Persönlichkeit als Senior Conversion Rate Optimization Manager (m/w/d) . Beschreibung Das erwartet dich Du verantwortest die Conversion-Optimierung unserer Online-Shops und baust ein systematisches Testprogramm auf, in dem dauerhaft Tests laufen. Du entwickelst Hypothesen aus Daten, Nutzerverhalten, Kundenfeedback und Wettbewerbsvergleichen",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Employer page checked 2026-12-12",
+      "experimentation_query_date": "2026-12-09",
+      "last_seen": "2026-12-12",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "id": "3265de043115",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Remote eligibility appears compatible with Hamburg",
+      "match_score": 45,
+      "fit_reasons": [
+        "Role alignment: Analytics Manager",
+        "Skill overlap: E-commerce",
+        "Relevant e-commerce / retail domain"
+      ],
+      "salary_min": 62000,
+      "salary_mid": 83000,
+      "salary_max": 104000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "archive_on": "2027-02-10",
+      "matched_skills": [
+        "E-commerce"
+      ],
+      "domain_fit": "retail",
+      "skill_gaps": [
+        "GA4"
+      ]
+    }
+  ],
+  "archived_jobs": [
     {
       "title": "Senior Data Scientist — Search Engine",
       "company": "ABOUT YOU",
@@ -76,7 +773,9 @@
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
       "brave_query_date": "2026-10-16",
-      "confirmed_by": "Brave Search API"
+      "confirmed_by": "Brave Search API",
+      "archive_reason": "Employer posting returned HTTP 404",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Data Scientist (w/m/d) - AI & Automation",
@@ -107,11 +806,11 @@
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 78000,
-      "salary_mid": 87000,
-      "salary_max": 96000,
+      "salary_min": 71000,
+      "salary_mid": 86000,
+      "salary_max": 101000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
       "salary_confidence": "medium",
       "map": {
         "latitude": 53.580257,
@@ -122,15 +821,17 @@
         "source_url": "https://www.fielmann-group.com/fileadmin/fielmann/Dokumente/Hauptversammlung/2025/DE/Hinweise_zum_Datenschutz.pdf",
         "osm_url": "https://www.openstreetmap.org/node/1214564522",
         "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
+      },
+      "archive_reason": "Employer posting returned HTTP 404",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Product Data Analyst (m/f/d) – Hamburg",
-      "company": "Freenow by Lyft",
+      "company": "FREE NOW",
       "location": "Hamburg or Berlin, Germany",
       "work_mode": "Hybrid",
       "level": "experienced",
-      "url": "https://experimentationjobs.com/job/freenow-product-data-analyst-hamburg-or-berlin-germany/",
+      "url": "",
       "date_posted": "2026-08-21",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
@@ -152,22 +853,20 @@
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 70000,
+      "salary_min": 58000,
       "salary_mid": 78000,
-      "salary_max": 86000,
+      "salary_max": 98000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "medium",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
       "map": {
-        "latitude": 53.543902,
-        "longitude": 9.919623,
-        "label": "Freenow by Lyft · Hamburg office",
-        "precision": "verified employer office",
-        "address": "Neumühlen 19, 22763 Hamburg, Germany",
-        "source_url": "https://www.free-now.com/de/office-information/hamburg/",
-        "osm_url": "https://www.openstreetmap.org/way/19743129",
-        "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
+        "latitude": 53.54422,
+        "longitude": 9.99152,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_reason": "The discovery source has no direct employer application link",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Senior Data Analyst – Experimentation & A/B Testing",
@@ -175,7 +874,7 @@
       "location": "Hamburg, Germany",
       "work_mode": "Hybrid",
       "level": "senior",
-      "url": "https://experimentationjobs.com/job/adjoe-senior-data-analyst-experimentation-a-b-testing-hamburg-germany/",
+      "url": "",
       "date_posted": "2026-08-19",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
@@ -196,11 +895,11 @@
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 78000,
+      "salary_min": 71000,
       "salary_mid": 87000,
-      "salary_max": 96000,
+      "salary_max": 103000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
       "salary_confidence": "medium",
       "map": {
         "latitude": 53.559077,
@@ -211,7 +910,9 @@
         "source_url": "https://applike-group.com/imprint/",
         "osm_url": "https://www.openstreetmap.org/node/7146806439",
         "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
+      },
+      "archive_reason": "The discovery source has no direct employer application link",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Senior Data Analyst, ML & Experimentation",
@@ -219,7 +920,7 @@
       "location": "Hamburg, Germany",
       "work_mode": "Hybrid",
       "level": "senior",
-      "url": "https://experimentationjobs.com/job/adjoe-senior-data-analyst-ml-and-experimentation-hamburg-germany/",
+      "url": "",
       "date_posted": "2026-11-13",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
@@ -240,11 +941,11 @@
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 78000,
+      "salary_min": 71000,
       "salary_mid": 87000,
-      "salary_max": 96000,
+      "salary_max": 103000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
       "salary_confidence": "medium",
       "map": {
         "latitude": 53.559077,
@@ -255,40 +956,9 @@
         "source_url": "https://applike-group.com/imprint/",
         "osm_url": "https://www.openstreetmap.org/node/7146806439",
         "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
-    },
-    {
-      "title": "Senior Product Analyst",
-      "company": "Redcare Pharmacy",
-      "location": "Germany (Remote)",
-      "work_mode": "Remote",
-      "level": "senior",
-      "url": "https://experimentationjobs.com/job/redcare-pharmacy-senior-product-analyst-germany-remote/",
-      "date_posted": "2026-11-09",
-      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
-      "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-11",
-      "experimentation_query_date": "2026-12-11",
-      "last_seen": "2026-12-11",
-      "id": "0467258972f0",
-      "application_deadline": "",
-      "work_mode_fit": "fit",
-      "work_mode_note": "Remote eligibility appears compatible with Hamburg",
-      "match_score": 64,
-      "matched_skills": [
-        "Experimentation"
-      ],
-      "fit_reasons": [
-        "Role alignment: Product Analyst",
-        "Skill overlap: Experimentation"
-      ],
-      "skill_gaps": [],
-      "salary_min": 78000,
-      "salary_mid": 87000,
-      "salary_max": 96000,
-      "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "medium"
+      },
+      "archive_reason": "The discovery source has no direct employer application link",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Senior Data Scientist - Search (all genders) | Careers",
@@ -318,11 +988,11 @@
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 77000,
+      "salary_min": 71000,
       "salary_mid": 86000,
-      "salary_max": 95000,
+      "salary_max": 101000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
       "salary_confidence": "medium",
       "map": {
         "latitude": 53.549264,
@@ -334,7 +1004,9 @@
         "osm_url": "https://www.openstreetmap.org/way/45851583",
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
-      "confirmed_by": "Brave Search API"
+      "confirmed_by": "Brave Search API",
+      "archive_reason": "Employer posting returned HTTP 404",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Senior Data Scientist (m/f/d)",
@@ -361,11 +1033,11 @@
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 77000,
+      "salary_min": 71000,
       "salary_mid": 86000,
-      "salary_max": 95000,
+      "salary_max": 101000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
       "salary_confidence": "medium",
       "map": {
         "latitude": 53.549264,
@@ -376,7 +1048,9 @@
         "source_url": "https://corporate.aboutyou.de/en/legal-notice",
         "osm_url": "https://www.openstreetmap.org/way/45851583",
         "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
+      },
+      "archive_reason": "Employer posting returned HTTP 404",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "100% Remote/Freelanceship: Senior Data Analyst (gn.) in Hamburg | XING Jobs",
@@ -384,7 +1058,7 @@
       "location": "Hamburg area",
       "work_mode": "Remote",
       "level": "senior",
-      "url": "https://www.xing.com/jobs/hamburg-100-remote-freelanceship-senior-data-analyst-gn-124770282",
+      "url": "",
       "date_posted": "",
       "description": "XING – Dein persönlicher Begleiter durchs Berufsleben. Mehr Präsenz - Werde jetzt Teil des größten beruflichen Netzwerks in D-A-CH. Wertvolle Kontakte-Vernetz Dich mit über 19 Mio. Mitgliedern. Größte Sicherheit -Verlass Dich bei XING auf größtmögliche Datensicherheit. XING kostenlos nutzen.",
       "discovery_source": "Brave Search API — daily request budget",
@@ -402,11 +1076,11 @@
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 78000,
+      "salary_min": 71000,
       "salary_mid": 87000,
-      "salary_max": 96000,
+      "salary_max": 103000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
       "salary_confidence": "medium",
       "map": {
         "latitude": 53.539079,
@@ -418,7 +1092,9 @@
         "osm_url": "https://www.openstreetmap.org/relation/15812591",
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
-      "confirmed_by": "Brave Search API"
+      "confirmed_by": "Brave Search API",
+      "archive_reason": "The link is not a job-specific employer page",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Product Data Analyst (m/f/d) - Berlin | Freenow",
@@ -447,19 +1123,21 @@
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 70000,
+      "salary_min": 58000,
       "salary_mid": 78000,
-      "salary_max": 86000,
+      "salary_max": 98000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "medium",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
       "map": {
         "latitude": 53.54711,
         "longitude": 10.0007,
         "label": "Hamburg",
         "precision": "city area"
       },
-      "confirmed_by": "Brave Search API"
+      "confirmed_by": "Brave Search API",
+      "archive_reason": "Employer posting could not be verified",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "(Senior) Data Scientist (m/f/d) - Service Configuration Intelligence in Hamburg | XING Jobs",
@@ -467,7 +1145,7 @@
       "location": "Hamburg area",
       "work_mode": "",
       "level": "senior",
-      "url": "https://www.xing.com/jobs/hamburg-senior-data-scientist-service-configuration-intelligence-133131102",
+      "url": "",
       "date_posted": "",
       "description": "XING – Dein persönlicher Begleiter durchs Berufsleben. Mehr Präsenz - Werde jetzt Teil des größten beruflichen Netzwerks in D-A-CH. Wertvolle Kontakte-Vernetz Dich mit über 19 Mio. Mitgliedern. Größte Sicherheit -Verlass Dich bei XING auf größtmögliche Datensicherheit. XING kostenlos nutzen.",
       "discovery_source": "Brave Search API — daily request budget",
@@ -486,11 +1164,11 @@
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 77000,
+      "salary_min": 71000,
       "salary_mid": 86000,
-      "salary_max": 95000,
+      "salary_max": 101000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
       "salary_confidence": "medium",
       "map": {
         "latitude": 53.539079,
@@ -501,7 +1179,9 @@
         "source_url": "https://new-work.se/en/privacy-notice",
         "osm_url": "https://www.openstreetmap.org/relation/15812591",
         "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
+      },
+      "archive_reason": "The link is not a job-specific employer page",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Data Analyst – Everyday Banking",
@@ -509,7 +1189,7 @@
       "location": "Berlin, Germany",
       "work_mode": "Remote",
       "level": "experienced",
-      "url": "https://experimentationjobs.com/job/n26-data-analyst-everyday-banking-berlin-germany/",
+      "url": "",
       "date_posted": "2026-09-20",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
@@ -529,12 +1209,14 @@
         "Skill overlap: Experimentation"
       ],
       "skill_gaps": [],
-      "salary_min": 69000,
+      "salary_min": 63000,
       "salary_mid": 77000,
-      "salary_max": 85000,
+      "salary_max": 91000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "medium"
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
+      "salary_confidence": "medium",
+      "archive_reason": "The discovery source has no direct employer application link",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Data Analyst, ML & Experimentation",
@@ -542,7 +1224,7 @@
       "location": "Hamburg, Germany",
       "work_mode": "Hybrid",
       "level": "experienced",
-      "url": "https://experimentationjobs.com/job/adjoe-data-analyst-ml-experimentation-hamburg-germany/",
+      "url": "",
       "date_posted": "2026-10-11",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
@@ -563,11 +1245,11 @@
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 69000,
+      "salary_min": 63000,
       "salary_mid": 77000,
-      "salary_max": 85000,
+      "salary_max": 91000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
       "salary_confidence": "medium",
       "map": {
         "latitude": 53.559077,
@@ -578,7 +1260,9 @@
         "source_url": "https://applike-group.com/imprint/",
         "osm_url": "https://www.openstreetmap.org/node/7146806439",
         "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
+      },
+      "archive_reason": "The discovery source has no direct employer application link",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Marketing & Growth Data Analyst",
@@ -586,7 +1270,7 @@
       "location": "Germany (Remote)",
       "work_mode": "Remote",
       "level": "experienced",
-      "url": "https://experimentationjobs.com/job/finance-net-marketing-and-growth-data-analyst-germany-remote/",
+      "url": "",
       "date_posted": "2026-11-09",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
@@ -606,56 +1290,14 @@
         "Skill overlap: Experimentation"
       ],
       "skill_gaps": [],
-      "salary_min": 69000,
+      "salary_min": 63000,
       "salary_mid": 77000,
-      "salary_max": 85000,
+      "salary_max": 91000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "medium"
-    },
-    {
-      "title": "Data Analyst – Marketing Data Analytics",
-      "company": "ABOUT YOU",
-      "location": "Hamburg, Germany",
-      "work_mode": "Hybrid",
-      "level": "experienced",
-      "url": "https://experimentationjobs.com/job/about-you-data-analyst-marketing-data-analytics-hamburg-germany/",
-      "date_posted": "2026-12-04",
-      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
-      "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-11",
-      "experimentation_query_date": "2026-12-11",
-      "last_seen": "2026-12-11",
-      "id": "c6c7b4d269db",
-      "application_deadline": "",
-      "work_mode_fit": "fit",
-      "work_mode_note": "Hybrid work in the Hamburg area is stated",
-      "match_score": 54,
-      "matched_skills": [
-        "Experimentation"
-      ],
-      "fit_reasons": [
-        "Role alignment: Senior Data Analyst",
-        "Skill overlap: Experimentation",
-        "Hamburg location"
-      ],
-      "skill_gaps": [],
-      "salary_min": 69000,
-      "salary_mid": 77000,
-      "salary_max": 85000,
-      "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
       "salary_confidence": "medium",
-      "map": {
-        "latitude": 53.549264,
-        "longitude": 9.995625,
-        "label": "ABOUT YOU · Hamburg office",
-        "precision": "verified employer office",
-        "address": "Domstraße 10, 20095 Hamburg, Germany",
-        "source_url": "https://corporate.aboutyou.de/en/legal-notice",
-        "osm_url": "https://www.openstreetmap.org/way/45851583",
-        "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
+      "archive_reason": "The discovery source has no direct employer application link",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Senior CRO & Funnel Marketing Manager",
@@ -663,7 +1305,7 @@
       "location": "Germany (Remote)",
       "work_mode": "Remote",
       "level": "manager",
-      "url": "https://experimentationjobs.com/job/evolve-digital-senior-cro-and-funnel-marketing-manager-germany-remote/",
+      "url": "",
       "date_posted": "2026-12-04",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
@@ -674,22 +1316,24 @@
       "application_deadline": "",
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
-      "match_score": 48,
+      "match_score": 53,
       "matched_skills": [
         "Experimentation",
         "Product analytics"
       ],
       "fit_reasons": [
-        "Role alignment: Senior Data Analyst",
+        "Role alignment: Analytics Manager",
         "Skill overlap: Experimentation, Product analytics"
       ],
       "skill_gaps": [],
-      "salary_min": 75000,
+      "salary_min": 62000,
       "salary_mid": 83000,
-      "salary_max": 91000,
+      "salary_max": 104000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "low"
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "archive_reason": "The discovery source has no direct employer application link",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Business Analyst (m/w/d) Business Intelligence",
@@ -708,35 +1352,37 @@
       "id": "78063ddcbf48",
       "work_mode_fit": "unclear",
       "work_mode_note": "Hybrid or remote policy is not stated; verify on the job page",
-      "match_score": 45,
+      "match_score": 51,
       "matched_skills": [
         "Data visualization"
       ],
       "fit_reasons": [
-        "Role alignment: Business Analyst",
+        "Role alignment: Business Intelligence",
         "Skill overlap: Data visualization",
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 65000,
+      "salary_min": 54000,
       "salary_mid": 72000,
-      "salary_max": 79000,
+      "salary_max": 90000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "medium",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
       "map": {
         "latitude": 53.54528,
         "longitude": 10.00705,
         "label": "Hamburg",
         "precision": "city area"
-      }
+      },
+      "archive_reason": "Employer posting returned HTTP 410",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "(Junior) Data Analyst Campaigning (w/m/d)",
       "company": "Freenet Group",
       "location": "Hamburg, Germany",
       "work_mode": "Hybrid / mobile work",
-      "level": "manager",
+      "level": "junior",
       "url": "https://karriere.freenet-group.de/?page=home&action=view&id=ffw07hn0ky4aoj5xgd5ddf72blhte89&mandator_template_id=1",
       "date_posted": "",
       "valid_through": "",
@@ -748,7 +1394,7 @@
       "id": "5b81070d7169",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
-      "match_score": 43,
+      "match_score": 37,
       "matched_skills": [],
       "fit_reasons": [
         "Role alignment: Senior Data Analyst",
@@ -757,11 +1403,11 @@
       "skill_gaps": [
         "AWS"
       ],
-      "salary_min": 82000,
-      "salary_mid": 91000,
-      "salary_max": 100000,
+      "salary_min": 48000,
+      "salary_mid": 59000,
+      "salary_max": 70000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
       "salary_confidence": "medium",
       "map": {
         "latitude": 53.60138,
@@ -772,81 +1418,9 @@
         "source_url": "https://www.freenet.ag/binaries/_ts_1743426272688/content/assets/freenetgroup/pdf/ir-englisch/hauptversammlung/2025/agm_2025_invitation-agenda.pdf",
         "osm_url": "https://www.openstreetmap.org/node/3451511483",
         "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
-    },
-    {
-      "title": "Senior Conversion Rate Optimization Manager",
-      "company": "Your Closet",
-      "location": "Germany (Remote)",
-      "work_mode": "Remote",
-      "level": "manager",
-      "url": "https://experimentationjobs.com/job/your-closet-senior-conversion-rate-optimization-manager-germany-remote/",
-      "date_posted": "2026-11-10",
-      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
-      "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-09",
-      "experimentation_query_date": "2026-12-09",
-      "last_seen": "2026-12-09",
-      "id": "3265de043115",
-      "application_deadline": "",
-      "work_mode_fit": "fit",
-      "work_mode_note": "Remote eligibility appears compatible with Hamburg",
-      "match_score": 43,
-      "matched_skills": [
-        "Experimentation"
-      ],
-      "fit_reasons": [
-        "Role alignment: Senior Data Analyst",
-        "Skill overlap: Experimentation"
-      ],
-      "skill_gaps": [],
-      "salary_min": 75000,
-      "salary_mid": 83000,
-      "salary_max": 91000,
-      "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "low"
-    },
-    {
-      "title": "CRO Manager – E-Commerce I Offer & Funnel",
-      "company": "Edubini",
-      "location": "Hamburg, Germany",
-      "work_mode": "Hybrid",
-      "level": "manager",
-      "url": "https://experimentationjobs.com/job/edubini-cro-manager-e-commerce-i-offer-and-funnel-hamburg-germany/",
-      "date_posted": "2026-12-04",
-      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
-      "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-09",
-      "experimentation_query_date": "2026-12-09",
-      "last_seen": "2026-12-09",
-      "id": "9e5444300ab2",
-      "application_deadline": "",
-      "work_mode_fit": "fit",
-      "work_mode_note": "Hybrid work in the Hamburg area is stated",
-      "match_score": 43,
-      "matched_skills": [
-        "Experimentation",
-        "Product analytics",
-        "E-commerce"
-      ],
-      "fit_reasons": [
-        "Skill overlap: Experimentation, Product analytics, E-commerce",
-        "Hamburg location"
-      ],
-      "skill_gaps": [],
-      "salary_min": 75000,
-      "salary_mid": 83000,
-      "salary_max": 91000,
-      "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "low",
-      "map": {
-        "latitude": 53.55029,
-        "longitude": 9.99446,
-        "label": "Hamburg",
-        "precision": "city area"
-      }
+      },
+      "archive_reason": "The page no longer shows a specific vacancy",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "E-Commerce Consultant / CRO & Datenanalyst:in (m/w/d)",
@@ -854,7 +1428,7 @@
       "location": "Germany (Remote)",
       "work_mode": "Remote",
       "level": "experienced",
-      "url": "https://experimentationjobs.com/job/tante-e-e-commerce-consultant-cro-datenanalystin-mwd-germany-remote/",
+      "url": "",
       "date_posted": "2026-08-21",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
@@ -865,21 +1439,24 @@
       "application_deadline": "",
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
-      "match_score": 39,
+      "match_score": 48,
       "matched_skills": [
         "Experimentation",
         "E-commerce"
       ],
       "fit_reasons": [
+        "Role alignment: Data Analytics Consultant",
         "Skill overlap: Experimentation, E-commerce"
       ],
       "skill_gaps": [],
-      "salary_min": 63000,
-      "salary_mid": 70000,
-      "salary_max": 77000,
+      "salary_min": 54000,
+      "salary_mid": 72000,
+      "salary_max": 90000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "low"
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "archive_reason": "The discovery source has no direct employer application link",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Financial Analyst (w/m/d) / Controlling",
@@ -905,12 +1482,12 @@
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 70000,
-      "salary_mid": 78000,
-      "salary_max": 86000,
+      "salary_min": 71000,
+      "salary_mid": 87000,
+      "salary_max": 103000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "low",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
+      "salary_confidence": "medium",
       "map": {
         "latitude": 53.580257,
         "longitude": 10.030299,
@@ -920,7 +1497,9 @@
         "source_url": "https://www.fielmann-group.com/fileadmin/fielmann/Dokumente/Hauptversammlung/2025/DE/Hinweise_zum_Datenschutz.pdf",
         "osm_url": "https://www.openstreetmap.org/node/1214564522",
         "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
+      },
+      "archive_reason": "Employer posting returned HTTP 404",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Data Protection Manager / Legal Counsel (all genders)",
@@ -946,11 +1525,11 @@
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 75000,
+      "salary_min": 62000,
       "salary_mid": 83000,
-      "salary_max": 91000,
+      "salary_max": 104000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_source": "Estimate: indicative role-family and seniority model",
       "salary_confidence": "low",
       "map": {
         "latitude": 53.583019,
@@ -961,7 +1540,9 @@
         "source_url": "https://www.beiersdorf.com/career/locations/headquarters",
         "osm_url": "https://www.openstreetmap.org/way/1187653917",
         "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
+      },
+      "archive_reason": "Employer posting returned HTTP 404",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Fullstack Shopify Entwickler*in (m/w/d) – Schwerpunkt A/B-Testing & CRO – Remote",
@@ -969,7 +1550,7 @@
       "location": "Germany (Remote)",
       "work_mode": "Remote",
       "level": "experienced",
-      "url": "https://experimentationjobs.com/job/naturtreu-fullstack-shopify-entwicklerin-mwd-schwerpunkt-ab-testing-cro-remote/",
+      "url": "",
       "date_posted": "2026-09-28",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
@@ -988,19 +1569,21 @@
         "Skill overlap: Experimentation"
       ],
       "skill_gaps": [],
-      "salary_min": 63000,
+      "salary_min": 52000,
       "salary_mid": 70000,
-      "salary_max": 77000,
+      "salary_max": 88000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "low"
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "archive_reason": "The discovery source has no direct employer application link",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "(Senior) Manager Business Analytics (w/m/d)",
       "company": "Freenet Group",
       "location": "Hamburg, Germany",
       "work_mode": "Hybrid / mobile work",
-      "level": "lead",
+      "level": "manager",
       "url": "https://karriere.freenet-group.de/?page=home&action=view&id=txjsey3qi11xiv03m87bct63iqn64bg&mandator_template_id=1",
       "date_posted": "",
       "valid_through": "",
@@ -1012,19 +1595,19 @@
       "id": "ef0b466b5fdd",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
-      "match_score": 34,
+      "match_score": 53,
       "matched_skills": [],
       "fit_reasons": [
-        "Role alignment: Business Analyst",
+        "Role alignment: Analytics Manager",
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 76000,
-      "salary_mid": 84000,
-      "salary_max": 92000,
+      "salary_min": 75000,
+      "salary_mid": 91000,
+      "salary_max": 107000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "low",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
+      "salary_confidence": "medium",
       "map": {
         "latitude": 53.60138,
         "longitude": 9.989452,
@@ -1034,14 +1617,16 @@
         "source_url": "https://www.freenet.ag/binaries/_ts_1743426272688/content/assets/freenetgroup/pdf/ir-englisch/hauptversammlung/2025/agm_2025_invitation-agenda.pdf",
         "osm_url": "https://www.openstreetmap.org/node/3451511483",
         "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
+      },
+      "archive_reason": "The application page now shows a different vacancy",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "(Senior) Web Analytics Specialist (w/m/d)",
       "company": "Fielmann",
       "location": "Hamburg, Hamburg, DE",
       "work_mode": "Hybrid / mobile work",
-      "level": "manager",
+      "level": "senior",
       "url": "https://jobs.fielmann.com/en/job-offers/detail/63249-senior-web-analytics-specialist-wmd",
       "date_posted": "",
       "valid_through": "",
@@ -1053,19 +1638,19 @@
       "id": "c1c7958a13c2",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
-      "match_score": 34,
+      "match_score": 42,
       "matched_skills": [],
       "fit_reasons": [
-        "Role alignment: Senior Data Analyst",
+        "Role alignment: Analytics Manager",
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 75000,
-      "salary_mid": 83000,
-      "salary_max": 91000,
+      "salary_min": 71000,
+      "salary_mid": 87000,
+      "salary_max": 103000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "low",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
+      "salary_confidence": "medium",
       "map": {
         "latitude": 53.580257,
         "longitude": 10.030299,
@@ -1075,7 +1660,9 @@
         "source_url": "https://www.fielmann-group.com/fileadmin/fielmann/Dokumente/Hauptversammlung/2025/DE/Hinweise_zum_Datenschutz.pdf",
         "osm_url": "https://www.openstreetmap.org/node/1214564522",
         "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
+      },
+      "archive_reason": "Employer posting returned HTTP 404",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "CRO Manager",
@@ -1083,7 +1670,7 @@
       "location": "Hamburg, Germany",
       "work_mode": "Hybrid",
       "level": "manager",
-      "url": "https://experimentationjobs.com/job/edubini-cro-manager-hamburg-germany/",
+      "url": "",
       "date_posted": "2026-11-09",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
@@ -1094,27 +1681,30 @@
       "application_deadline": "",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
-      "match_score": 33,
+      "match_score": 48,
       "matched_skills": [
         "Experimentation"
       ],
       "fit_reasons": [
+        "Role alignment: Analytics Manager",
         "Skill overlap: Experimentation",
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 75000,
+      "salary_min": 62000,
       "salary_mid": 83000,
-      "salary_max": 91000,
+      "salary_max": 104000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_source": "Estimate: indicative role-family and seniority model",
       "salary_confidence": "low",
       "map": {
         "latitude": 53.55897,
         "longitude": 9.98341,
         "label": "Hamburg",
         "precision": "city area"
-      }
+      },
+      "archive_reason": "The application page now shows a different vacancy",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Junior CRO & Shop-Konzeption Berater",
@@ -1122,7 +1712,7 @@
       "location": "Germany (Remote)",
       "work_mode": "Remote",
       "level": "junior",
-      "url": "https://experimentationjobs.com/job/evolve-digital-junior-cro-and-shop-konzeption-berater-germany-remote/",
+      "url": "",
       "date_posted": "2026-12-04",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
@@ -1141,12 +1731,14 @@
         "Skill overlap: Experimentation"
       ],
       "skill_gaps": [],
-      "salary_min": 48000,
-      "salary_mid": 53000,
-      "salary_max": 58000,
+      "salary_min": 41000,
+      "salary_mid": 55000,
+      "salary_max": 69000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "low"
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "archive_reason": "The discovery source has no direct employer application link",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Global Brand Health Consultant - Consumer Insights (all genders)",
@@ -1175,12 +1767,12 @@
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 29000,
-      "salary_mid": 32000,
-      "salary_max": 35000,
+      "salary_min": 22000,
+      "salary_mid": 30000,
+      "salary_max": 38000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "medium",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
       "map": {
         "latitude": 53.583019,
         "longitude": 9.958834,
@@ -1190,7 +1782,9 @@
         "source_url": "https://www.beiersdorf.com/career/locations/headquarters",
         "osm_url": "https://www.openstreetmap.org/way/1187653917",
         "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
+      },
+      "archive_reason": "Employer posting returned HTTP 404",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Brand Health Consultant - Consumer Insights (all genders)",
@@ -1219,12 +1813,12 @@
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 29000,
-      "salary_mid": 32000,
-      "salary_max": 35000,
+      "salary_min": 22000,
+      "salary_mid": 30000,
+      "salary_max": 38000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
-      "salary_confidence": "medium",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
       "map": {
         "latitude": 53.583019,
         "longitude": 9.958834,
@@ -1234,7 +1828,9 @@
         "source_url": "https://www.beiersdorf.com/career/locations/headquarters",
         "osm_url": "https://www.openstreetmap.org/way/1187653917",
         "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
+      },
+      "archive_reason": "Employer posting returned HTTP 404",
+      "archived_at": "2026-12-12"
     },
     {
       "title": "Working Student Digitalization & Insights (all genders)",
@@ -1263,11 +1859,11 @@
         "Hamburg location"
       ],
       "skill_gaps": [],
-      "salary_min": 32000,
+      "salary_min": 29000,
       "salary_mid": 35000,
-      "salary_max": 38000,
+      "salary_max": 41000,
       "salary_currency": "EUR",
-      "salary_source": "Estimate: BA Entgeltatlas 2025 + role/level/fit adjustment",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
       "salary_confidence": "medium",
       "map": {
         "latitude": 53.583019,
@@ -1278,10 +1874,52 @@
         "source_url": "https://www.beiersdorf.com/career/locations/headquarters",
         "osm_url": "https://www.openstreetmap.org/way/1187653917",
         "location_note": "Employer office reference; the vacancy may use another worksite."
-      }
-    }
-  ],
-  "archived_jobs": [
+      },
+      "archive_reason": "Employer posting returned HTTP 404",
+      "archived_at": "2026-12-12"
+    },
+    {
+      "title": "Sachbearbeiter Seefracht Import FCL Pricing (m/w/d) Hamburg",
+      "company": "Kühne+Nagel",
+      "location": "Hamburg, Hamburg, Germany",
+      "work_mode": "",
+      "level": "experienced",
+      "url": "https://jobs.kuehne-nagel.com/global/en/job/14873/sachbearbeiter-seefracht-import-fcl-pricing-m-w-d-hamburg",
+      "date_posted": "2026-12-12",
+      "valid_through": "",
+      "description": "Mehr als ein Job Du kennst die Seefracht, arbeitest sicher mit Raten und erkennst, worauf es bei wettbewerbsfähigen Konditionen ankommt? Als Sachbearbeiter Seefracht Import FCL Pricing (m/w/d) steuerst du bei Kuehne+Nagel wichtige Preis- und Marktinformationen für den FCL-Import. Dabei arbeitest du an unserem Standort in Hamburg und profitierst von einer 38-Stunden-Woche. This job is more than you imagine. ‎ An unserem Standort Beim Schröderschen Hof 7, 21109 Hamburg, bist du für das Pricing im Seefracht Import FCL tätig. Du analysierst Raten, Volumen und Marktentwicklungen, pflegst Einkaufskonditionen und unterstützt die lokalen Pricing-Verantwortlichen mit belastbaren Daten, Tools und Verkaufsempfehlungen. Dabei arbeitest du eng mit Pricing, Trade Management und weiteren internen Schnittstellen zusammen. Dein Erfolg zeigt sich in transparenten Konditionen, fundierten Preisentscheidunge",
+      "discovery_source": "Official career page",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "freshness": "Employer page checked 2026-12-12",
+      "id": "3424b3a16d74",
+      "work_mode_fit": "unclear",
+      "work_mode_note": "Hybrid or remote policy is not stated; verify on the job page",
+      "match_score": 45,
+      "matched_skills": [],
+      "fit_reasons": [
+        "Role alignment: Pricing",
+        "Hamburg location"
+      ],
+      "skill_gaps": [],
+      "salary_min": 52000,
+      "salary_mid": 70000,
+      "salary_max": 88000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "map": {
+        "latitude": 53.54944,
+        "longitude": 9.98129,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-10",
+      "domain_fit": "",
+      "archive_reason": "Employer page says the vacancy has closed",
+      "archived_at": "2026-12-12"
+    },
     {
       "title": "Data Analyst (all genders) — Supply Data Solutions",
       "company": "ABOUT YOU",
@@ -1750,7 +2388,7 @@
       "location": "Hamburg, Germany",
       "work_mode": "Hybrid",
       "level": "experienced",
-      "url": "https://verbund.edeka/karriere/stellenb%C3%B6rse/stelle-business-analyst-m-w-d-hamburg-edeka-zentrale-stiftung-amp-co.-kg?id=232469_27993&type=j",
+      "url": "",
       "date_posted": "",
       "description": "Analyze digital marketing, app and loyalty opportunities, formulate hypotheses, and turn performance, e-commerce and commercial analytics data into decisions. SQL, Power BI, Python and several years in retail, tech or a start-up are requested. The role offers partial mobile work.",
       "discovery_source": "Official career page",
@@ -1799,7 +2437,7 @@
       "location": "Germany (Remote)",
       "work_mode": "Remote",
       "level": "staff",
-      "url": "https://experimentationjobs.com/job/grafana-staff-ai-product-analyst-germany-remote/",
+      "url": "",
       "date_posted": "2026-07-05",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
@@ -1834,7 +2472,7 @@
       "location": "Berlin, München or Hamburg, Germany",
       "work_mode": "Hybrid",
       "level": "senior",
-      "url": "https://experimentationjobs.com/job/reply-senior-cro-personalization-consultant-berlin-munchen-hamburg-germany/",
+      "url": "",
       "date_posted": "2026-09-06",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
@@ -1923,7 +2561,7 @@
       "location": "Hamburg or Berlin, Germany",
       "work_mode": "On-Site",
       "level": "senior",
-      "url": "https://experimentationjobs.com/job/about-you-senior-product-analyst-shop-analytics-hamburg-or-berlin-germany/",
+      "url": "",
       "date_posted": "2026-07-22",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
@@ -1969,7 +2607,7 @@
       "location": "Germany (Remote)",
       "work_mode": "Remote",
       "level": "experienced",
-      "url": "https://experimentationjobs.com/job/naturtreu-frontend-entwicklerin-cro-experimentation-germany-remote/",
+      "url": "",
       "date_posted": "2026-08-18",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
@@ -2232,7 +2870,7 @@
       "location": "Hamburg",
       "work_mode": "Hybrid",
       "level": "experienced",
-      "url": "https://verbund.edeka/karriere/stellenb%C3%B6rse/stelle-business-analyst-m-w-d-hamburg-edeka-zentrale-stiftung-amp-co.-kg?id=232469_27993&type=j",
+      "url": "",
       "date_posted": "2026-03-17T10:38:31.710+0000",
       "description": "Business Analyst bei EDEKA – Deine Chance, den Lebensmittelhandel neu zu denken Als Business Analyst im digitalen Marketing bei EDEKA stehst du im Herzen unserer digitalen Transformation. Du arbeitest an Themen, die Millionen Kund:innen täglich berühren – von der App‑Experience bis zu datengetriebenen Loyalty‑Mechaniken. Dein Impact ist unmittelbar sichtbar: Du identifizierst Chancen, entwickelst Hypothesen, bringst Innovationen voran und gestaltest aktiv die Zukunft des Einkaufens. Bei uns hast du die Möglichkeit, anspruchsvolle Herausforderungen mit analytischem Scharfsinn, Kreativität und Ownership anzugehen. Dein Weg ist nicht vorgegeben – du formst ihn selbst, unterstützt von starken Teams aus CRM, App, IT und Marketing. Deine Aufgaben Kunden verstehen – Erlebnisse gestalten Du analysierst Transaktions‑, Response‑ und Interaktionsdaten, um tiefgreifende Erkenntnisse über Kundenverha",
       "discovery_source": "Official career page",

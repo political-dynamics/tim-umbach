@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Difference-in-differences plot</title>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#154842"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 50h40" stroke="#80a699" stroke-width="2.5"/>
+    <path d="M32 17v30" stroke="#80a699" stroke-width="2.5" stroke-dasharray="3 5"/>
+    <path d="M14 42l18-6 18-6" stroke="#dceee5" stroke-width="4.5"/>
+    <path d="M14 31l18-6 18-13" stroke="#ffae91" stroke-width="4.5"/>
+  </g>
+</svg>

@@ -15,7 +15,18 @@
     {"title": "Senior Data Analyst", "weight": 0.95},
     {"title": "Product Analyst", "weight": 0.9},
     {"title": "Customer Insights", "weight": 0.78},
-    {"title": "Business Analyst", "weight": 0.65}
+    {"title": "Business Analyst", "weight": 0.78},
+    {"title": "Analytics Manager", "weight": 0.95},
+    {"title": "Head of Analytics", "weight": 0.9},
+    {"title": "Analytics Lead", "weight": 0.92},
+    {"title": "Data Analytics Consultant", "weight": 0.9},
+    {"title": "Business Intelligence", "weight": 0.83},
+    {"title": "Economist", "weight": 0.8},
+    {"title": "Policy Analyst", "weight": 0.8},
+    {"title": "Supply Chain Analyst", "weight": 0.8},
+    {"title": "Pricing", "weight": 0.72},
+    {"title": "Energy Analyst", "weight": 0.8},
+    {"title": "Operations Analyst", "weight": 0.8}
   ],
   "skills": [
     {"name": "Experimentation", "weight": 5, "keywords": ["experimentation", "a/b test", "ab test", "experimental design", "test design"]},

@@ -73,7 +73,7 @@ def infer_company(
         ):
             return str(company["name"])
     for company in config["company_watchlist"]:
-        if any(domain in host for domain in company["domains"]):
+        if company_owns_url(url, company):
             return str(company["name"])
     if config.get("require_watchlist_company", False):
         return ""
@@ -90,12 +90,26 @@ def infer_work_mode(text: str, config: dict[str, Any]) -> str:
     return ""
 
 
+def company_owns_url(url: str, company: dict[str, Any]) -> bool:
+    try:
+        parsed = urllib.parse.urlparse(url)
+        host = (parsed.hostname or "").lower()
+    except ValueError:
+        return False
+    if parsed.scheme not in {"https", "http"} or parsed.username:
+        return False
+    return any(
+        host == domain or host.endswith(f".{domain}") for domain in company["domains"]
+    ) or any(
+        parsed.path.lower().startswith(prefix.lower())
+        for prefix in company.get("ats_paths", {}).get(host, [])
+    )
+
+
 def is_company_application_url(
     url: str, company_name: str, config: dict[str, Any]
 ) -> bool:
     """Keep only official, job-specific pages from general web results."""
-    parsed = urllib.parse.urlparse(url)
-    host = (parsed.hostname or "").lower()
     company = next(
         (
             item
@@ -104,11 +118,9 @@ def is_company_application_url(
         ),
         None,
     )
-    if not company or not any(
-        host == str(domain).lower() or host.endswith(f".{str(domain).lower()}")
-        for domain in company["domains"]
-    ):
+    if not company or not company_owns_url(url, company):
         return False
+    parsed = urllib.parse.urlparse(url)
     path = parsed.path.rstrip("/").lower()
     generic = {
         "", "/", "/jobs", "/job", "/career", "/careers",

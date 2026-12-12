@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Tim Umbach’s personal Hamburg job radar with transparent salary estimates and profile-based matching.">
-    <meta name="theme-color" content="#f1ede8">
+    <meta name="description" content="Find Hamburg-area and Germany-remote jobs in analytics, consulting and economics.">
+    <meta name="theme-color" content="#f5f6ef">
     <title>Job Radar · Tim Umbach</title>
-    <link rel="icon" href="assets/tu-monogram.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/difference-in-differences.svg" type="image/svg+xml" sizes="any">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css">
     <link rel="stylesheet" href="assets/styles.css">
@@ -39,12 +39,12 @@
 
     <main id="top">
       <section class="hero section-shell" aria-labelledby="hero-title">
-        <div class="eyebrow"><span>01</span> Tim Umbach’s opportunity monitor</div>
+        <div class="eyebrow">Job Radar</div>
         <div class="radar-status"><span class="live-dot" aria-hidden="true"></span><span id="data-status">Loading snapshot…</span></div>
         <div class="hero-grid">
           <div>
             <h1 id="hero-title">Tim’s next move,<br><em>ranked by evidence.</em></h1>
-            <p class="hero-copy">An inspectable decision tool that collects current Hamburg data roles, scores them against experimentation, causal inference, Python, SQL, and product-analytics experience, and keeps employer salary evidence separate from transparent model estimates.</p>
+            <p class="hero-copy">Analytics, data science, consulting and economics roles in Hamburg and remote roles open to applicants in Germany. Browse by seniority or see how each role matches my experience.</p>
           </div>
           <aside class="profile-summary" aria-label="Active profile">
             <p class="overline">Tim Umbach · Active profile</p>
@@ -62,11 +62,6 @@
           <span>scoring 75 or higher</span>
         </article>
         <article class="metric-card">
-          <p>Median opportunity</p>
-          <strong id="median-salary">—</strong>
-          <span>estimated annual gross</span>
-        </article>
-        <article class="metric-card">
           <p>Tracked companies</p>
           <strong id="company-count">—</strong>
           <span id="job-count-label">career pages</span>
@@ -78,59 +73,10 @@
         </article>
       </section>
 
-      <section class="insight-grid section-shell" aria-label="Opportunity overview">
-        <article class="panel opportunity-map">
-          <div class="panel-heading">
-            <div>
-              <p class="overline">Fit × compensation</p>
-              <h2>Opportunity map</h2>
-            </div>
-            <p class="chart-note">Bubble size reflects salary confidence</p>
-          </div>
-          <div id="opportunity-chart" class="chart" role="img" aria-label="Scatterplot of job match score and estimated salary">
-            <div class="loading-block"></div>
-          </div>
-          <div class="chart-legend"><span><i class="legend-dot advertised"></i>Employer range</span><span><i class="legend-dot estimated"></i>Estimated</span></div>
-        </article>
-
-        <article class="panel benchmark-panel">
-          <p class="overline" id="salary-reference-label">Salary evidence</p>
-          <div class="benchmark-number" id="salary-reference-number">—</div>
-          <h2 id="salary-reference-title">Loading salary signal</h2>
-          <p id="salary-reference-copy">The official Entgeltatlas median is the floor; sufficient comparable employer ranges can raise, but never lower, this signal.</p>
-          <a href="https://web.arbeitsagentur.de/entgeltatlas/beruf/129987?alter=3&amp;region=5" target="_blank" rel="noopener noreferrer">Open Entgeltatlas <span aria-hidden="true">↗</span></a>
-          <div class="benchmark-scale" aria-label="Salary benchmark scale">
-            <span id="salary-reference-scale" style="width: 0"></span>
-          </div>
-          <div class="benchmark-labels"><span>€50k</span><span>€90k+</span></div>
-        </article>
-      </section>
-
-      <section class="hamburg-map-panel section-shell panel" aria-labelledby="hamburg-map-title">
-        <div class="panel-heading">
-          <div>
-            <p class="overline">Where the work is</p>
-            <h2 id="hamburg-map-title">Hamburg opportunity map</h2>
-          </div>
-          <p class="chart-note">Verified employer offices where available · clusters expand · remaining city-only locations are approximate.</p>
-        </div>
-        <div class="hamburg-map-layout">
-          <div id="hamburg-map" class="hamburg-map" role="group" aria-label="Interactive map of Hamburg-area jobs">
-            <div class="loading-block"></div>
-          </div>
-          <aside id="map-role-detail" class="map-role-detail" aria-live="polite">
-            <p class="overline">Selected map point</p>
-            <h3>Loading locations…</h3>
-            <p>The latest active opportunities are being placed on the map.</p>
-          </aside>
-        </div>
-      </section>
-
       <section id="opportunities" class="jobs-section section-shell" aria-labelledby="jobs-title">
         <div class="section-title-row">
           <div>
-            <div class="eyebrow"><span>02</span> Ranked opportunities</div>
-            <h2 id="jobs-title">Best company matches first.</h2>
+            <h2 id="jobs-title">Current openings</h2>
           </div>
           <div class="results-tools">
             <p id="results-label" aria-live="polite">Loading opportunities…</p>
@@ -161,9 +107,27 @@
               <option value="80">80+ match</option>
             </select>
           </label>
-          <label class="salary-filter">
-            <span>Min. salary <b id="salary-filter-value">€60k</b></span>
-            <input id="salary-filter" type="range" min="40" max="100" step="5" value="60">
+          <label>
+            <span class="sr-only">Seniority</span>
+            <select id="level-filter">
+              <option value="">All levels</option>
+              <option value="early">Internship or working student</option>
+              <option value="junior">Junior or graduate</option>
+              <option value="mid">Mid-level or unspecified</option>
+              <option value="senior">Senior or principal</option>
+              <option value="leadership">Lead, manager or director</option>
+            </select>
+          </label>
+          <label>
+            <span class="sr-only">Minimum annual pay midpoint</span>
+            <select id="salary-filter">
+              <option value="0">Any pay</option>
+              <option value="40">€40k+</option>
+              <option value="60">€60k+</option>
+              <option value="80">€80k+</option>
+              <option value="100">€100k+</option>
+              <option value="120">€120k+</option>
+            </select>
           </label>
           <button id="reset-filters" class="text-button" type="button">Reset</button>
         </div>
@@ -174,44 +138,62 @@
         </div>
       </section>
 
+      <section class="hamburg-map-panel section-shell panel" aria-labelledby="hamburg-map-title">
+        <div class="panel-heading">
+          <div>
+            <p class="overline">Where the work is</p>
+            <h2 id="hamburg-map-title">Hamburg opportunity map</h2>
+          </div>
+          <p class="chart-note">Verified employer offices where available · clusters expand · remaining city-only locations are approximate.</p>
+        </div>
+        <div class="hamburg-map-layout">
+          <div id="hamburg-map" class="hamburg-map" role="group" aria-label="Interactive map of Hamburg-area jobs">
+            <div class="loading-block"></div>
+          </div>
+          <aside id="map-role-detail" class="map-role-detail" aria-live="polite">
+            <p class="overline">Selected map point</p>
+            <h3>Loading locations…</h3>
+            <p>The latest active opportunities are being placed on the map.</p>
+          </aside>
+        </div>
+      </section>
+
       <section class="company-landscape section-shell" aria-labelledby="company-landscape-title">
         <div class="section-title-row">
-          <div>
-            <div class="eyebrow"><span>03</span> Expanded watchlist</div>
-            <h2 id="company-landscape-title">More places worth watching.</h2>
-          </div>
-          <p>Three additional Hamburg employers selected for product data, experimentation, and applied analytics fit.</p>
+          <h2 id="company-landscape-title">Employers to follow</h2>
         </div>
         <div class="company-profile-grid">
           <article>
-            <span class="company-profile-index">01</span>
-            <p class="overline">Mobile products · adtech</p>
-            <h3>applike group</h3>
-            <p>Strong overlap with product analytics, experimentation, causal questions, and high-volume behavioural data.</p>
-            <div><span>Experimentation</span><span>Product data</span><span>Hamburg</span></div>
-            <a href="https://applike-group.com/jobs/" target="_blank" rel="noopener noreferrer">Open careers <span aria-hidden="true">↗</span></a>
+            <h3>Shipping &amp; logistics</h3>
+            <p>Supply chain, pricing, operations and business intelligence.</p>
+            <ul class="career-links">
+              <li><a href="https://www.hapag-lloyd.com/en/company/career/working-on-land.html" target="_blank" rel="noopener noreferrer">Hapag-Lloyd</a></li>
+              <li><a href="https://hhla.de/karriere/stellenangebote" target="_blank" rel="noopener noreferrer">HHLA</a></li>
+              <li><a href="https://jobs.kuehne-nagel.com/de/de/home" target="_blank" rel="noopener noreferrer">Kühne+Nagel</a></li>
+              <li><a href="https://www.maersk.com/careers" target="_blank" rel="noopener noreferrer">Maersk</a></li>
+              <li><a href="https://jobs.picnic.app/en/strategy-analytics" target="_blank" rel="noopener noreferrer">Picnic</a></li>
+            </ul>
           </article>
           <article>
-            <span class="company-profile-index">02</span>
-            <p class="overline">E-commerce · logistics</p>
-            <h3>Hermes Germany</h3>
-            <p>A useful match for business analytics, customer insights, operations data, and Otto Group domain experience.</p>
-            <div><span>Business analytics</span><span>Retail</span><span>Hamburg</span></div>
-            <a href="https://www.hermesworld.com/de/karriere/jobs/" target="_blank" rel="noopener noreferrer">Open careers <span aria-hidden="true">↗</span></a>
+            <h3>Energy</h3>
+            <p>Energy markets, forecasting, customer analytics and operations.</p>
+            <ul class="career-links">
+              <li><a href="https://careers.vattenfall.com/Jobs" target="_blank" rel="noopener noreferrer">Vattenfall</a></li>
+              <li><a href="https://1komma5grad.jobs.personio.com/?language=en" target="_blank" rel="noopener noreferrer">1KOMMA5°</a></li>
+            </ul>
           </article>
           <article>
-            <span class="company-profile-index">03</span>
-            <p class="overline">Industrial tech · supply chain</p>
-            <h3>Körber</h3>
-            <p>Relevant for decision science and analytics roles where operational data and cross-functional consulting meet.</p>
-            <div><span>Applied analytics</span><span>Industry</span><span>Hamburg</span></div>
-            <a href="https://jobs.koerber.com/?locale=de_DE" target="_blank" rel="noopener noreferrer">Open careers <span aria-hidden="true">↗</span></a>
+            <h3>Consulting &amp; economics</h3>
+            <p>Data and analytics advisory, economic research and policy analysis.</p>
+            <ul class="career-links">
+              <li><a href="https://job-boards.eu.greenhouse.io/capgeminideutschlandgmbh" target="_blank" rel="noopener noreferrer">Capgemini Invent</a></li>
+              <li><a href="https://www.hwwi.org/en/institute/jobs-internships/" target="_blank" rel="noopener noreferrer">Hamburg Institute of International Economics</a></li>
+            </ul>
           </article>
         </div>
       </section>
 
       <section class="method-section section-shell" aria-labelledby="method-title">
-        <div class="eyebrow"><span>04</span> Transparent by design</div>
         <div class="method-grid">
           <div>
             <h2 id="method-title">What the score<br>actually means.</h2>
@@ -219,12 +201,16 @@
           <div class="method-copy">
             <p>The match score combines role alignment (30%), CV skill overlap (40%), seniority (15%), Hamburg/remote fit (10%), and domain relevance (5%). It is a prioritization aid, not a hiring probability.</p>
             <details>
-              <summary>How salary estimates work</summary>
-              <p>Employer-published ranges pass through unchanged. Otherwise the model starts from Bundesagentur für Arbeit medians, applies a role-family and level factor, then a small profile-fit adjustment. The headline anchor never moves below Entgeltatlas and rises only with at least three comparable published Data Scientist ranges. Estimated ranges are intentionally broad and shown with medium or low confidence.</p>
+              <summary>How listings are checked</summary>
+              <p>Each current role has a job-specific employer or Bundesagentur für Arbeit posting. The updater checks employer links daily and archives closed listings, expired application deadlines and roles last confirmed at least 60 days ago. Search engines and job boards help discover openings.</p>
             </details>
-            <details>
-              <summary>Where jobs come from</summary>
-              <p>The daily updater visits permitted official career pages, refreshes Experimentation Jobs and the community-documented BA Jobsuche endpoint, and uses at most ten Brave Search requests per UTC day. A stated application deadline retires a role immediately after it passes; otherwise a role moves to the archive after 60 days without confirmation. Only job-specific application pages are retained. Google Search, LinkedIn, and Bundesagentur web pages are not scraped.</p>
+            <details class="salary-method">
+              <summary>Compare salary ranges</summary>
+              <p>Employer-published ranges are shown as advertised. The model adjusts indicative annual gross pay by role family and seniority. Estimated bands span ±18% for roles with a direct benchmark and ±25% for other roles.</p>
+              <p id="salary-reference-copy"></p>
+              <p><a href="https://web.arbeitsagentur.de/entgeltatlas/beruf/129987?alter=3&amp;region=5" target="_blank" rel="noopener noreferrer">Hamburg Data Scientist benchmark in Entgeltatlas ↗</a></p>
+              <div id="opportunity-chart" class="chart" role="group" aria-label="Job match score and annual pay midpoints"></div>
+              <div class="chart-legend"><span><i class="legend-dot advertised"></i>Employer range</span><span><i class="legend-dot estimated"></i>Estimate</span></div>
             </details>
             <details>
               <summary>How map locations are verified</summary>
@@ -240,7 +226,7 @@
         <img class="brand-mark mini" src="assets/tu-monogram.svg" alt="" width="24" height="24">
         <strong>Tim Umbach · Data Scientist</strong>
       </div>
-      <p><a href="index.html#work">Examples of my work</a> · <a href="cv.html">CV</a> · <a href="contact.html">Contact</a> · Salary estimates are not guarantees</p>
+      <p><a href="index.html#work">Examples of my work</a> · <a href="cv.html">CV</a> · <a href="contact.html">Contact</a></p>
     </footer>
 
     <dialog id="job-dialog" class="job-dialog">

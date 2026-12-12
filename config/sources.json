@@ -53,16 +53,108 @@
     "search_path": "/pc/v4/jobs",
     "client_id": "jobboerse-jobsuche",
     "location": "Hamburg",
-    "professional_field": "Informatik",
     "radius_km": 50,
     "published_within_days": 30,
     "size": 50,
     "max_details": 10,
     "retention_days": 60,
-    "daily_queries": [""],
-    "detail_candidate_pattern": "data|analytics|analyst|insight|experiment|statisti|ökonometr|econometr"
+    "daily_queries": ["Data Analyst", "Business Intelligence", "Data Scientist", "Analytics Manager", "Data Consultant", "Supply Chain Analyst", "Volkswirt", "Energy Analyst"],
+    "detail_candidate_pattern": "data|analytics|analyst|analytik|datenanalys|business intelligence|insight|experiment|statisti|ökonom|econom|volkswirt|marktforschung|consultant"
   },
   "sources": [
+    {
+      "company": "Picnic",
+      "discovery_urls": ["https://jobs.picnic.app/en/strategy-analytics", "https://jobs.picnic.app/de/hamburg"],
+      "detail_urls": ["https://jobs.picnic.app/en/jobs/JUP8O80C"],
+      "link_pattern": "/jobs/",
+      "allowed_hosts": ["jobs.picnic.app"],
+      "filter_details_by_title": true,
+      "include_terms": ["analytics", "analyst", "data", "strategy", "pricing", "commercial"],
+      "location_terms": ["hamburg", "remote"],
+      "max_details": 12
+    },
+    {
+      "company": "Vattenfall",
+      "discovery_urls": ["https://careers.vattenfall.com/Jobs", "https://careers.vattenfall.com/de/de/it"],
+      "detail_urls": ["https://careers.vattenfall.com/global/job/senior-data-scientist-and-ml-analyst-m-w-d-in-hamburg-jid-53424"],
+      "link_pattern": "/job/",
+      "allowed_hosts": ["careers.vattenfall.com"],
+      "filter_details_by_title": true,
+      "include_terms": ["data", "analytics", "analyst", "analytik", "datenanalys", "insight", "experiment", "business intelligence", "consultant", "berater", "econom", "ökonom", "volkswirt", "market research", "preisanalys", "energy markets", "supply chain analytics"],
+      "location_terms": ["hamburg", "remote"],
+      "max_details": 12
+    },
+    {
+      "company": "1KOMMA5°",
+      "discovery_urls": ["https://1komma5grad.jobs.personio.com/?language=en"],
+      "link_pattern": "/job/",
+      "allowed_hosts": ["1komma5grad.jobs.personio.com", "1komma5grad.jobs.personio.de"],
+      "filter_details_by_title": true,
+      "include_terms": ["data", "analytics", "analyst", "analytik", "datenanalys", "insight", "experiment", "business intelligence", "consultant", "berater", "econom", "ökonom", "volkswirt", "market research", "preisanalys", "energy markets", "supply chain analytics"],
+      "location_terms": ["hamburg", "remote"],
+      "max_details": 12
+    },
+    {
+      "company": "HHLA",
+      "discovery_urls": ["https://hhla.de/karriere/stellenangebote"],
+      "link_pattern": "/stellenausschreibung/",
+      "allowed_hosts": ["hhla.de", "www.hhla.de"],
+      "filter_details_by_title": true,
+      "include_terms": ["data", "analytics", "analyst", "analytik", "datenanalys", "insight", "experiment", "business intelligence", "consultant", "berater", "econom", "ökonom", "volkswirt", "market research", "preisanalys", "energy markets", "supply chain analytics"],
+      "location_terms": ["hamburg", "remote"],
+      "max_details": 12
+    },
+    {
+      "company": "Hapag-Lloyd",
+      "discovery_urls": ["https://fa-etuy-saasfaeuraprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"],
+      "link_pattern": "/job/",
+      "allowed_hosts": ["fa-etuy-saasfaeuraprod1.fa.ocs.oraclecloud.com"],
+      "filter_details_by_title": true,
+      "include_terms": ["data", "analytics", "analyst", "analytik", "datenanalys", "insight", "experiment", "business intelligence", "consultant", "berater", "econom", "ökonom", "volkswirt", "market research", "preisanalys", "energy markets", "supply chain analytics"],
+      "location_terms": ["hamburg", "remote"],
+      "max_details": 12
+    },
+    {
+      "company": "Kühne+Nagel",
+      "discovery_urls": ["https://jobs.kuehne-nagel.com/global/en/hamburg-it-tech-hub-jobs", "https://jobs.kuehne-nagel.com/de/de/seefracht"],
+      "detail_urls": ["https://jobs.kuehne-nagel.com/global/en/job/14873/sachbearbeiter-seefracht-import-fcl-pricing-m-w-d-hamburg"],
+      "link_pattern": "/job/",
+      "allowed_hosts": ["jobs.kuehne-nagel.com"],
+      "filter_details_by_title": true,
+      "include_terms": ["data", "analytics", "analyst", "analytik", "datenanalys", "insight", "business intelligence", "pricing", "forecast", "revenue management", "demand planning"],
+      "location_terms": ["hamburg", "remote"],
+      "max_details": 12
+    },
+    {
+      "company": "DHL Group",
+      "discovery_urls": ["https://careers.dhl.com/eu/de/search-results"],
+      "link_pattern": "/job/",
+      "allowed_hosts": ["careers.dhl.com"],
+      "filter_details_by_title": true,
+      "include_terms": ["data", "analytics", "analyst", "analytik", "datenanalys", "insight", "experiment", "business intelligence", "consultant", "berater", "econom", "ökonom", "volkswirt", "market research", "preisanalys", "energy markets", "supply chain analytics"],
+      "location_terms": ["hamburg", "remote"],
+      "max_details": 12
+    },
+    {
+      "company": "Capgemini Invent",
+      "discovery_urls": ["https://job-boards.eu.greenhouse.io/capgeminideutschlandgmbh"],
+      "link_pattern": "/capgeminideutschlandgmbh/jobs/",
+      "allowed_hosts": ["job-boards.eu.greenhouse.io", "job-boards.greenhouse.io"],
+      "filter_details_by_title": true,
+      "include_terms": ["data", "analytics", "analyst", "analytik", "datenanalys", "insight", "experiment", "business intelligence", "consultant", "berater", "econom", "ökonom", "volkswirt", "market research", "preisanalys", "energy markets", "supply chain analytics"],
+      "location_terms": ["hamburg", "remote"],
+      "max_details": 12
+    },
+    {
+      "company": "The Quality Group",
+      "discovery_urls": ["https://job-boards.eu.greenhouse.io/thequalitygroupgmbh1"],
+      "link_pattern": "/thequalitygroupgmbh1/jobs/",
+      "allowed_hosts": ["job-boards.eu.greenhouse.io", "job-boards.greenhouse.io"],
+      "filter_details_by_title": true,
+      "include_terms": ["data", "analytics", "analyst", "analytik", "datenanalys", "insight", "experiment", "business intelligence", "consultant", "berater", "econom", "ökonom", "volkswirt", "market research", "preisanalys", "energy markets", "supply chain analytics"],
+      "location_terms": ["hamburg", "remote"],
+      "max_details": 12
+    },
     {
       "company": "ABOUT YOU",
       "enabled": false,

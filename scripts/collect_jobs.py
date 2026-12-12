@@ -14,11 +14,13 @@ import html
 import json
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import urllib.robotparser
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -26,6 +28,7 @@ from typing import Any
 from ba_jobs import search_once_daily as search_ba_jobs
 from brave_search import (
     bootstrap_queries,
+    company_owns_url,
     contains_term,
     is_company_application_url,
     search_once_daily,
@@ -55,6 +58,8 @@ SALARY_BENCHMARKS = {
     "data_engineering": 82000,
     "product_analytics": 78000,
     "business_analytics": 72000,
+    "consulting": 72000,
+    "economics": 70000,
     "other": 70000,
 }
 
@@ -101,21 +106,6 @@ LOCATION_CENTRES = {
     "hamburg": (53.5511, 9.9937, "Hamburg"),
 }
 
-GENERIC_JOB_PATHS = {
-    "",
-    "/",
-    "/career",
-    "/careers",
-    "/job",
-    "/jobs",
-    "/jobs/",
-    "/job-search",
-    "/job-search/",
-    "/search",
-    "/search/",
-    "/search-results",
-}
-
 AGGREGATOR_HOST_TERMS = (
     "stepstone.",
     "indeed.",
@@ -128,7 +118,33 @@ AGGREGATOR_HOST_TERMS = (
     "wearedevelopers.",
     "jobrapido.",
     "talent.com",
+    "xing.com",
+    "experimentationjobs.com",
+    "genaujobs.de",
+    "stellenwerk.de",
 )
+
+
+CLOSED_PAGE = re.compile(
+    r"\b(?:this (?:job|position|vacancy|posting) (?:is no longer available|has expired|"
+    r"has been filled|is closed|is no longer open)|(?:job|vacancy) not found|"
+    r"the job you are trying to apply for has been filled|"
+    r"(?:diese|das) (?:stelle|stellenausschreibung|stellenangebot) ist "
+    r"(?:leider )?(?:nicht mehr (?:verfügbar|online|ausgeschrieben)|abgelaufen|besetzt)|"
+    r"stelle (?:wurde nicht gefunden|nicht gefunden)|no longer accepting applications)\b",
+    re.IGNORECASE,
+)
+POSTING_CONTENT = re.compile(
+    r"\b(?:job description|apply (?:now|for this (?:job|position))|"
+    r"your (?:tasks|role|responsibilities|mission|profile|impact)|what you.ll do|"
+    r"jetzt bewerben|auf diese stelle bewerben|online bewerben|get the job|"
+    r"(?:dein|deine|ihre|ihren) (?:aufgaben|profil|mission)|stellenbeschreibung)\b",
+    re.IGNORECASE,
+)
+
+
+class ClosedPosting(Exception):
+    """The job-specific application page is gone or no longer accepts applications."""
 
 
 def read_json(path: Path) -> dict[str, Any]:
@@ -147,7 +163,7 @@ def parse_date(value: Any) -> date | None:
         parsed = date.fromisoformat(text)
     except ValueError:
         return None
-    return parsed if parsed.year >= 2000 else None
+    return parsed if 2000 <= parsed.year <= datetime.now(timezone.utc).year + 2 else None
 
 
 def extract_application_deadline(job: dict[str, Any]) -> str:
@@ -157,18 +173,18 @@ def extract_application_deadline(job: dict[str, Any]) -> str:
             return parsed.isoformat()
 
     text = clean_text(str(job.get("description", "")))
-    labelled_patterns = [
-        r"(?i)(?:application\s+deadline|apply\s+by|bewerbungsfrist|bewerbungsschluss)\D{0,32}(\d{1,2})[./-](\d{1,2})[./-](20\d{2})",
-        r"(?i)(?:application\s+deadline|apply\s+by|bewerbungsfrist|bewerbungsschluss)\D{0,32}(\d{1,2})\s+([a-zä]+)\s+(20\d{2})",
-    ]
-    numeric = re.search(labelled_patterns[0], text)
+    label = r"(?i)(?:application\s+deadline|apply\s+by|bewerbungsfrist|bewerbungsschluss|bis\s+spätestens)\D{0,32}"
+    iso = re.search(label + r"(20\d{2}-\d{2}-\d{2})", text)
+    if iso and (parsed := parse_date(iso.group(1))):
+        return parsed.isoformat()
+    numeric = re.search(label + r"(\d{1,2})[./-](\d{1,2})[./-](20\d{2})", text)
     if numeric:
         try:
             return date(int(numeric.group(3)), int(numeric.group(2)), int(numeric.group(1))).isoformat()
         except ValueError:
             return ""
 
-    named = re.search(labelled_patterns[1], text)
+    named = re.search(label + r"(\d{1,2})\s+([a-zä]+)\s+(20\d{2})", text)
     if not named:
         return ""
     months = {
@@ -194,23 +210,36 @@ def is_direct_application_url(job: dict[str, Any]) -> bool:
     except ValueError:
         return False
     host = (parsed.hostname or "").lower()
-    if parsed.scheme not in {"http", "https"} or not host:
+    if parsed.scheme not in {"http", "https"} or not host or parsed.username:
         return False
     if any(term in host for term in AGGREGATOR_HOST_TERMS):
         return False
-    if "arbeitsagentur.de" in host and "/jobdetail/" in parsed.path.lower():
-        return True
-    path = parsed.path.rstrip("/").lower() or "/"
+    path = urllib.parse.unquote(parsed.path).rstrip("/").lower() or "/"
+    if host == "arbeitsagentur.de" or host.endswith(".arbeitsagentur.de"):
+        return bool(re.fullmatch(r"/jobsuche/jobdetail/[^/]+", path))
     query = urllib.parse.parse_qs(parsed.query)
-    has_detail_query = (
-        any(key.lower() in {"id", "jobid", "job_id", "gh_jid", "lever-via"} for key in query)
-        or str(query.get("action", [""])[0]).lower() == "view"
-    )
-    generic_tail = {
-        "job", "jobs", "career", "careers", "search", "results",
-        "search-results", "job-search", "job-offers", "stellenangebote",
-    }
-    return (path not in GENERIC_JOB_PATHS and path.rsplit("/", 1)[-1] not in generic_tail) or has_detail_query
+    if host == "verbund.edeka":
+        return path.startswith("/karriere/stellenbörse/stelle-") and bool(query.get("id"))
+    if host in {"www.google.com", "google.com"}:
+        return bool(re.match(r"^/about/careers/applications/jobs/results/\d", path))
+    has_job_id = any(key.lower() in {"jobid", "job_id", "gh_jid", "vacancyid"} for key in query)
+    if has_job_id or (query.get("action") == ["view"] and query.get("id")):
+        return True
+    if host == "jobs.smartrecruiters.com":
+        return bool(re.fullmatch(r"/[^/]+/\d+[^/]*", path))
+    if host in {"jobs.lever.co", "jobs.eu.lever.co"}:
+        return bool(re.fullmatch(r"/[^/]+/[0-9a-f-]{36}(?:/apply)?", path))
+    if host == "join.com":
+        return bool(re.fullmatch(r"/companies/[^/]+/\d+[^/]*", path))
+    segments = path.split("/")
+    generic = {"search", "search-results", "results", "open-positions", "job-search",
+               "home", "all", "index", "view-all", "list"}
+    return not any(part in generic for part in segments) and bool(re.search(
+        r"/(?:jobs?|vacanc(?:y|ies)|positions?|requisitions?|jobdetail|job-details?|"
+        r"stellenausschreibung|stellenangebot)/[^/]+"
+        r"|/job-offers/detail/[^/]+|[/-]jid-\d+|[-/]j\d+\.html$|/job-[^/]+_\d+$",
+        path,
+    ))
 
 
 def repair_application_url(job: dict[str, Any]) -> dict[str, Any]:
@@ -281,9 +310,11 @@ def archive_reason(
     deadline = parse_date(job.get("application_deadline"))
     if deadline and deadline < target_date:
         return f"Application deadline passed on {deadline.isoformat()}"
-    last_seen = parse_date(job.get("last_seen"))
-    if last_seen and last_seen < target_date - timedelta(days=retention_days):
-        return f"Not rediscovered since {last_seen.isoformat()}"
+    if job.get("link_archive_reason"):
+        return str(job["link_archive_reason"])
+    last_seen = parse_date(job.get("last_verified") or job.get("last_seen"))
+    if not deadline and last_seen and last_seen <= target_date - timedelta(days=retention_days):
+        return f"Last confirmed on {last_seen.isoformat()}"
     return ""
 
 
@@ -291,6 +322,9 @@ class PageParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.links: list[str] = []
+        self.link_labels: dict[str, str] = {}
+        self._anchor = ""
+        self._anchor_parts: list[str] = []
         self.json_ld: list[str] = []
         self.text_parts: list[str] = []
         self.h1_parts: list[str] = []
@@ -303,7 +337,9 @@ class PageParser(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
         if tag == "a" and values.get("href"):
-            self.links.append(values["href"] or "")
+            self._anchor = values["href"] or ""
+            self._anchor_parts = []
+            self.links.append(self._anchor)
         onclick = values.get("onclick") or ""
         match = re.search(
             r"(?:window\.)?location(?:\.href)?\s*=\s*['\"]([^'\"]+)", onclick
@@ -323,6 +359,11 @@ class PageParser(HTMLParser):
             self._title_depth += 1
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self._anchor:
+            label = clean_text(" ".join(self._anchor_parts))
+            if label:
+                self.link_labels[self._anchor] = label
+            self._anchor = ""
         if tag == "script":
             if self._json_depth:
                 self._json_depth -= 1
@@ -342,6 +383,8 @@ class PageParser(HTMLParser):
         if self._ignored_depth:
             return
         if data.strip():
+            if self._anchor:
+                self._anchor_parts.append(data)
             self.text_parts.append(data.strip())
             if self._h1_depth:
                 self.h1_parts.append(data.strip())
@@ -353,6 +396,15 @@ class PageParser(HTMLParser):
         return clean_text(" ".join(self.text_parts))
 
 
+class CareerRedirect(urllib.request.HTTPRedirectHandler):
+    def __init__(self, check_url):
+        self.check_url = check_url
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        self.check_url(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 @dataclass
 class Fetcher:
     user_agent: str
@@ -361,6 +413,11 @@ class Fetcher:
     def __post_init__(self) -> None:
         self._robots: dict[str, urllib.robotparser.RobotFileParser] = {}
         self._last_request = 0.0
+        self._opener = urllib.request.build_opener(CareerRedirect(self._check_url))
+        self._get_cached = lru_cache(maxsize=80)(self._fetch)
+
+    def get(self, url: str) -> tuple[str, str]:
+        return self._get_cached(url)
 
     def _robot_parser(self, url: str) -> urllib.robotparser.RobotFileParser:
         parsed = urllib.parse.urlparse(url)
@@ -369,18 +426,27 @@ class Fetcher:
             parser = urllib.robotparser.RobotFileParser(
                 urllib.parse.urljoin(origin, "/robots.txt")
             )
+            request = urllib.request.Request(parser.url, headers={"User-Agent": self.user_agent})
             try:
-                parser.read()
-            except Exception:
-                parser = urllib.robotparser.RobotFileParser()
-                parser.set_url(urllib.parse.urljoin(origin, "/robots.txt"))
-                parser.parse(["User-agent: *", "Disallow: /"])
+                with urllib.request.urlopen(request, timeout=8) as response:
+                    parser.parse(response.read(256_000).decode("utf-8", errors="replace").splitlines())
+            except urllib.error.HTTPError as exc:
+                parser.allow_all = exc.code in {404, 410}
+                parser.disallow_all = not parser.allow_all
+            except OSError:
+                parser.disallow_all = True
             self._robots[origin] = parser
         return self._robots[origin]
 
-    def get(self, url: str) -> str:
+    def _check_url(self, url: str) -> None:
+        parsed = urllib.parse.urlsplit(url)
+        if parsed.scheme not in {"https", "http"} or not parsed.hostname or parsed.username:
+            raise PermissionError(f"Unsupported career URL: {url}")
         if not self._robot_parser(url).can_fetch(self.user_agent, url):
             raise PermissionError(f"robots.txt does not allow collection: {url}")
+
+    def _fetch(self, url: str) -> tuple[str, str]:
+        self._check_url(url)
         elapsed = time.monotonic() - self._last_request
         if elapsed < self.delay:
             time.sleep(self.delay - elapsed)
@@ -391,11 +457,14 @@ class Fetcher:
                 "Accept": "text/html,application/xhtml+xml,application/json",
             },
         )
-        with urllib.request.urlopen(request, timeout=25) as response:
-            payload = response.read(2_500_000)
-            charset = response.headers.get_content_charset() or "utf-8"
-        self._last_request = time.monotonic()
-        return payload.decode(charset, errors="replace")
+        try:
+            with self._opener.open(request, timeout=8) as response:
+                payload = response.read(2_500_000)
+                charset = response.headers.get_content_charset() or "utf-8"
+                final_url = response.geturl()
+        finally:
+            self._last_request = time.monotonic()
+        return final_url, payload.decode(charset, errors="replace")
 
 
 def find_job_posting(value: Any) -> dict[str, Any] | None:
@@ -494,29 +563,30 @@ def focused_page_description(page_text: str, title: str) -> str:
     return focused
 
 
-def normalize_job(
-    url: str, page: str, company: str, discovery_source: str
-) -> dict[str, Any]:
-    parser = PageParser()
-    parser.feed(page)
-    posting: dict[str, Any] | None = None
+def structured_posting(parser: PageParser) -> dict[str, Any] | None:
     for raw in parser.json_ld:
         try:
             posting = find_job_posting(json.loads(raw))
         except json.JSONDecodeError:
             continue
-        if posting:
-            break
+        if posting and posting.get("title") and posting.get("description"):
+            return posting
+    return None
 
+
+def normalize_job(
+    url: str, parser: PageParser, company: str, discovery_source: str,
+    posting: dict[str, Any] | None,
+) -> dict[str, Any]:
     if posting:
         salary_min, salary_max = salary_from_json_ld(posting)
         job = {
             "title": clean_text(str(posting.get("title", ""))),
             "company": company,
             "location": location_from_json_ld(posting.get("jobLocation")),
-            "work_mode": "Remote" if posting.get("jobLocationType") else "",
+            "work_mode": "Remote" if str(posting.get("jobLocationType", "")).upper() == "TELECOMMUTE" else "",
             "level": "",
-            "url": clean_text(str(posting.get("url", url))),
+            "url": url,
             "date_posted": clean_text(str(posting.get("datePosted", ""))),
             "valid_through": clean_text(str(posting.get("validThrough", ""))),
             "description": clean_text(str(posting.get("description", ""))),
@@ -549,8 +619,9 @@ def normalize_job(
         }
 
     if not job.get("work_mode"):
-        page_text = parser.page_text.lower()
-        if any(term in page_text for term in ["fully remote", "100% remote"]):
+        page_text = str(job.get("description", "")).lower()
+        location = str(job.get("location", "")).lower()
+        if "remote" in location or any(term in page_text for term in ["fully remote", "100% remote"]):
             job["work_mode"] = "Remote"
         elif any(
             term in page_text
@@ -568,9 +639,7 @@ def normalize_job(
             job["work_mode"] = "On-site"
 
     if not job.get("salary_min"):
-        lower, upper = parse_advertised_salary(
-            f"{job.get('description', '')} {parser.page_text}"
-        )
+        lower, upper = parse_advertised_salary(str(job.get("description", "")))
         if lower and upper:
             job.update(
                 {
@@ -584,6 +653,121 @@ def normalize_job(
     return job
 
 
+def application_url(url: str) -> str:
+    parsed = urllib.parse.urlsplit(url)
+    query = [
+        (key, value)
+        for key, value in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+        if not key.lower().startswith("utm_") and key.lower() not in {"gclid", "fbclid"}
+    ]
+    return parsed._replace(query=urllib.parse.urlencode(query), fragment="").geturl()
+
+
+def read_employer_job(
+    url: str, company: str, source: str, fetcher: Fetcher,
+    allowed_hosts: tuple[str, ...] = (),
+) -> dict[str, Any]:
+    if not is_direct_application_url({"url": url}):
+        raise ClosedPosting("The link is not a job-specific employer page")
+    host = urllib.parse.urlsplit(url).hostname
+    try:
+        final_url, page = fetcher.get(url)
+    except urllib.error.HTTPError as exc:
+        if exc.code in {404, 410}:
+            raise ClosedPosting(f"Employer posting returned HTTP {exc.code}") from exc
+        raise
+    final_host = urllib.parse.urlsplit(final_url).hostname
+    if not is_direct_application_url({"url": final_url}):
+        raise ClosedPosting("Application link redirects away from the vacancy")
+    if final_host != host and not company_owns_url(final_url, {"domains": allowed_hosts}):
+        raise PermissionError("Employer link redirected to an unverified domain")
+    parser = PageParser()
+    parser.feed(page)
+    posting = structured_posting(parser)
+    if CLOSED_PAGE.search(parser.page_text):
+        raise ClosedPosting("Employer page says the vacancy has closed")
+    if not posting:
+        heading = clean_text(" ".join(parser.h1_parts or parser.title_parts))
+        if re.fullmatch(
+            r"(?:jobs?|stellenangebote|karriere|career[s]?|page not found|404|"
+            r"job search|job results|search jobs|open positions|aktuelle stellenangebote)"
+            r"[\s|–—-]*", heading, re.IGNORECASE,
+        ):
+            raise ClosedPosting("The page no longer shows a specific vacancy")
+        if not heading or not POSTING_CONTENT.search(parser.page_text):
+            raise OSError("Page did not provide verifiable vacancy content")
+    return normalize_job(application_url(final_url), parser, company, source, posting)
+
+
+def title_matches(expected: str, actual: str) -> bool:
+    def words(title: str) -> set[str]:
+        return set(re.findall(r"\b[^\W\d_]{3,}\b", title.casefold()))
+    left, right = words(expected), words(actual)
+    return bool(left and right) and (
+        left == right or len(left & right) >= max(2, 0.65 * min(len(left), len(right)))
+    )
+
+
+def experimentation_application_url(url: str, fetcher: Fetcher) -> str:
+    _, page = fetcher.get(url)
+    # The board marks the employer's application link in the WP Job Manager block.
+    application = re.search(r'<div\b[^>]*class=["\x27][^"\x27]*\bapplication_details\b[^"\x27]*["\x27][^>]*>(.*?)</div>',
+                            page, flags=re.IGNORECASE | re.DOTALL)
+    if application:
+        parser = PageParser()
+        parser.feed(application.group(1))
+        for link in parser.links:
+            target = urllib.parse.urljoin(url, link)
+            if is_direct_application_url({"url": target}):
+                return application_url(target)
+    raise ClosedPosting("The discovery source has no direct employer application link")
+
+
+def verify_application(
+    candidate: dict[str, Any], fetcher: Fetcher, today: date,
+    discovery: dict[str, Any],
+) -> dict[str, Any]:
+    job = repair_application_url(candidate)
+    if not job.get("id") and parse_date(job.get("last_verified")) == today:
+        return job
+    source = str(job.get("discovery_source", ""))
+    url = str(job.get("url", ""))
+    ba_date = parse_date(job.get("ba_query_date"))
+    ba_reference = str(job.get("ba_reference", ""))
+    company = str(job.get("company", ""))
+    canonical = canonical_company_name(company)
+    watched = next((item for item in discovery["company_watchlist"] if item["name"] == canonical), {})
+    allowed_hosts = tuple(watched.get("domains", []))
+    try:
+        if source == "Experimentation Jobs" and not is_direct_application_url(job):
+            if urllib.parse.urlsplit(url).hostname != "experimentationjobs.com":
+                raise ClosedPosting("The discovery source has no direct employer application link")
+            url = experimentation_application_url(url, fetcher)
+        if ba_reference and urllib.parse.urlsplit(url).hostname == "www.arbeitsagentur.de":
+            raise OSError("BA vacancy is checked through its Jobsuche endpoint")
+        verified = read_employer_job(url, company, source, fetcher, allowed_hosts)
+        if not title_matches(str(job.get("title", "")), verified["title"]):
+            raise ClosedPosting("The application page now shows a different vacancy")
+    except (ClosedPosting, OSError, ValueError) as exc:
+        if ba_reference and ba_date and (ba_date == today or not isinstance(exc, ClosedPosting)):
+            ba_url = "https://www.arbeitsagentur.de/jobsuche/jobdetail/" + urllib.parse.quote(ba_reference, safe="-")
+            return {**job, "url": ba_url, "last_verified": ba_date.isoformat(),
+                    "last_seen": ba_date.isoformat(), "freshness": f"BA listing checked {ba_date.isoformat()}"}
+        if isinstance(exc, ClosedPosting):
+            job["link_archive_reason"] = str(exc)
+        elif not parse_date(job.get("last_verified")):
+            job["link_archive_reason"] = "Employer posting could not be verified"
+        elif not is_direct_application_url(job):
+            job["link_archive_reason"] = "No direct employer application link"
+        return job
+    merged = {**job, **{key: value for key, value in verified.items() if value}}
+    for field in ("matched_skills", "skill_gaps", "domain_fit"):
+        merged.pop(field, None)
+    merged["last_verified"] = merged["last_seen"] = today.isoformat()
+    merged["freshness"] = f"Employer page checked {today.isoformat()}"
+    return merged
+
+
 def discover_jobs(
     source: dict[str, Any], fetcher: Fetcher, max_details: int
 ) -> tuple[list[dict[str, Any]], list[str]]:
@@ -592,20 +776,20 @@ def discover_jobs(
     links: set[str] = set(priority_links)
     for discovery_url in source["discovery_urls"]:
         try:
-            page = fetcher.get(discovery_url)
-        except Exception as exc:
+            listing_url, page = fetcher.get(discovery_url)
+        except (OSError, ValueError) as exc:
             errors.append(f"{source['company']}: {type(exc).__name__}: {exc}")
             continue
         parser = PageParser()
         parser.feed(page)
         for href in parser.links:
-            url = urllib.parse.urljoin(discovery_url, href).split("#")[0]
+            url = urllib.parse.urljoin(listing_url, href).split("#")[0]
             parsed = urllib.parse.urlparse(url)
             if parsed.hostname not in source["allowed_hosts"]:
                 continue
-            if source["link_pattern"] not in url:
+            if source["link_pattern"].lower() not in url.lower():
                 continue
-            link_text = url.lower()
+            link_text = urllib.parse.unquote(f"{url} {parser.link_labels.get(href, '')}").lower()
             filter_by_url = source.get("filter_links_by_url", True)
             if not filter_by_url or any(
                 term in link_text for term in source["include_terms"]
@@ -614,11 +798,15 @@ def discover_jobs(
 
     jobs: list[dict[str, Any]] = []
     ordered_links = priority_links + sorted(links - set(priority_links))
-    for url in ordered_links[:max_details]:
+    for url in ordered_links[:min(max_details, int(source.get("max_details", max_details)))]:
         try:
-            page = fetcher.get(url)
-            job = normalize_job(url, page, source["company"], "Official career page")
-        except Exception as exc:
+            job = read_employer_job(
+                url, source["company"], "Official career page", fetcher,
+                tuple(source["allowed_hosts"]),
+            )
+        except ClosedPosting:
+            continue
+        except (OSError, ValueError) as exc:
             errors.append(f"{url}: {type(exc).__name__}: {exc}")
             continue
         detail_haystack = " ".join(
@@ -639,36 +827,25 @@ def discover_jobs(
             term in location_haystack for term in source["location_terms"]
         ):
             continue
-        job["freshness"] = "live check"
-        job["last_seen"] = datetime.now(timezone.utc).date().isoformat()
+        job["last_verified"] = job["last_seen"] = datetime.now(timezone.utc).date().isoformat()
+        job["freshness"] = f"Employer page checked {job['last_verified']}"
         jobs.append(job)
     return jobs, errors
 
 
-def retain_recent_brave_jobs(
-    output_path: Path, retention_days: int, today: date | None = None
-) -> list[dict[str, Any]]:
-    if not output_path.exists():
-        return []
-    today = today or datetime.now(timezone.utc).date()
-    cutoff = today - timedelta(days=retention_days)
-    try:
-        previous = read_json(output_path)
-    except (json.JSONDecodeError, OSError):
-        return []
-    retained = []
-    for job in previous.get("jobs", []):
-        if not str(job.get("discovery_source", "")).startswith("Brave Search"):
-            continue
-        try:
-            query_date = date.fromisoformat(str(job["brave_query_date"]))
-        except (KeyError, TypeError, ValueError):
-            continue
-        if query_date >= cutoff:
-            job["discovery_source"] = "Brave Search API — daily request budget"
-            job.setdefault("last_seen", query_date.isoformat())
-            retained.append(job)
-    return retained
+def relevant_role_title(title: str, discovery: dict[str, Any]) -> bool:
+    if contains_term(title, ["data protection", "datenschutz", "privacy counsel"]):
+        return False
+    if contains_term(title, discovery["role_terms"]):
+        return True
+    title = title.lower()
+    return bool(
+        re.search(r"\b(?:analyst\w*|analytik\w*|datenanalys\w*|economists?|ökonom\w*|volkswirt\w*)\b", title)
+        or (
+            contains_term(title, ["analytics", "data science", "business intelligence", "bi", "datenanalyse"])
+            and re.search(r"\b(?:manag\w*|lead\w*|head|director|leitung|consultant\w*|berater\w*|specialist\w*)\b", title)
+        )
+    )
 
 
 def job_matches_preferences(job: dict[str, Any], discovery: dict[str, Any]) -> bool:
@@ -693,7 +870,9 @@ def job_matches_preferences(job: dict[str, Any], discovery: dict[str, Any]) -> b
         return False
     if "search page" in str(job.get("discovery_source", "")).lower():
         return False
-    if str(job.get("discovery_source", "")).strip() and not is_direct_application_url(job):
+    if str(job.get("discovery_source", "")).strip() and (
+        not is_direct_application_url(job) or not relevant_role_title(title, discovery)
+    ):
         return False
     if str(job.get("discovery_source", "")).startswith(
         "Brave Search"
@@ -705,7 +884,7 @@ def job_matches_preferences(job: dict[str, Any], discovery: dict[str, Any]) -> b
             return False
         if not is_company_application_url(
             str(job.get("url", "")), str(job.get("company", "")), discovery
-        ):
+        ) and not job.get("last_verified"):
             return False
 
     return True
@@ -778,27 +957,30 @@ def assess_work_mode_fit(
 
 
 def infer_level(job: dict[str, Any]) -> str:
-    current = str(job.get("level", "")).lower()
-    if current in LEVEL_FACTORS:
-        return current
-    text = f"{job.get('title', '')} {job.get('description', '')}".lower()
-    checks = [
-        ("student", ["working student", "werkstudent"]),
-        ("intern", ["intern ", "internship", "praktikum"]),
-        ("staff", ["staff ", "principal"]),
-        ("lead", ["lead ", "head of"]),
-        ("manager", ["manager"]),
-        ("senior", ["senior", "expert"]),
-        ("junior", ["junior", "entry level", "graduate"]),
-    ]
-    for level, terms in checks:
-        if any(term in text for term in terms):
+    title = str(job.get("title", "")).lower()
+    checks = {
+        "student": r"working student|werkstudent\w*",
+        "intern": r"intern|internship|praktika|praktikum|praktikant\w*",
+        "junior": r"junior|entry[- ]level|graduate|trainee|associate (?:consultant|analyst)|berufseinsteig\w*",
+        "staff": r"staff|principal",
+        "lead": r"lead|head of|director|teamlead|teamleitung|bereichsleitung",
+        "manager": r"manager|managerin",
+        "senior": r"senior|expert|expertin",
+        "mid": r"mid[- ]level",
+    }
+    for level, pattern in checks.items():
+        if re.search(rf"\b(?:{pattern})\b", title):
             return level
-    return "experienced"
+    current = str(job.get("level", "")).lower()
+    return current if current in LEVEL_FACTORS else "experienced"
 
 
 def role_family(title: str) -> str:
     title = title.lower()
+    if re.search(r"\b(?:economists?|econometr\w*|ökonom\w*|volkswirt\w*|policy analys\w*)\b", title):
+        return "economics"
+    if re.search(r"\b(?:consultant\w*|berater\w*|consulting)\b", title):
+        return "consulting"
     if "analytics engineer" in title:
         return "analytics_engineering"
     if "data engineer" in title:
@@ -812,9 +994,11 @@ def role_family(title: str) -> str:
     if (
         "business analyst" in title
         or "business intelligence" in title
-        or "bi " in title.lower()
+        or re.search(r"\bbi\b", title)
     ):
         return "business_analytics"
+    if re.search(r"\b(?:analyst\w*|analytics|datenanalys\w*)\b", title):
+        return "data_analytics"
     return "other"
 
 
@@ -840,9 +1024,10 @@ def matched_skills(
     job: dict[str, Any], profile: dict[str, Any]
 ) -> tuple[list[str], float]:
     text = f"{job.get('title', '')} {job.get('description', '')}".lower()
+    previous_matches = set(job.get("matched_skills", []))
     matches: list[tuple[str, int]] = []
     for skill in profile["skills"]:
-        if any(keyword in text for keyword in skill["keywords"]):
+        if skill["name"] in previous_matches or any(keyword in text for keyword in skill["keywords"]):
             matches.append((skill["name"], int(skill["weight"])))
     matches.sort(key=lambda item: (-item[1], item[0]))
     weight = sum(item[1] for item in matches)
@@ -852,9 +1037,10 @@ def matched_skills(
 def job_gaps(job: dict[str, Any], profile: dict[str, Any]) -> list[str]:
     text = f"{job.get('title', '')} {job.get('description', '')}".lower()
     profile_text = json.dumps(profile).lower()
+    previous_gaps = set(job.get("skill_gaps", []))
     gaps = []
     for label, keywords in GAP_KEYWORDS.items():
-        if any(keyword in text for keyword in keywords) and not any(
+        if (label in previous_gaps or any(keyword in text for keyword in keywords)) and not any(
             keyword in profile_text for keyword in keywords
         ):
             gaps.append(label)
@@ -882,14 +1068,12 @@ def score_job(job: dict[str, Any], profile: dict[str, Any]) -> dict[str, Any]:
         work_mode_fit, 0.65
     )
     domain_text = f"{job.get('description', '')} {job.get('company', '')}".lower()
-    domain_score = (
-        1.0
-        if any(
-            term in domain_text
-            for term in ["e-commerce", "ecommerce", "retail", "product"]
-        )
-        else 0.55
-    )
+    domain_fit = str(job.get("domain_fit", ""))
+    if any(term in domain_text for term in ["e-commerce", "ecommerce", "retail"]):
+        domain_fit = "retail"
+    elif not domain_fit and "product" in domain_text:
+        domain_fit = "product"
+    domain_score = 1.0 if domain_fit else 0.55
     score = round(
         30 * title_score
         + 40 * skill_score
@@ -904,11 +1088,12 @@ def score_job(job: dict[str, Any], profile: dict[str, Any]) -> dict[str, Any]:
         reasons.append("Skill overlap: " + ", ".join(skills[:4]))
     if "hamburg" in text:
         reasons.append("Hamburg location")
-    if any(term in domain_text for term in ["e-commerce", "ecommerce", "retail"]):
+    if domain_fit == "retail":
         reasons.append("Relevant e-commerce / retail domain")
     job["level"] = level
     job["match_score"] = min(score, 99)
-    job["matched_skills"] = skills[:7]
+    job["matched_skills"] = skills
+    job["domain_fit"] = domain_fit
     job["fit_reasons"] = reasons[:4]
     job["skill_gaps"] = job_gaps(job, profile)
     return job
@@ -929,20 +1114,20 @@ def estimate_salary(job: dict[str, Any]) -> dict[str, Any]:
 
     family = role_family(str(job["title"]))
     level = infer_level(job)
-    base = SALARY_BENCHMARKS[family] * LEVEL_FACTORS[level]
-    fit_adjustment = 1 + max(0, int(job.get("match_score", 50)) - 70) * 0.0015
-    midpoint = round(base * fit_adjustment / 1000) * 1000
+    midpoint = round(SALARY_BENCHMARKS[family] * LEVEL_FACTORS[level] / 1000) * 1000
+    direct_benchmark = family in {"data_science", "data_analytics"}
+    spread = 0.18 if direct_benchmark else 0.25
     job.update(
         {
-            "salary_min": round(midpoint * 0.90 / 1000) * 1000,
+            "salary_min": round(midpoint * (1 - spread) / 1000) * 1000,
             "salary_mid": midpoint,
-            "salary_max": round(midpoint * 1.10 / 1000) * 1000,
+            "salary_max": round(midpoint * (1 + spread) / 1000) * 1000,
             "salary_currency": "EUR",
             "salary_source": (
-                f"Estimate: BA Entgeltatlas {ENTGELTATLAS_YEAR} "
-                "+ role/level/fit adjustment"
+                f"Estimate: BA Entgeltatlas {ENTGELTATLAS_YEAR} role benchmark, adjusted for seniority"
+                if direct_benchmark else "Estimate: indicative role-family and seniority model"
             ),
-            "salary_confidence": "medium" if family != "other" else "low",
+            "salary_confidence": "medium" if direct_benchmark else "low",
         }
     )
     return job
@@ -1001,14 +1186,18 @@ def salary_reference(active: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def deduplicate(jobs: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    def quality(job: dict[str, Any]) -> int:
+    def quality(job: dict[str, Any]) -> tuple[str, int]:
         source = str(job.get("discovery_source", "")).lower()
         score = len(str(job.get("description", "")))
         if "official career" in source:
             score += 5000
+        if contains_term(str(job.get("location", "")), ["hamburg"]):
+            score += 8000
+        if not job.get("url", "").startswith("https://www.arbeitsagentur.de/jobsuche/jobdetail/"):
+            score += 20_000
         if str(job.get("salary_source", "")).lower().startswith("employer"):
             score += 10000
-        return score
+        return str(job.get("last_verified", "")), score
 
     unique: dict[str, dict[str, Any]] = {}
     for job in jobs:
@@ -1035,25 +1224,14 @@ def deduplicate(jobs: list[dict[str, Any]]) -> list[dict[str, Any]]:
             if quality(job) > quality(existing)
             else (existing, job)
         )
-        if str(other.get("discovery_source", "")).startswith("Brave Search"):
-            winner["freshness"] = str(
-                other.get("freshness", winner.get("freshness", ""))
-            )
-            winner["brave_query_date"] = other.get("brave_query_date")
-            winner["confirmed_by"] = "Brave Search API"
+        if other.get("id") and winner["url"] == other["url"]:
+            winner["id"] = other["id"]
         for field in ["work_mode", "location", "date_posted", "application_deadline"]:
             if (
                 not str(winner.get(field, "")).strip()
                 and str(other.get(field, "")).strip()
             ):
                 winner[field] = other[field]
-        seen_dates = [
-            parsed
-            for parsed in (parse_date(winner.get("last_seen")), parse_date(other.get("last_seen")))
-            if parsed
-        ]
-        if seen_dates:
-            winner["last_seen"] = max(seen_dates).isoformat()
         unique[key] = winner
     return list(unique.values())
 
@@ -1075,6 +1253,7 @@ def canonical_company_name(value: str) -> str:
         ("helm", "HELM AG"),
         ("publicis", "Publicis Groupe"),
         ("about you", "ABOUT YOU"),
+        ("freenow", "FREE NOW"),
         ("applike", "applike group"),
         ("adjoe", "applike group"),
         ("hermes", "Hermes Germany"),
@@ -1113,15 +1292,21 @@ def build_output(
     for raw in jobs:
         job = repair_application_url(raw)
         job["company"] = canonical_company_name(str(job.get("company", "")))
+        job["application_deadline"] = extract_application_deadline(job)
         canonicalized.append(job)
     normalized = []
-    for raw in deduplicate(canonicalized):
+    current = []
+    expired = []
+    for job in canonicalized:
+        (expired if archive_reason(job, target_date, retention_days) else current).append(job)
+    for raw in [*deduplicate(current), *deduplicate(expired)]:
         job = dict(raw)
-        job["id"] = stable_id(job)
+        job.setdefault("id", stable_id(job))
         job["description"] = clean_text(str(job.get("description", "")))
         if job.get("date_posted") and not parse_date(job.get("date_posted")):
             job["date_posted"] = ""
-        job["application_deadline"] = extract_application_deadline(job)
+        if contains_term(str(job.get("location", "")), ["remote"]):
+            job["work_mode"] = "Remote"
         job.update(assess_work_mode_fit(job, discovery))
         job = estimate_salary(score_job(job, profile))
         position = map_position(job, company_locations)
@@ -1139,21 +1324,29 @@ def build_output(
             job["archived_at"] = target_date.isoformat()
             newly_archived.append(job)
         else:
+            deadline = parse_date(job.get("application_deadline"))
+            last_verified = parse_date(job.get("last_verified"))
+            if deadline:
+                job["archive_on"] = (deadline + timedelta(days=1)).isoformat()
+            elif last_verified:
+                job["archive_on"] = (last_verified + timedelta(days=retention_days)).isoformat()
             active.append(job)
 
-    active.sort(
-        key=lambda item: (-int(item["match_score"]), -int(item["salary_mid"]))
-    )
+    active.sort(key=lambda job: (-int(job["match_score"]), job["company"], job["title"]))
     active_keys = {
         f"{job.get('company', '').lower()}::{job.get('title', '').lower()}"
         for job in active
     }
+    active_ids = {job["id"] for job in active}
     archived_by_id: dict[str, dict[str, Any]] = {}
     for raw in [*(previous_archived or []), *newly_archived]:
         archived = dict(raw)
         archived.setdefault("id", stable_id(archived))
+        if not is_direct_application_url(archived):
+            archived["url"] = ""
+        archived.pop("link_archive_reason", None)
         key = f"{archived.get('company', '').lower()}::{archived.get('title', '').lower()}"
-        if key not in active_keys:
+        if key not in active_keys and archived["id"] not in active_ids:
             archived_by_id[str(archived["id"])] = archived
     archived_jobs = sorted(
         archived_by_id.values(),
@@ -1177,6 +1370,7 @@ def build_output(
             "job_count": len(active),
             "archived_job_count": len(archived_jobs),
             "location": profile["location"],
+            "retention_days": retention_days,
             "employer_office_mapped_job_count": employer_office_mapped,
             "city_area_mapped_job_count": city_area_mapped,
             "salary_benchmark": f"Bundesagentur für Arbeit Entgeltatlas {ENTGELTATLAS_YEAR}",
@@ -1240,18 +1434,10 @@ def main() -> int:
         previous_payload = read_json(args.output) if args.output.exists() else {}
     except (json.JSONDecodeError, OSError):
         previous_payload = {}
-    previous_generated = str(previous_payload.get("meta", {}).get("generated_at", ""))[:10]
-    previous_jobs = []
-    for raw_job in previous_payload.get("jobs", []):
-        previous_job = dict(raw_job)
-        previous_job.setdefault("last_seen", previous_generated)
-        previous_jobs.append(previous_job)
-    seed_jobs = []
-    for raw_job in seed["jobs"]:
-        seed_job = dict(raw_job)
-        seed_job["freshness"] = f"snapshot {seed['snapshot_date']}"
-        seed_job["last_seen"] = seed["snapshot_date"]
-        seed_jobs.append(seed_job)
+    previous_meta = previous_payload.get("meta", {})
+    previous_jobs = previous_payload.get("jobs", [])
+    today = datetime.now(timezone.utc).date()
+    retention_days = int(discovery["retention_days"])
     jobs: list[dict[str, Any]] = []
     errors: list[str] = []
     mode = "offline snapshot"
@@ -1261,11 +1447,18 @@ def main() -> int:
 
     if args.reindex:
         jobs.extend(previous_jobs)
-        mode = "existing snapshot reindexed"
-        search_status = "Brave not requested during reindex"
-        experimentation_status = "Experimentation Jobs not requested during reindex"
-        ba_status = "BA API not requested during reindex"
-    elif not args.offline:
+        mode = previous_meta.get("mode", "reindexed snapshot")
+        errors = previous_meta.get("errors", [])
+        search_status = previous_meta.get("brave_search_status", "")
+        experimentation_status = previous_meta.get("experimentation_jobs_status", "")
+        ba_status = previous_meta.get("ba_jobs_status", "")
+    elif args.offline:
+        jobs.extend(
+            {**job, "freshness": f"Snapshot {seed['snapshot_date']}",
+             "last_seen": seed["snapshot_date"], "link_archive_reason": "Dated snapshot"}
+            for job in seed["jobs"]
+        )
+    else:
         fetcher = Fetcher(
             sources["user_agent"], float(sources["request_delay_seconds"])
         )
@@ -1296,9 +1489,6 @@ def main() -> int:
                 sources["user_agent"],
             )
             jobs.extend(ba_found)
-        jobs.extend(
-            retain_recent_brave_jobs(args.output, int(discovery["retention_days"]))
-        )
         if args.skip_brave:
             search_status = "Brave skipped by command option"
         elif args.initialize_brave:
@@ -1307,27 +1497,30 @@ def main() -> int:
         else:
             brave_jobs, search_status = search_once_daily(discovery)
             jobs.extend(brave_jobs)
-        mode = "live official career pages"
+        verified_jobs = []
+        excluded_count = 0
+        for candidate in [*jobs, *previous_jobs]:
+            job = dict(candidate)
+            job["application_deadline"] = extract_application_deadline(job)
+            if not archive_reason(job, today, retention_days):
+                job = verify_application(job, fetcher, today, discovery)
+            if job_matches_preferences(job, discovery) and job.get("last_verified"):
+                verified_jobs.append(job)
+            elif candidate.get("id"):
+                job.setdefault("link_archive_reason", "No eligible, verified employer posting")
+                verified_jobs.append(job)
+            else:
+                excluded_count += 1
+        jobs = verified_jobs
+        mode = "Daily employer link check"
 
-    if args.reindex:
-        pass
-    elif args.offline:
-        jobs.extend(seed_jobs)
-    else:
-        live_count = len(jobs)
-        jobs.extend(previous_jobs)
-        jobs.extend(seed_jobs)
-        mode = (
-            "daily live refresh + rolling fallback"
-            if live_count
-            else "daily refresh attempt + rolling fallback"
-        )
-
-    jobs = [repair_application_url(job) for job in jobs]
-    eligible_jobs = [job for job in jobs if job_matches_preferences(job, discovery)]
-    excluded_count = len(jobs) - len(eligible_jobs)
+    if args.offline or args.reindex:
+        excluded_count = 0
+        for job in jobs:
+            if not job.get("last_verified") or not job_matches_preferences(job, discovery):
+                job.setdefault("link_archive_reason", "No eligible, verified employer posting")
     output = build_output(
-        eligible_jobs,
+        jobs,
         profile,
         mode,
         errors,
@@ -1337,7 +1530,11 @@ def main() -> int:
         experimentation_status=experimentation_status,
         ba_status=ba_status,
         previous_archived=previous_payload.get("archived_jobs", []),
+        target_date=today,
     )
+    if args.reindex:
+        output["meta"]["generated_at"] = previous_meta.get("generated_at", output["meta"]["generated_at"])
+        output["meta"]["preference_excluded_count"] = previous_meta.get("preference_excluded_count", 0)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(output, ensure_ascii=False, indent=2) + "\n",

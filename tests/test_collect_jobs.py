@@ -3,7 +3,8 @@ import unittest
 from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError
 
 import sys
 
@@ -48,6 +49,18 @@ class CollectorTest(unittest.TestCase):
             collect_jobs.score_job(strong, self.profile)["match_score"],
             collect_jobs.score_job(weak, self.profile)["match_score"],
         )
+
+    def test_reindex_preserves_match_evidence_past_the_display_excerpt(self):
+        job = collect_jobs.score_job({
+            "title": "Analytics Manager", "company": "Example",
+            "description": "Job overview. " * 100 + " Experience with BigQuery, SQL, Python, dbt and retail.",
+        }, self.profile)
+        before = job["match_score"]
+        job["description"] = job["description"][:900]
+        rebuilt = collect_jobs.score_job(job, self.profile)
+        self.assertEqual(rebuilt["match_score"], before)
+        self.assertIn("BigQuery", rebuilt["matched_skills"])
+        self.assertIn("dbt", rebuilt["skill_gaps"])
 
     def test_advertised_salary_is_not_overwritten(self):
         job = {
@@ -140,12 +153,77 @@ class CollectorTest(unittest.TestCase):
         self.assertEqual(len(output["archived_jobs"]), 2)
         self.assertTrue(all(job["archive_reason"] for job in output["archived_jobs"]))
 
+    def test_application_links_archive_closed_and_reused_urls(self):
+        today = date(2026, 12, 12)
+        url = "https://example.com/jobs/data-analyst"
+        job = {"url": url, "title": "Senior Data Analyst", "company": "Example",
+               "last_verified": "2026-12-11"}
+        fetcher = Mock(spec=collect_jobs.Fetcher)
+        for response, reason in [
+            (HTTPError(url, 410, "Gone", {}, None), "HTTP 410"),
+            (("https://example.com/careers", "<h1>Careers</h1>"), "redirects"),
+            ((url, "<h1>Senior Data Analyst</h1><p>This job has expired.</p>"), "closed"),
+            ((url, "<h1>Logistics Pricing Specialist</h1><p>Apply now</p>"), "different vacancy"),
+        ]:
+            with self.subTest(reason=reason):
+                fetcher.get.side_effect = response if isinstance(response, Exception) else None
+                if isinstance(response, tuple):
+                    fetcher.get.return_value = response
+                checked = collect_jobs.verify_application(job, fetcher, today, self.discovery)
+                self.assertIn(reason, collect_jobs.archive_reason(checked, today, 60))
+
+    def test_search_hit_does_not_refresh_confirmation_after_temporary_error(self):
+        today = date(2026, 12, 12)
+        url = "https://example.com/jobs/data-analyst"
+        fetcher = Mock(spec=collect_jobs.Fetcher)
+        fetcher.get.side_effect = HTTPError(url, 503, "Unavailable", {}, None)
+        candidate = {"url": url, "title": "Senior Data Analyst", "company": "Example",
+                     "last_seen": today.isoformat(), "last_verified": "2026-10-13"}
+        checked = collect_jobs.verify_application(candidate, fetcher, today, self.discovery)
+        self.assertEqual(checked["last_verified"], "2026-10-13")
+        self.assertIn("Last confirmed", collect_jobs.archive_reason(checked, today, 60))
+
+    def test_experimentation_board_is_replaced_with_verified_employer_link(self):
+        today = date(2026, 12, 12)
+        board = "https://experimentationjobs.com/job/example/"
+        employer = "https://example.com/jobs/senior-data-analyst"
+        fetcher = Mock(spec=collect_jobs.Fetcher)
+        fetcher.get.side_effect = [
+            (board, f'<a href="https://example.com/jobs/other">Other</a>'
+                    f'<div class="application_details"><a href="{employer}?utm_source=board">Apply</a></div>'),
+            (employer, '<h1>Senior Data Analyst</h1><p>Your tasks include SQL. Apply now.</p>'),
+        ]
+        candidate = {"url": board, "title": "Senior Data Analyst", "company": "Example",
+                     "discovery_source": "Experimentation Jobs"}
+        checked = collect_jobs.verify_application(candidate, fetcher, today, self.discovery)
+        self.assertFalse(collect_jobs.is_direct_application_url(candidate))
+        self.assertEqual(checked["url"], employer)
+        self.assertEqual(checked["last_verified"], today.isoformat())
+
+    def test_level_comes_from_job_title_and_estimates_are_wider(self):
+        junior = collect_jobs.estimate_salary({
+            "title": "Junior Data Analyst", "description": "Reports to the Senior Analytics Manager.",
+        })
+        senior = collect_jobs.estimate_salary({"title": "Senior Data Analyst"})
+        self.assertLess(junior["salary_mid"], senior["salary_mid"])
+        self.assertLessEqual(senior["salary_min"], senior["salary_mid"] * 0.83)
+        self.assertGreaterEqual(senior["salary_max"], senior["salary_mid"] * 1.17)
+        self.assertEqual(collect_jobs.infer_level({"title": "Analytics Manager"}), "manager")
+
     def test_application_deadline_is_extracted_from_description(self):
         job = {"description": "Application deadline: 23 August 2026"}
         self.assertEqual(
             collect_jobs.extract_application_deadline(job),
             "2026-08-23",
         )
+        self.assertEqual(
+            collect_jobs.extract_application_deadline({"description": "Bewerbung bis spätestens 14.12.2026."}),
+            "2026-12-14",
+        )
+        self.assertEqual(collect_jobs.extract_application_deadline({
+            "validThrough": "2126-12-09T23:59:59+00:00",
+            "description": "Applications close soon.",
+        }), "")
 
     def test_aggregators_and_search_pages_are_not_application_links(self):
         self.assertFalse(
@@ -197,6 +275,8 @@ class CollectorTest(unittest.TestCase):
                 "url": "https://example.com/en/job",
                 "description": "Longer canonical description",
                 "discovery_source": "Official career page",
+                "last_verified": "2026-07-18",
+                "freshness": "Employer page checked 2026-07-18",
             },
             {
                 "title": "Senior Data Scientist (m/w/d) - Search Engine - onsite in Hamburg or Berlin",
@@ -210,7 +290,8 @@ class CollectorTest(unittest.TestCase):
         result = collect_jobs.deduplicate(jobs)
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["url"], "https://example.com/en/job")
-        self.assertEqual(result[0]["freshness"], "Brave query 2026-07-20")
+        self.assertEqual(result[0]["last_verified"], "2026-07-18")
+        self.assertEqual(result[0]["freshness"], "Employer page checked 2026-07-18")
 
     def test_duplicate_merge_preserves_work_mode_evidence(self):
         jobs = [

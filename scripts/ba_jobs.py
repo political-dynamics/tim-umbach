@@ -54,11 +54,12 @@ def search_url(config: dict[str, Any], query: str) -> str:
         "angebotsart": 1,
         "zeitarbeit": "false",
         "pav": "false",
-        "berufsfeld": config.get("professional_field", "Informatik"),
         "veroeffentlichtseit": int(config.get("published_within_days", 30)),
         "page": 1,
         "size": min(int(config.get("size", 50)), 100),
     }
+    if config.get("professional_field"):
+        values["berufsfeld"] = config["professional_field"]
     if query:
         values["was"] = query
     parameters = urllib.parse.urlencode(values)

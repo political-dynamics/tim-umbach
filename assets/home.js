@@ -110,10 +110,11 @@ function renderHomePlot() {
 
 async function initializeHomePlot() {
   try {
-    const response = await fetch("data/jobs.json");
+    const response = await fetch("data/jobs.json", { cache: "no-cache" });
     if (!response.ok) throw new Error("Job Radar data could not be loaded");
     const payload = await response.json();
-    homePlot.jobs = payload.jobs || [];
+    const today = new Date().toISOString().slice(0, 10);
+    homePlot.jobs = (payload.jobs || []).filter((job) => !job.archive_on || job.archive_on > today);
     homePlot.view.addEventListener("change", renderHomePlot);
     renderHomePlot();
   } catch (error) {
