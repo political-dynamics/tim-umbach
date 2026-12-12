@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generated_at": "2026-12-12T10:15:02+00:00",
+    "generated_at": "2026-12-12T10:25:43+00:00",
     "mode": "Daily employer link check",
-    "job_count": 15,
+    "job_count": 21,
     "archived_job_count": 58,
     "location": "Hamburg",
     "retention_days": 60,
-    "employer_office_mapped_job_count": 2,
-    "city_area_mapped_job_count": 11,
+    "employer_office_mapped_job_count": 3,
+    "city_area_mapped_job_count": 16,
     "salary_benchmark": "Bundesagentur für Arbeit Entgeltatlas 2025",
     "salary_benchmark_url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/129987?alter=3&region=5",
     "salary_benchmark_annual_eur": 77184,
@@ -19,15 +19,68 @@
     "published_salary_uplift_applied": false,
     "market_salary_reference_eur": 77184,
     "market_salary_reference_source": "Entgeltatlas 2025 annualised median floor",
-    "preference_excluded_count": 24,
-    "brave_search_status": "Brave API key unavailable; skipped",
-    "experimentation_jobs_status": "Experimentation Jobs daily refresh already used; cached",
-    "ba_jobs_status": "BA API daily search already used; cached",
+    "preference_excluded_count": 29,
+    "brave_search_status": "Brave daily budget: success (10/10 requests used, 11 accepted)",
+    "experimentation_jobs_status": "Experimentation Jobs refresh: success (1 accepted)",
+    "ba_jobs_status": "BA API refresh: error (0 detailed)",
     "errors": [
       "EDEKA: PermissionError: robots.txt does not allow collection: https://verbund.edeka/karriere/stellenb%C3%B6rse/"
     ]
   },
   "jobs": [
+    {
+      "title": "Data Scientist",
+      "company": "Vattenfall",
+      "location": "Hamburg, Germany",
+      "work_mode": "Hybrid",
+      "level": "experienced",
+      "url": "https://careers.vattenfall.com/job/data-scientist-in-hamburg-jid-51018",
+      "date_posted": "",
+      "description": "Data Scientist __vacancyopjusttionswidget.opt-Type of Employment__ Full-time __vacancyopjusttionswidget.opt-Brands__ Vattenfall __vacancyopjusttionswidget.opt-Unit__ Hydro __vacancyopjusttionswidget.opt-Category__ Business Development __vacancyopjusttionswidget.opt-Location __ Hamburg __vacancyopjusttionswidget.opt-Job Type__ Professional __vacancyopjusttionswidget.opt-Employment Type__ Permanent __jobinformationwidget.freetext.ExternalReference__ REF11466L Share This vacancy has now expired. Please see similar roles below... We are now looking for a Data Scientist located in our office in Berlin, Hamburg or Hohenwarte. As a Data Scientist , you will transform complex datasets into meaningful, actionable insights. You will work hands-on with our data platform, build analytical solutions, and partner closely with business teams, Data Engineers, Architects, and fellow Data Scientists. Your",
+      "discovery_source": "Brave Search API — daily request budget",
+      "freshness": "Employer page checked 2026-12-12",
+      "brave_query_date": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "id": "29f1c2d5cca2",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 95,
+      "matched_skills": [
+        "SQL",
+        "Python",
+        "Stakeholder consulting",
+        "Statistics & econometrics",
+        "E-commerce",
+        "Machine learning",
+        "Data pipelines",
+        "Data visualization"
+      ],
+      "domain_fit": "retail",
+      "fit_reasons": [
+        "Role alignment: Data Scientist",
+        "Skill overlap: SQL, Python, Stakeholder consulting, Statistics & econometrics",
+        "Hamburg location",
+        "Relevant e-commerce / retail domain"
+      ],
+      "skill_gaps": [
+        "Spark"
+      ],
+      "salary_min": 63000,
+      "salary_mid": 77000,
+      "salary_max": 91000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
+      "salary_confidence": "medium",
+      "map": {
+        "latitude": 53.54725,
+        "longitude": 10.00599,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-10"
+    },
     {
       "title": "Senior Product Analyst (m/f/d)",
       "company": "Redcare Pharmacy",
@@ -47,18 +100,6 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
       "match_score": 93,
-      "fit_reasons": [
-        "Role alignment: Product Analyst",
-        "Skill overlap: Experimentation, SQL, Product analytics, Python",
-        "Relevant e-commerce / retail domain"
-      ],
-      "salary_min": 65000,
-      "salary_mid": 87000,
-      "salary_max": 109000,
-      "salary_currency": "EUR",
-      "salary_source": "Estimate: indicative role-family and seniority model",
-      "salary_confidence": "low",
-      "archive_on": "2027-02-10",
       "matched_skills": [
         "Experimentation",
         "SQL",
@@ -69,7 +110,19 @@
         "Data visualization"
       ],
       "domain_fit": "retail",
-      "skill_gaps": []
+      "fit_reasons": [
+        "Role alignment: Product Analyst",
+        "Skill overlap: Experimentation, SQL, Product analytics, Python",
+        "Relevant e-commerce / retail domain"
+      ],
+      "skill_gaps": [],
+      "salary_min": 65000,
+      "salary_mid": 87000,
+      "salary_max": 109000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "archive_on": "2027-02-10"
     },
     {
       "title": "Senior Data Scientist (Senior Prozess- und Qualitätsmanager:in) m/w/d – AI Evaluation & Analytics",
@@ -90,11 +143,21 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 87,
+      "matched_skills": [
+        "SQL",
+        "Product analytics",
+        "Python",
+        "Statistics & econometrics",
+        "Machine learning",
+        "Data visualization"
+      ],
+      "domain_fit": "",
       "fit_reasons": [
         "Role alignment: Data Scientist",
         "Skill overlap: SQL, Product analytics, Python, Statistics & econometrics",
         "Hamburg location"
       ],
+      "skill_gaps": [],
       "salary_min": 71000,
       "salary_mid": 86000,
       "salary_max": 101000,
@@ -107,17 +170,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-01-10",
-      "matched_skills": [
-        "SQL",
-        "Product analytics",
-        "Python",
-        "Statistics & econometrics",
-        "Machine learning",
-        "Data visualization"
-      ],
-      "domain_fit": "",
-      "skill_gaps": []
+      "archive_on": "2027-01-10"
     },
     {
       "title": "DTC Analytics & Automations Manager – More Nutrition (gn)",
@@ -138,12 +191,23 @@
       "work_mode_fit": "unclear",
       "work_mode_note": "Hybrid or remote policy is not stated; verify on the job page",
       "match_score": 85,
+      "matched_skills": [
+        "Causal inference",
+        "SQL",
+        "Product analytics",
+        "Stakeholder consulting",
+        "E-commerce",
+        "Data pipelines",
+        "Data visualization"
+      ],
+      "domain_fit": "retail",
       "fit_reasons": [
         "Role alignment: Analytics Manager",
         "Skill overlap: Causal inference, SQL, Product analytics, Stakeholder consulting",
         "Hamburg location",
         "Relevant e-commerce / retail domain"
       ],
+      "skill_gaps": [],
       "salary_min": 75000,
       "salary_mid": 91000,
       "salary_max": 107000,
@@ -156,18 +220,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-10",
-      "matched_skills": [
-        "Causal inference",
-        "SQL",
-        "Product analytics",
-        "Stakeholder consulting",
-        "E-commerce",
-        "Data pipelines",
-        "Data visualization"
-      ],
-      "domain_fit": "retail",
-      "skill_gaps": []
+      "archive_on": "2027-02-10"
     },
     {
       "title": "Data / BI Analyst - Operations (m/w/d)",
@@ -188,24 +241,6 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 80,
-      "fit_reasons": [
-        "Role alignment: Operations Analyst",
-        "Skill overlap: BigQuery, SQL, Product analytics, Stakeholder consulting",
-        "Hamburg location"
-      ],
-      "salary_min": 54000,
-      "salary_mid": 72000,
-      "salary_max": 90000,
-      "salary_currency": "EUR",
-      "salary_source": "Estimate: indicative role-family and seniority model",
-      "salary_confidence": "low",
-      "map": {
-        "latitude": 53.54429,
-        "longitude": 9.98999,
-        "label": "Hamburg",
-        "precision": "city area"
-      },
-      "archive_on": "2027-02-10",
       "matched_skills": [
         "BigQuery",
         "SQL",
@@ -215,7 +250,29 @@
         "Data visualization"
       ],
       "domain_fit": "",
-      "skill_gaps": []
+      "fit_reasons": [
+        "Role alignment: Operations Analyst",
+        "Skill overlap: BigQuery, SQL, Product analytics, Stakeholder consulting",
+        "Hamburg location"
+      ],
+      "skill_gaps": [],
+      "salary_min": 54000,
+      "salary_mid": 72000,
+      "salary_max": 90000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "map": {
+        "latitude": 53.554413,
+        "longitude": 9.999425,
+        "label": "1KOMMA5° · Hamburg office",
+        "precision": "verified employer office",
+        "address": "Ballindamm 11, 20095 Hamburg, Germany",
+        "source_url": "https://1komma5.com/de/standorte/hamburg/",
+        "osm_url": "https://www.openstreetmap.org/way/43293530",
+        "location_note": "Employer office reference; the vacancy may use another worksite."
+      },
+      "archive_on": "2027-02-10"
     },
     {
       "title": "Data Analyst - Marketing Data Analytics (all genders)",
@@ -236,11 +293,23 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 78,
+      "matched_skills": [
+        "BigQuery",
+        "SQL",
+        "Python",
+        "Stakeholder consulting",
+        "E-commerce",
+        "Data visualization"
+      ],
+      "domain_fit": "retail",
       "fit_reasons": [
         "Role alignment: Senior Data Analyst",
         "Skill overlap: BigQuery, SQL, Python, Stakeholder consulting",
         "Hamburg location",
         "Relevant e-commerce / retail domain"
+      ],
+      "skill_gaps": [
+        "dbt"
       ],
       "salary_min": 63000,
       "salary_mid": 77000,
@@ -258,19 +327,151 @@
         "osm_url": "https://www.openstreetmap.org/way/45851583",
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
-      "archive_on": "2027-02-10",
+      "archive_on": "2027-02-10"
+    },
+    {
+      "title": "Consultant AI & Data Analytics / Data Science (m/w/d)",
+      "company": "Deloitte",
+      "location": "Berlin, Berlin, DE / Düsseldorf, Nordrhein-Westfalen, DE / Frankfurt (Main), Hessen, DE / Hamburg, Hamburg, DE / München, Bayern, DE",
+      "work_mode": "",
+      "level": "experienced",
+      "url": "https://job.deloitte.com/job-consultant-ai-data-analytics-data-science-mwd-_48456",
+      "date_posted": "2026-11-12T08:11:35+00:00",
+      "description": "Du willst im Bereich Strategy, Risk & Transactions – Advisory – Digital Risk unsere Kunden dabei unterstützen, digitale Risiken in Chancen zu verwandeln? Unser Team entwickelt innovative Services, um digitale Risiken zu reduzieren, Bedrohungen zu vermeiden und das Wachstum unserer Mandanten durch eine risikovermeidende Digitalisierung zu fördern. Sichere unseren gemeinsamen Erfolg und mach mit uns den Unterschied: als Consultant AI & Data Analytics (m/w/d). Standorte: Düsseldorf, Berlin, Frankfurt (Main), Hamburg und München. ## Dein Impact: Als Consultant AI & Data Analytics (m/w/d) berätst du Mandanten im Risikomanagement nachhaltig. In diesem Rahmen erarbeitest und setzt du innovative, cutting-edge Lösungen um. - Fachkompetenz: Du bringst deine Kenntnisse und kritisches Denken ein, um komplexe Probleme geschickt mit Technik zu lösen. Von der Handlungsempfehlung bis zur Umsetzung - Art",
+      "discovery_source": "Brave Search API — daily request budget",
+      "freshness": "Employer page checked 2026-12-12",
+      "brave_query_date": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "id": "300389c68620",
+      "work_mode_fit": "unclear",
+      "work_mode_note": "Hybrid or remote policy is not stated; verify on the job page",
+      "match_score": 75,
       "matched_skills": [
-        "BigQuery",
+        "SQL",
+        "Python",
+        "GCP",
+        "Machine learning",
+        "Data pipelines",
+        "Data visualization"
+      ],
+      "domain_fit": "",
+      "fit_reasons": [
+        "Role alignment: Data Analytics Consultant",
+        "Skill overlap: SQL, Python, GCP, Machine learning",
+        "Hamburg location"
+      ],
+      "skill_gaps": [
+        "AWS",
+        "PyTorch",
+        "Spark"
+      ],
+      "salary_min": 54000,
+      "salary_mid": 72000,
+      "salary_max": 90000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "map": {
+        "latitude": 53.55968,
+        "longitude": 9.99199,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-10"
+    },
+    {
+      "title": "Senior Consultant Data Analytics & Business Insights (m/w/d)",
+      "company": "Deloitte",
+      "location": "Berlin, Berlin, DE / Düsseldorf, Nordrhein-Westfalen, DE / Frankfurt (Main), Hessen, DE / Hamburg, Hamburg, DE / München, Bayern, DE",
+      "work_mode": "Hybrid / mobile work",
+      "level": "senior",
+      "url": "https://job.deloitte.com/job-senior-consultant-business-insights-mwd-_49798",
+      "date_posted": "2026-12-09T09:33:33+00:00",
+      "description": "Du willst im Bereich Strategy, Risk & Transactions – Advisory – Mergers & Acquisitions Kunden entlang des gesamten M&A-Deal-Zyklus begleiten – von Strategie und Due Diligence über Finanzierungs- und Technologiefragen bis hin zur erfolgreichen Umsetzung und Integration von Transaktionen? Unser Team unterstützt Mandanten beim Kauf, Verkauf oder Zusammenschluss von Unternehmen - strategisch, finanziell und rechtlich. Sichere unseren gemeinsamen Erfolg und mach mit uns den Unterschied: als Senior Consultant Data Analytics & Business Insights (m/w/d). Standorte: Berlin, Düsseldorf, Frankfurt (Main), Hamburg und München. ## Dein Impact: Als Senior Consultant Data Analytics & Business Insights (m/w/d) berätst du Mandanten bei komplexen M&A-Transaktionen – und kombinierst dabei Finance-Expertise mit Data Analytics, um nachhaltige Entscheidungen zu ermöglichen. - Data Analytics: Mit Hilfe moderns",
+      "discovery_source": "Brave Search API — daily request budget",
+      "freshness": "Employer page checked 2026-12-12",
+      "brave_query_date": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "id": "e38b64489916",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 75,
+      "matched_skills": [
         "SQL",
         "Python",
         "Stakeholder consulting",
-        "E-commerce",
         "Data visualization"
       ],
-      "domain_fit": "retail",
-      "skill_gaps": [
-        "dbt"
-      ]
+      "domain_fit": "",
+      "fit_reasons": [
+        "Role alignment: Data Analytics Consultant",
+        "Skill overlap: SQL, Python, Stakeholder consulting, Data visualization",
+        "Hamburg location"
+      ],
+      "skill_gaps": [],
+      "salary_min": 61000,
+      "salary_mid": 81000,
+      "salary_max": 101000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "map": {
+        "latitude": 53.54655,
+        "longitude": 9.97999,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-10"
+    },
+    {
+      "title": "(Senior) Manager Data Analytics & Business Insights (m/w/d)",
+      "company": "Deloitte",
+      "location": "Berlin, Berlin, DE / Düsseldorf, Nordrhein-Westfalen, DE / Frankfurt (Main), Hessen, DE / Hamburg, Hamburg, DE / München, Bayern, DE",
+      "work_mode": "Hybrid / mobile work",
+      "level": "manager",
+      "url": "https://job.deloitte.com/job-senior-manager-data-analytics-business-insights-mwd-_48876",
+      "date_posted": "2026-11-17T10:39:16+00:00",
+      "description": "Du willst im Bereich Strategy, Risk & Transactions – Advisory – Mergers & Acquisitions Kunden entlang des gesamten M&A-Deal-Zyklus begleiten – von Strategie und Due Diligence über Finanzierungs- und Technologiefragen bis hin zur erfolgreichen Umsetzung und Integration von Transaktionen? Unser Team unterstützt Mandanten beim Kauf, Verkauf oder Zusammenschluss von Unternehmen - strategisch, finanziell und rechtlich. Sichere unseren gemeinsamen Erfolg und mach mit uns den Unterschied: als (Senior) Manager Data Analytics & Business Insights (m/w/d). Standorte: Berlin, Düsseldorf, Frankfurt (Main), Hamburg und München. ## Dein Impact: Als (Senior) Manager Data Analytics & Business Insights (m/w/d) berätst du Mandanten mithilfe neuester Technologien und Analytics-Tools bei Merger & Acquisitions – und trägst so zu nachhaltigen Entscheidungen sowie zukunftweisenden Prozessen und Projekten in Unt",
+      "discovery_source": "Brave Search API — daily request budget",
+      "freshness": "Employer page checked 2026-12-12",
+      "brave_query_date": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "id": "d89363e22f4e",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 73,
+      "matched_skills": [
+        "SQL",
+        "Python",
+        "Stakeholder consulting",
+        "Data visualization"
+      ],
+      "domain_fit": "",
+      "fit_reasons": [
+        "Role alignment: Analytics Manager",
+        "Skill overlap: SQL, Python, Stakeholder consulting, Data visualization",
+        "Hamburg location"
+      ],
+      "skill_gaps": [],
+      "salary_min": 75000,
+      "salary_mid": 91000,
+      "salary_max": 107000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
+      "salary_confidence": "medium",
+      "map": {
+        "latitude": 53.55128,
+        "longitude": 10.00858,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-10"
     },
     {
       "title": "Data Science Lead (f/m/d)",
@@ -291,10 +492,23 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
       "match_score": 73,
+      "matched_skills": [
+        "Experimentation",
+        "SQL",
+        "Python",
+        "Stakeholder consulting",
+        "Machine learning",
+        "Data visualization"
+      ],
+      "domain_fit": "product",
       "fit_reasons": [
         "Role alignment: Data Scientist",
         "Skill overlap: Experimentation, SQL, Python, Stakeholder consulting",
         "Hamburg location"
+      ],
+      "skill_gaps": [
+        "Airflow",
+        "PyTorch"
       ],
       "salary_min": 63000,
       "salary_mid": 84000,
@@ -312,20 +526,7 @@
         "osm_url": "https://www.openstreetmap.org/node/7146806439",
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
-      "archive_on": "2027-02-10",
-      "matched_skills": [
-        "Experimentation",
-        "SQL",
-        "Python",
-        "Stakeholder consulting",
-        "Machine learning",
-        "Data visualization"
-      ],
-      "domain_fit": "product",
-      "skill_gaps": [
-        "Airflow",
-        "PyTorch"
-      ]
+      "archive_on": "2027-02-10"
     },
     {
       "title": "Senior Consultant (Gen) AI & Data Scientist | AI Garage (w/m/d)",
@@ -346,11 +547,17 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 67,
+      "matched_skills": [
+        "Python",
+        "Machine learning"
+      ],
+      "domain_fit": "",
       "fit_reasons": [
         "Role alignment: Data Scientist",
         "Skill overlap: Python, Machine learning",
         "Hamburg location"
       ],
+      "skill_gaps": [],
       "salary_min": 61000,
       "salary_mid": 81000,
       "salary_max": 101000,
@@ -363,13 +570,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-10",
-      "matched_skills": [
-        "Python",
-        "Machine learning"
-      ],
-      "domain_fit": "",
-      "skill_gaps": []
+      "archive_on": "2027-02-10"
     },
     {
       "title": "Senior Data Scientist & ML Analyst (m/w/d)",
@@ -390,10 +591,18 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 67,
+      "matched_skills": [
+        "Python",
+        "Machine learning"
+      ],
+      "domain_fit": "",
       "fit_reasons": [
         "Role alignment: Data Scientist",
         "Skill overlap: Python, Machine learning",
         "Hamburg location"
+      ],
+      "skill_gaps": [
+        "Spark"
       ],
       "salary_min": 71000,
       "salary_mid": 86000,
@@ -407,15 +616,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2026-12-15",
-      "matched_skills": [
-        "Python",
-        "Machine learning"
-      ],
-      "domain_fit": "",
-      "skill_gaps": [
-        "Spark"
-      ]
+      "archive_on": "2026-12-15"
     },
     {
       "title": "Senior Business Analyst",
@@ -426,7 +627,7 @@
       "url": "https://careers.vattenfall.com/job/senior-business-analyst-in-hamburg-jid-53604",
       "date_posted": "2026-12-11T12:34:34+00:00",
       "valid_through": "2126-12-11T12:34:34+00:00",
-      "description": "Are you passionate about working at the intersection of business and IT in an industry undergoing significant transformation and facing complex challenges? At Vattenfall, you will drive improvements that create real business value, today and for the future. Working closely with the business and a broad range of decision-makers, you will help shape meaningful change, contribute to Vattenfall’s important role in the Nordic electricity market, and support the development of a more sustainable energy system. As a Senior Business Analyst , you will lead business analysis and requirements management from the initial idea through to implementation. Acting as a key link between business and IT, you will collaborate with senior decision-makers, business stakeholders, and technical specialists, including Solution Architects and Product Owners. Combining strategic thinking with hands-on execution,",
+      "description": "Are you passionate about working at the intersection of business and IT in an industry undergoing significant transformation and facing complex challenges? At Vattenfall, you will drive improvements that create real business value, today and for the future. Working closely with the business and a broad range of decision-makers, you will help shape meaningful change, contribute to Vattenfall’s important role in the Nordic electricity market, and support the development of a more sustainable energy system. As a Senior Business Analyst , you will lead business analysis and requirements management from the initial idea through to implementation. Acting as a key link between business and IT, you will collaborate with senior decision-makers, business stakeholders, and technical specialists, including Solution Architects and Product Owners. Combining strategic thinking with hands-on execution, ",
       "discovery_source": "Official career page",
       "application_deadline": "",
       "last_verified": "2026-12-12",
@@ -436,11 +637,16 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 59,
+      "matched_skills": [
+        "Stakeholder consulting"
+      ],
+      "domain_fit": "product",
       "fit_reasons": [
         "Role alignment: Business Analyst",
         "Skill overlap: Stakeholder consulting",
         "Hamburg location"
       ],
+      "skill_gaps": [],
       "salary_min": 61000,
       "salary_mid": 81000,
       "salary_max": 101000,
@@ -453,12 +659,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-10",
-      "matched_skills": [
-        "Stakeholder consulting"
-      ],
-      "domain_fit": "product",
-      "skill_gaps": []
+      "archive_on": "2027-02-10"
     },
     {
       "title": "Intern - Business Insights & Analytics Consultant (gn)",
@@ -469,7 +670,7 @@
       "url": "https://job-boards.eu.greenhouse.io/thequalitygroupgmbh1/jobs/5055785101",
       "date_posted": "",
       "valid_through": "",
-      "description": "Intern - Business Insights & Analytics Consultant (gn) Hamburg (hybrid) Get the job Start: ab sofort | Level: Intern | Location: Hamburg,hybrid | Arbeitszeit: Vollzeit (40h/Woche) Du interessierst dich für Datenanalyse und willst wissen, wie aus Zahlen strategische Entscheidungen entstehen? Dann bewirb dich bei uns! Wir suchen einen Intern Business Insights & Analytics Consultant (gn) . Dich erwarten spannende Projekte, moderne BI-Tools und die Chance, echte Einblicke in datengetriebene Unternehmenssteuerung zu bekommen. Werde Teil unseres Teams – wir freuen uns auf dich! Deine Mission bei uns Du erstellst regelmäßige Berichte und Dashboards für das Top-Management mit klaren Handlungsempfehlungen. Du unterstützt bei datenbezogene Anfragen und führst eigenverantwortlich Analysen durch – insbesondere mit SQL. Du generierst strategisch relevante Insights durch eine Kombination aus internen",
+      "description": "Intern - Business Insights & Analytics Consultant (gn) Hamburg (hybrid) Get the job Start: ab sofort | Level: Intern | Location: Hamburg,hybrid | Arbeitszeit: Vollzeit (40h/Woche) Du interessierst dich für Datenanalyse und willst wissen, wie aus Zahlen strategische Entscheidungen entstehen? Dann bewirb dich bei uns! Wir suchen einen Intern Business Insights & Analytics Consultant (gn) . Dich erwarten spannende Projekte, moderne BI-Tools und die Chance, echte Einblicke in datengetriebene Unternehmenssteuerung zu bekommen. Werde Teil unseres Teams – wir freuen uns auf dich! Deine Mission bei uns Du erstellst regelmäßige Berichte und Dashboards für das Top-Management mit klaren Handlungsempfehlungen. Du unterstützt bei datenbezogene Anfragen und führst eigenverantwortlich Analysen durch – insbesondere mit SQL. Du generierst strategisch relevante Insights durch eine Kombination aus internen ",
       "discovery_source": "Official career page",
       "application_deadline": "",
       "last_verified": "2026-12-12",
@@ -479,12 +680,20 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 52,
+      "matched_skills": [
+        "SQL",
+        "Product analytics",
+        "E-commerce",
+        "Data visualization"
+      ],
+      "domain_fit": "retail",
       "fit_reasons": [
         "Role alignment: Data Analytics Consultant",
         "Skill overlap: SQL, Product analytics, E-commerce, Data visualization",
         "Hamburg location",
         "Relevant e-commerce / retail domain"
       ],
+      "skill_gaps": [],
       "salary_min": 22000,
       "salary_mid": 30000,
       "salary_max": 38000,
@@ -497,15 +706,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-10",
-      "matched_skills": [
-        "SQL",
-        "Product analytics",
-        "E-commerce",
-        "Data visualization"
-      ],
-      "domain_fit": "retail",
-      "skill_gaps": []
+      "archive_on": "2027-02-10"
     },
     {
       "title": "Senior Consultant Data & Innovation I Data Driven Government (w/m/d)",
@@ -526,11 +727,16 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 51,
+      "matched_skills": [
+        "Machine learning"
+      ],
+      "domain_fit": "",
       "fit_reasons": [
         "Role alignment: Senior Data Analyst",
         "Skill overlap: Machine learning",
         "Hamburg location"
       ],
+      "skill_gaps": [],
       "salary_min": 61000,
       "salary_mid": 81000,
       "salary_max": 101000,
@@ -543,12 +749,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-10",
-      "matched_skills": [
-        "Machine learning"
-      ],
-      "domain_fit": "",
-      "skill_gaps": []
+      "archive_on": "2027-02-10"
     },
     {
       "title": "CRO Manager - E-Commerce I Offer & Funnel (m/w/d)",
@@ -558,7 +759,7 @@
       "level": "manager",
       "url": "https://join.com/companies/edubini/17001112-cro-manager-e-commerce-i-offer-und-funnel-m-w-d",
       "date_posted": "2026-11-05T12:12:37.937Z",
-      "description": "Über diese Rolle Du liebst es, den Engpass im Funnel zu finden und $100 Million Offers zu bauen? Als CRO Manager (m/w/d) verantwortest du die Performance unseres Onlineshops vom ersten Klick auf die Ad bis zum letzten Upsell. Du analysierst den Funnel von A bis Z, findest den Engpass und löst ihn mit besseren Offers, Funnels und Tests. Wir sind ein schnell wachsendes E-Commerce Scale Up mit Sitz in der Speicherstadt Hamburg. Unsere Mission ist es, Kinder mit innovativen Produkten für das lebenslange Lernen zu begeistern und das Leben von Millionen Familien liebevoller und bunter zu gestalten. Bewirb dich jetzt und gestalte aktiv die Zukunft eines dynamischen Unternehmens mit! Deine Aufgaben Offer Building: Du entwickelst Offers, Bundles und Angebotsmechaniken auf Basis von Consumer Psychology, die Conversion Rate und AOV steigern. Funnel Building: Du konzipierst Listicles, Advertorials,",
+      "description": "Über diese Rolle Du liebst es, den Engpass im Funnel zu finden und $100 Million Offers zu bauen? Als CRO Manager (m/w/d) verantwortest du die Performance unseres Onlineshops vom ersten Klick auf die Ad bis zum letzten Upsell. Du analysierst den Funnel von A bis Z, findest den Engpass und löst ihn mit besseren Offers, Funnels und Tests. Wir sind ein schnell wachsendes E-Commerce Scale Up mit Sitz in der Speicherstadt Hamburg. Unsere Mission ist es, Kinder mit innovativen Produkten für das lebenslange Lernen zu begeistern und das Leben von Millionen Familien liebevoller und bunter zu gestalten. Bewirb dich jetzt und gestalte aktiv die Zukunft eines dynamischen Unternehmens mit! Deine Aufgaben Offer Building: Du entwickelst Offers, Bundles und Angebotsmechaniken auf Basis von Consumer Psychology, die Conversion Rate und AOV steigern. Funnel Building: Du konzipierst Listicles, Advertorials, ",
       "discovery_source": "Experimentation Jobs",
       "freshness": "Employer page checked 2026-12-12",
       "experimentation_query_date": "2026-12-09",
@@ -569,11 +770,19 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 50,
+      "matched_skills": [
+        "Product analytics",
+        "E-commerce"
+      ],
+      "domain_fit": "retail",
       "fit_reasons": [
         "Role alignment: Analytics Manager",
         "Skill overlap: Product analytics, E-commerce",
         "Hamburg location",
         "Relevant e-commerce / retail domain"
+      ],
+      "skill_gaps": [
+        "GA4"
       ],
       "salary_min": 62000,
       "salary_mid": 83000,
@@ -587,15 +796,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-10",
-      "matched_skills": [
-        "Product analytics",
-        "E-commerce"
-      ],
-      "domain_fit": "retail",
-      "skill_gaps": [
-        "GA4"
-      ]
+      "archive_on": "2027-02-10"
     },
     {
       "title": "Senior Consultant (Gen) AI & Data Strategy (w/m/d)",
@@ -616,10 +817,13 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 47,
+      "matched_skills": [],
+      "domain_fit": "",
       "fit_reasons": [
         "Role alignment: Senior Data Analyst",
         "Hamburg location"
       ],
+      "skill_gaps": [],
       "salary_min": 61000,
       "salary_mid": 81000,
       "salary_max": 101000,
@@ -632,10 +836,47 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-10",
+      "archive_on": "2027-02-10"
+    },
+    {
+      "title": "Senior Consultant AI & Data Strategy (m/w/d)",
+      "company": "Deloitte",
+      "location": "Berlin, Berlin, DE / Düsseldorf, Nordrhein-Westfalen, DE / Köln, Nordrhein-Westfalen, DE / Frankfurt (Main), Hessen, DE / Hamburg, Hamburg, DE / Hannover, Niedersachsen, DE / München, Bayern, DE / Stuttgart, Baden-Württemberg, DE / Walldorf, Baden-Württemberg, DE",
+      "work_mode": "Hybrid / mobile work",
+      "level": "senior",
+      "url": "https://job.deloitte.com/job-senior-consultant-ai-data-strategy-mwd-_48993",
+      "date_posted": "2026-11-17T16:43:00+00:00",
+      "description": "DDu willst im Bereich Consulting – Artificial Intelligence and Data Kunden helfen, strategische Entscheidungen zu AI & Data zu treffen? Unser Team unterstützt von der Definition der AI & Data-Strategie über die Implementierung groß angelegter Datenplattformen und Visual Analytics Programme bis hin zu Einführung smarter \"Age of With\"-Lösungen Sichere unseren gemeinsamen Erfolg und mach mit uns den Unterschied: als Senior Consultant AI & Data Strategy (m/w/d). Standorte: Berlin, Düsseldorf, Frankfurt (Main), Hamburg, Hannover, Köln, München, Stuttgart und Walldorf. ## Dein Impact: Als Senior Consultant AI & Data Strategy (m/w/d) bist du in puncto Analytics der Kontaktpunkt auf allen Ebenen. Von der C-Suite bis zum Betrieb unterstützt du unsere Kunden bei der Implementierung groß angelegter Datenprogramme, die an sie gestellten Forderungen erfüllen. - AI & Data: Von der einzelnen Einheit bi",
+      "discovery_source": "Brave Search API — daily request budget",
+      "freshness": "Employer page checked 2026-12-12",
+      "brave_query_date": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "id": "4174112615fe",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 47,
       "matched_skills": [],
       "domain_fit": "",
-      "skill_gaps": []
+      "fit_reasons": [
+        "Role alignment: Senior Data Analyst",
+        "Hamburg location"
+      ],
+      "skill_gaps": [],
+      "salary_min": 61000,
+      "salary_mid": 81000,
+      "salary_max": 101000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "map": {
+        "latitude": 53.54704,
+        "longitude": 9.9947,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-10"
     },
     {
       "title": "Analytics - Future Leaders Graduate Program",
@@ -656,12 +897,19 @@
       "work_mode_fit": "unclear",
       "work_mode_note": "Hybrid or remote policy is not stated; verify on the job page",
       "match_score": 47,
+      "matched_skills": [
+        "SQL",
+        "Python",
+        "E-commerce"
+      ],
+      "domain_fit": "retail",
       "fit_reasons": [
         "Role alignment: Analytics Manager",
         "Skill overlap: SQL, Python, E-commerce",
         "Hamburg location",
         "Relevant e-commerce / retail domain"
       ],
+      "skill_gaps": [],
       "salary_min": 48000,
       "salary_mid": 59000,
       "salary_max": 70000,
@@ -674,14 +922,47 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-10",
-      "matched_skills": [
-        "SQL",
-        "Python",
-        "E-commerce"
+      "archive_on": "2027-02-10"
+    },
+    {
+      "title": "Consultant AI & Data Strategy (m/w/d)",
+      "company": "Deloitte",
+      "location": "Berlin, Berlin, DE / Düsseldorf, Nordrhein-Westfalen, DE / Köln, Nordrhein-Westfalen, DE / Frankfurt (Main), Hessen, DE / Hamburg, Hamburg, DE / Hannover, Niedersachsen, DE / München, Bayern, DE / Stuttgart, Baden-Württemberg, DE / Walldorf, Baden-Württemberg, DE",
+      "work_mode": "Hybrid / mobile work",
+      "level": "experienced",
+      "url": "https://job.deloitte.com/job-consultant-datenstrategie-ai-data-mwd-_48991",
+      "date_posted": "2026-11-17T16:31:01+00:00",
+      "description": "Du willst im Bereich Consulting – Artificial Intelligence and Data Kunden helfen, strategische Entscheidungen zu AI & Data zu treffen? Unser Team unterstützt von der Definition der AI & Data-Strategie über die Implementierung groß angelegter Datenplattformen und Visual Analytics Programme bis hin zu Einführung smarter \"Age of With\"-Lösungen. Sichere unseren gemeinsamen Erfolg und mach mit uns den Unterschied: als Consultant Datenstrategie / AI & Data (m/w/d). Standorte: Berlin, Düsseldorf, Frankfurt (Main), Hamburg, Hannover, Köln, München, Stuttgart und Walldorf. ## Dein Impact: Als Consultant Datenstrategie (m/w/d) bist du in puncto Analytics der Kontaktpunkt auf allen Ebenen. Von der C-Suite bis zum Betrieb unterstützt du unsere Kunden bei der Implementierung groß angelegter Datenprogramme. - AI & Data: Von der einzelnen Einheit bis zur Konzernebene entwickelst und operationalisierst ",
+      "discovery_source": "Brave Search API — daily request budget",
+      "freshness": "Employer page checked 2026-12-12",
+      "brave_query_date": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "application_deadline": "",
+      "last_verified": "2026-12-12",
+      "id": "2a62b52639f1",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 45,
+      "matched_skills": [],
+      "domain_fit": "",
+      "fit_reasons": [
+        "Role alignment: Data Analytics Consultant",
+        "Hamburg location"
       ],
-      "domain_fit": "retail",
-      "skill_gaps": []
+      "skill_gaps": [],
+      "salary_min": 54000,
+      "salary_mid": 72000,
+      "salary_max": 90000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "map": {
+        "latitude": 53.55756,
+        "longitude": 10.00388,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-10"
     },
     {
       "title": "Senior Conversion Rate Optimization Manager (m/w/d)",
@@ -702,10 +983,17 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
       "match_score": 45,
+      "matched_skills": [
+        "E-commerce"
+      ],
+      "domain_fit": "retail",
       "fit_reasons": [
         "Role alignment: Analytics Manager",
         "Skill overlap: E-commerce",
         "Relevant e-commerce / retail domain"
+      ],
+      "skill_gaps": [
+        "GA4"
       ],
       "salary_min": 62000,
       "salary_mid": 83000,
@@ -713,14 +1001,7 @@
       "salary_currency": "EUR",
       "salary_source": "Estimate: indicative role-family and seniority model",
       "salary_confidence": "low",
-      "archive_on": "2027-02-10",
-      "matched_skills": [
-        "E-commerce"
-      ],
-      "domain_fit": "retail",
-      "skill_gaps": [
-        "GA4"
-      ]
+      "archive_on": "2027-02-10"
     }
   ],
   "archived_jobs": [
