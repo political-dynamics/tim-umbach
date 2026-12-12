@@ -26,6 +26,7 @@ const electionElements = {
   latestPoll: document.querySelector("#latest-poll"),
   seatTotal: document.querySelector("#seat-total"),
   seatRibbon: document.querySelector("#seat-ribbon"),
+  seatCounts: document.querySelector("#seat-counts"),
   voteChart: document.querySelector("#vote-chart"),
   coalitionList: document.querySelector("#coalition-list"),
   candidateTitle: document.querySelector("#candidate-title"),
@@ -90,8 +91,8 @@ function populateElectionSelect() {
   electionElements.electionSelect.value = electionState.selected;
 }
 
-function partyDot(party, color) {
-  return `<span class="coalition-party" style="--party:${electionEscape(color)}"><i></i>${electionEscape(party)}</span>`;
+function partyLabel(party) {
+  return `<span class="coalition-party">${electionEscape(party)}</span>`;
 }
 
 function renderSummary() {
@@ -101,13 +102,11 @@ function renderSummary() {
   const coalition = model.coalitions[0];
   electionElements.headTitle.textContent = election.head_title.toLowerCase();
   electionElements.leaderInitials.textContent = initials(leader.name);
-  electionElements.leaderInitials.style.setProperty("--leader-color", leader.color);
   electionElements.leaderName.textContent = leader.name;
   electionElements.leaderParty.textContent = leader.party;
-  electionElements.leaderParty.style.setProperty("--party-color", leader.color);
   electionElements.leaderProbability.textContent = `${leader.probability}%`;
   electionElements.topCoalition.textContent = coalition.name;
-  electionElements.topCoalitionParties.innerHTML = coalition.parties.map((party, index) => partyDot(party, coalition.party_colors[index])).join("");
+  electionElements.topCoalitionParties.innerHTML = coalition.parties.map(partyLabel).join("");
   electionElements.coalitionProbability.textContent = `${coalition.formation_probability}%`;
   electionElements.majorityProbability.textContent = `${coalition.majority_probability}%`;
   electionElements.majorityRing.style.setProperty("--value", coalition.majority_probability);
@@ -123,8 +122,9 @@ function renderSeatRibbon() {
   electionElements.seatTotal.textContent = `${election.seat_count} nominal seats`;
   electionElements.seatRibbon.innerHTML = parties.map((party) => {
     const width = party.seats / totalSeats * 100;
-    return `<span style="width:${width}%;--party:${party.color}" title="${electionEscape(party.party)}: ${party.seats} modeled seats"><i>${width >= 8 ? electionEscape(party.party) : ""}</i></span>`;
+    return `<span style="width:${width}%" title="${electionEscape(party.party)}: ${party.seats} modeled seats"><i>${width >= 8 ? electionEscape(party.party) : ""}</i></span>`;
   }).join("");
+  electionElements.seatCounts.textContent = parties.map((party) => `${party.party} ${party.seats}`).join(" · ");
 }
 
 function renderVoteChart() {
@@ -146,8 +146,8 @@ function renderVoteChart() {
     const y = padding.top + index * rowHeight;
     return `<g class="vote-row">
       <text class="party-label" x="${padding.left - 15}" y="${y + 5}" text-anchor="end">${electionEscape(party.party)}</text>
-      <line class="uncertainty-line" x1="${x(party.low)}" x2="${x(party.high)}" y1="${y}" y2="${y}" style="--party:${party.color}"></line>
-      <circle class="vote-mean" cx="${x(party.vote)}" cy="${y}" r="7" style="--party:${party.color}"></circle>
+      <line class="uncertainty-line" x1="${x(party.low)}" x2="${x(party.high)}" y1="${y}" y2="${y}"></line>
+      <circle class="vote-mean" cx="${x(party.vote)}" cy="${y}" r="7"></circle>
       <text class="vote-value" x="${x(party.high) + 10}" y="${y + 4}">${party.vote.toFixed(1)}%</text>
     </g>`;
   }).join("");
@@ -168,7 +168,7 @@ function renderCoalitions() {
           <h3>${electionEscape(coalition.name)}</h3>
           <strong>${coalition.formation_probability}%</strong>
         </div>
-        <div class="coalition-dots">${coalition.parties.map((party, partyIndex) => partyDot(party, coalition.party_colors[partyIndex])).join("")}</div>
+        <div class="coalition-dots">${coalition.parties.map(partyLabel).join("")}</div>
         <div class="coalition-track"><span style="width:${coalition.formation_probability}%"></span></div>
         <div class="coalition-foot"><span>${coalition.seat_share}% seats</span><span>${coalition.majority_probability}% majority chance</span><span>${coalition.formation_prior}% prior</span></div>
       </div>
@@ -187,9 +187,9 @@ function renderCandidates() {
       : `<span>Curated fallback</span>`;
     return `<article class="candidate-row">
       <div class="candidate-rank">${index + 1}</div>
-      <div class="candidate-avatar" style="--candidate:${candidate.color}">${electionEscape(initials(candidate.name))}</div>
+      <div class="candidate-avatar">${electionEscape(initials(candidate.name))}</div>
       <div><h3>${electionEscape(candidate.name)}</h3><p>${electionEscape(candidate.party)}</p><div class="candidate-evidence">${evidence}</div></div>
-      <div class="candidate-probability"><strong>${candidate.probability}%</strong><span style="width:${candidate.probability}%;--candidate:${candidate.color}"></span></div>
+      <div class="candidate-probability"><strong>${candidate.probability}%</strong><span style="width:${candidate.probability}%"></span></div>
     </article>`;
   }).join("");
 }

@@ -182,8 +182,8 @@ function renderChart(jobs) {
   const dots = points.map((job) => {
     const advertised = sourceIsAdvertised(job);
     const radius = advertised ? 8 : job.salary_confidence === "medium" ? 6.5 : 5;
-    const color = advertised ? "var(--teal-dark)" : "var(--sage)";
-    return `<circle class="job-dot" data-job-id="${escapeHtml(job.id)}" cx="${x(Math.max(xMin, job.match_score))}" cy="${y(job.salary_mid)}" r="${radius}" fill="${color}" opacity=".9"><title>${escapeHtml(job.company)} — ${escapeHtml(job.title)}: ${job.match_score} match, ${money(job.salary_mid, true)}</title></circle>`;
+    const fill = advertised ? "var(--teal)" : "var(--paper)";
+    return `<circle class="job-dot" data-job-id="${escapeHtml(job.id)}" cx="${x(Math.max(xMin, job.match_score))}" cy="${y(job.salary_mid)}" r="${radius}" fill="${fill}" stroke="var(--teal)" stroke-width="1.5"><title>${escapeHtml(job.company)} — ${escapeHtml(job.title)}: ${job.match_score} match, ${money(job.salary_mid, true)}</title></circle>`;
   }).join("");
   elements.chart.innerHTML = `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${grids}${dots}<text class="axis-label" x="${width - padding.right}" y="${height - 2}" text-anchor="end">Match score →</text></svg>`;
   elements.chart.querySelectorAll(".job-dot").forEach((dot) => dot.addEventListener("click", () => openJob(dot.dataset.jobId)));
