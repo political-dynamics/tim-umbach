@@ -268,7 +268,6 @@ details p { color: var(--ink); font-size: .84rem; line-height: 1.65; }
   margin: 4px 0 0;
   border: 1px solid var(--mist);
   border-radius: var(--radius);
-  background: var(--paper);
 }
 .hero-methods div { min-width: 0; padding: 14px clamp(12px, 2vw, 24px); }
 .hero-methods div + div { border-inline-start: 1px solid var(--mist); }
@@ -286,6 +285,9 @@ details p { color: var(--ink); font-size: .84rem; line-height: 1.65; }
 .hero-methods dt { color: var(--blue); font-size: .9rem; font-weight: 780; }
 .hero-methods dd { margin: 4px 0 0; font-size: .82rem; line-height: 1.5; }
 .arrow-link { display: inline-flex; gap: 12px; color: var(--blue); font-size: .82rem; font-weight: 780; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
+.impressum-page { display: grid; grid-template-rows: auto 1fr auto; min-height: 100vh; }
+.impressum { padding-block: clamp(40px, 7vw, 88px); }
+.impressum address { margin: 24px 0 16px; font-style: normal; line-height: 1.55; }
 .profile-band { border-block: 1px solid var(--mist); }
 .profile-band-grid { display: grid; grid-template-columns: .5fr 1.5fr; gap: 70px; }
 .section-number { margin: 4px 0 0; color: var(--blue); font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
