@@ -240,7 +240,6 @@ details p { color: var(--ink); font-size: .84rem; line-height: 1.65; }
 
 /* Personal site */
 #about { --home-section-space: clamp(32px, 4vw, 52px); }
-#about .arrow-link, #about .section-number { color: var(--persimmon); }
 .personal-hero, .profile-band, .expertise, .journey, .work-showcase { padding-block: var(--home-section-space); }
 .personal-hero-grid {
   display: grid;
@@ -253,7 +252,7 @@ details p { color: var(--ink); font-size: .84rem; line-height: 1.65; }
   gap: 18px clamp(28px, 5vw, 76px);
 }
 .personal-hero-heading { grid-area: heading; }
-.hero-kicker { margin: 0 0 14px; color: var(--persimmon); font-size: 1.1rem; font-weight: 750; }
+.hero-kicker { margin: 0 0 14px; color: var(--blue); font-size: 1.1rem; font-weight: 750; }
 .personal-hero h1 { font-size: clamp(2.9rem, 5.2vw, 5rem); line-height: .96; text-wrap: balance; }
 .personal-hero h1 em { white-space: nowrap; }
 .hero-intro { grid-area: intro; }
@@ -283,7 +282,7 @@ details p { color: var(--ink); font-size: .84rem; line-height: 1.65; }
   border-top: 1px solid var(--mist);
 }
 .hero-methods .hero-stack dd { margin: 0; }
-.hero-methods dt { color: var(--persimmon); font-size: .9rem; font-weight: 780; }
+.hero-methods dt { color: var(--blue); font-size: .9rem; font-weight: 780; }
 .hero-methods dd { margin: 4px 0 0; font-size: .82rem; line-height: 1.5; }
 .arrow-link { display: inline-flex; gap: 12px; color: var(--blue); font-size: .82rem; font-weight: 780; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
 .impressum-page { display: grid; grid-template-rows: auto 1fr auto; min-height: 100vh; }
@@ -304,8 +303,8 @@ details p { color: var(--ink); font-size: .84rem; line-height: 1.65; }
 .journey { border-top: 1px solid var(--mist); }
 .timeline { margin-left: calc(25% + 35px); padding-left: 30px; border-left: 1px solid var(--mist); }
 .timeline article { position: relative; display: grid; grid-template-columns: 130px minmax(260px, 1fr) minmax(260px, .8fr); gap: 14px 30px; padding: 17px 0; border-top: 1px solid var(--mist); }
-.timeline article::before { content: ""; position: absolute; left: -36px; top: 22px; width: 9px; height: 9px; border: 3px solid var(--paper); border-radius: 50%; background: var(--persimmon); }
-.timeline time { color: var(--persimmon); font-size: .72rem; font-weight: 750; }
+.timeline article::before { content: ""; position: absolute; left: -36px; top: 22px; width: 9px; height: 9px; border: 3px solid var(--paper); border-radius: 50%; background: var(--blue); }
+.timeline time { color: var(--blue); font-size: .72rem; font-weight: 750; }
 .timeline h3 { margin: 0 0 7px; font-size: 1.02rem; }
 .timeline div p, .timeline > article > p { margin: 0; color: var(--ink); font-size: .76rem; line-height: 1.6; }
 .work-feature { padding: 105px 0; background: var(--mist); color: var(--ink); border-top: 1px solid var(--mist); }
@@ -343,7 +342,7 @@ details p { color: var(--ink); font-size: .84rem; line-height: 1.65; }
 .home-job-dot.is-published { fill: var(--blue); }
 .home-job-dot:hover, .home-job-dot:focus, .home-job-dot.is-active { r: 12px; fill: var(--persimmon); stroke: var(--persimmon); }
 .home-role-detail { display: flex; min-height: 280px; padding: 24px; flex-direction: column; border-radius: 15px; background: var(--mist); color: var(--ink); border-top: 4px solid var(--persimmon); }
-.home-plot-heading .overline, .home-role-detail .overline, .work-example-card .overline { color: var(--persimmon); }
+.home-role-detail .overline { color: var(--persimmon); }
 .home-role-detail h4 { margin: 12px 0 8px; font-size: clamp(1.35rem, 2.1vw, 2rem); line-height: 1.05; letter-spacing: -.045em; }
 .home-role-detail > p:not(.overline) { margin: 0; color: var(--ink); font-size: .72rem; line-height: 1.5; }
 .home-role-detail dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
