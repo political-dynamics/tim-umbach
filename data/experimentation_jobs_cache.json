@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T10:24:32+00:00",
+  "updated_at": "2026-12-13T07:54:56+00:00",
   "jobs": [
     {
       "title": "Senior Data Analyst (Engineer)",
@@ -137,9 +137,9 @@
       "date_posted": "2026-11-10",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-09",
-      "experimentation_query_date": "2026-12-09",
-      "last_seen": "2026-12-09"
+      "freshness": "Experimentation Jobs refresh 2026-12-13",
+      "experimentation_query_date": "2026-12-13",
+      "last_seen": "2026-12-13"
     },
     {
       "title": "CRO Manager",
@@ -179,9 +179,9 @@
       "date_posted": "2026-12-04",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-09",
-      "experimentation_query_date": "2026-12-09",
-      "last_seen": "2026-12-09"
+      "freshness": "Experimentation Jobs refresh 2026-12-13",
+      "experimentation_query_date": "2026-12-13",
+      "last_seen": "2026-12-13"
     },
     {
       "title": "Data Analyst – Marketing Data Analytics",
@@ -193,9 +193,9 @@
       "date_posted": "2026-12-04",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-11",
-      "experimentation_query_date": "2026-12-11",
-      "last_seen": "2026-12-11"
+      "freshness": "Experimentation Jobs refresh 2026-12-13",
+      "experimentation_query_date": "2026-12-13",
+      "last_seen": "2026-12-13"
     },
     {
       "title": "Senior CRO & Funnel Marketing Manager",
@@ -207,9 +207,9 @@
       "date_posted": "2026-12-04",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-09",
-      "experimentation_query_date": "2026-12-09",
-      "last_seen": "2026-12-09"
+      "freshness": "Experimentation Jobs refresh 2026-12-13",
+      "experimentation_query_date": "2026-12-13",
+      "last_seen": "2026-12-13"
     },
     {
       "title": "Junior CRO & Shop-Konzeption Berater",
@@ -221,9 +221,37 @@
       "date_posted": "2026-12-04",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-09",
-      "experimentation_query_date": "2026-12-09",
-      "last_seen": "2026-12-09"
+      "freshness": "Experimentation Jobs refresh 2026-12-13",
+      "experimentation_query_date": "2026-12-13",
+      "last_seen": "2026-12-13"
+    },
+    {
+      "title": "Senior CRO Specialist",
+      "company": "Emma",
+      "location": "Portugal or Germany (Remote)",
+      "work_mode": "Remote",
+      "level": "",
+      "url": "https://experimentationjobs.com/job/emma-senior-cro-specialist-portugal-or-germany-remote/",
+      "date_posted": "2026-12-12",
+      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Experimentation Jobs refresh 2026-12-13",
+      "experimentation_query_date": "2026-12-13",
+      "last_seen": "2026-12-13"
+    },
+    {
+      "title": "Senior Data Scientist (Senior Prozess – und Qualitätsmanager:in) m/w/d – AI Evaluation & Analytics",
+      "company": "Vattenfall Europe Sales",
+      "location": "Hamburg, Germany",
+      "work_mode": "Hybrid",
+      "level": "",
+      "url": "https://experimentationjobs.com/job/vattenfall-europe-sales-senior-data-scientist-senior-prozess-und-qualitatsmanager-in-m-w-d-ai-evaluation-and-analytics-hamburg-germany/",
+      "date_posted": "2026-12-12",
+      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Experimentation Jobs refresh 2026-12-13",
+      "experimentation_query_date": "2026-12-13",
+      "last_seen": "2026-12-13"
     }
   ]
 }
