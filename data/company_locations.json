@@ -1,14 +1,16 @@
 {
   "meta": {
-    "updated_at": "2026-12-16T15:23:19+00:00",
+    "updated_at": "2026-12-17T10:57:18+00:00",
     "location_count": 20,
     "official_source_count": 19,
     "brave_discovered_count": 0,
     "brave_status": [
-      "Brave address discovery skipped (10/10 requests used)"
+      "Brave address discovery found an official source for Capgemini Invent"
     ],
     "nominatim_policy_url": "https://operations.osmfoundation.org/policies/nominatim/",
-    "errors": []
+    "errors": [
+      "Capgemini Invent: no Hamburg geocode for Straße 128, 22087 Hamburg, Germany"
+    ]
   },
   "locations": {
     "ABOUT YOU": {
