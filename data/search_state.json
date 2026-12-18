@@ -12,7 +12,7 @@
   "bootstrap_completed_at": "2026-07-20T11:38:56+00:00",
   "bootstrap_accepted_results": 10,
   "bootstrap_error_types": [],
-  "request_date_utc": "2026-12-17",
+  "request_date_utc": "2026-12-18",
   "request_count": 10,
   "daily_attempted_queries": [
     "\"Capgemini Invent\" Hamburg Adresse Standort (site:capgemini.com)",
@@ -28,7 +28,7 @@
   ],
   "query": "(\"Data Scientist\" OR \"Experimentation Scientist\" OR \"Business Analyst\" OR \"Analytics Consultant\") (\"remote Germany\" OR \"deutschlandweit remote\") job",
   "status": "success",
-  "updated_at": "2026-12-17T11:00:31+00:00",
-  "accepted_results": 11,
+  "updated_at": "2026-12-18T10:35:58+00:00",
+  "accepted_results": 10,
   "daily_error_types": []
 }

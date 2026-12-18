@@ -1,9 +1,9 @@
 {
-  "request_date_utc": "2026-12-17",
+  "request_date_utc": "2026-12-18",
   "request_count": 1,
-  "query": "Experimentation",
+  "query": "Data Scientist",
   "status": "success",
-  "updated_at": "2026-12-17T11:00:24+00:00",
-  "listing_count": 50,
-  "accepted_results": 9
+  "updated_at": "2026-12-18T10:35:52+00:00",
+  "listing_count": 12,
+  "accepted_results": 1
 }

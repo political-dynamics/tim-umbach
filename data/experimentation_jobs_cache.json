@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T11:00:24+00:00",
+  "updated_at": "2026-12-18T10:35:52+00:00",
   "jobs": [
     {
       "title": "Senior Data Analyst (Engineer)",
@@ -14,20 +14,6 @@
       "freshness": "Experimentation Jobs refresh 2026-10-30",
       "experimentation_query_date": "2026-10-30",
       "last_seen": "2026-10-30"
-    },
-    {
-      "title": "Product Data Analyst (m/f/d) – Hamburg",
-      "company": "Freenow by Lyft",
-      "location": "Hamburg or Berlin, Germany",
-      "work_mode": "Hybrid",
-      "level": "",
-      "url": "https://experimentationjobs.com/job/freenow-product-data-analyst-hamburg-or-berlin-germany/",
-      "date_posted": "2026-08-21",
-      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
-      "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-10-18",
-      "experimentation_query_date": "2026-10-18",
-      "last_seen": "2026-10-18"
     },
     {
       "title": "E-Commerce Consultant / CRO & Datenanalyst:in (m/w/d)",
@@ -249,9 +235,9 @@
       "date_posted": "2026-12-12",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-17",
-      "experimentation_query_date": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "freshness": "Experimentation Jobs refresh 2026-12-18",
+      "experimentation_query_date": "2026-12-18",
+      "last_seen": "2026-12-18"
     }
   ]
 }

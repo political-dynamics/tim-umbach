@@ -1,9 +1,9 @@
 {
-  "request_date_utc": "2026-12-17",
+  "request_date_utc": "2026-12-18",
   "request_count": 1,
   "detail_request_count": 0,
-  "query": "Energy Analyst",
+  "query": "Data Analyst",
   "status": "error",
-  "updated_at": "2026-12-17T11:00:25+00:00",
+  "updated_at": "2026-12-18T10:35:53+00:00",
   "error_type": "HTTPError"
 }
