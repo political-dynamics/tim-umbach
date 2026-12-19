@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T10:35:52+00:00",
+  "updated_at": "2026-12-19T10:04:51+00:00",
   "jobs": [
     {
       "title": "Senior Data Analyst (Engineer)",
@@ -109,9 +109,9 @@
       "date_posted": "2026-11-09",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-17",
-      "experimentation_query_date": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "freshness": "Experimentation Jobs refresh 2026-12-19",
+      "experimentation_query_date": "2026-12-19",
+      "last_seen": "2026-12-19"
     },
     {
       "title": "Senior Conversion Rate Optimization Manager",
@@ -179,9 +179,9 @@
       "date_posted": "2026-12-04",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-17",
-      "experimentation_query_date": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "freshness": "Experimentation Jobs refresh 2026-12-19",
+      "experimentation_query_date": "2026-12-19",
+      "last_seen": "2026-12-19"
     },
     {
       "title": "Senior CRO & Funnel Marketing Manager",
@@ -238,6 +238,20 @@
       "freshness": "Experimentation Jobs refresh 2026-12-18",
       "experimentation_query_date": "2026-12-18",
       "last_seen": "2026-12-18"
+    },
+    {
+      "title": "E-Commerce Consultant / Conversion Rate Optimierung & Datenanalyst (m/w/d)",
+      "company": "tante-e",
+      "location": "Germany (Remote)",
+      "work_mode": "Remote",
+      "level": "",
+      "url": "https://experimentationjobs.com/job/tante-e-e-commerce-consultant-conversion-rate-optimierung-datenanalyst-germany-remote/",
+      "date_posted": "2026-08-21",
+      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Experimentation Jobs refresh 2026-12-19",
+      "experimentation_query_date": "2026-12-19",
+      "last_seen": "2026-12-19"
     }
   ]
 }
