@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-19T10:01:19+00:00",
+    "generated_at": "2026-12-20T10:07:50+00:00",
     "dawum_updated_at": "2026-12-19T01:45:26+01:00",
     "method_version": "1.0",
     "license": {
@@ -17,12 +17,12 @@
     },
     "candidate_search": {
       "status": "success",
-      "last_attempted_at": "2026-12-13T07:52:06+00:00",
+      "last_attempted_at": "2026-12-20T10:07:45+00:00",
       "requests_used": 4,
-      "last_successful_at": "2026-12-13T07:52:06+00:00",
+      "last_successful_at": "2026-12-20T10:07:45+00:00",
       "verified_candidates": 11,
       "shared_daily_limit": 10,
-      "message": "Brave candidate search: weekly refresh not due; cached evidence used"
+      "message": "Brave candidate search: success (4/7 weekly requests, 11 names verified)"
     },
     "sources": [
       {
@@ -234,7 +234,7 @@
             "source_status": "brave_verified",
             "source_url": "https://simple.wikipedia.org/wiki/2029_German_federal_election",
             "source_title": "2029 German federal election - Simple English Wikipedia, the free encyclopedia",
-            "source_checked_at": "2026-12-13T07:52:06+00:00"
+            "source_checked_at": "2026-12-20T10:07:45+00:00"
           },
           {
             "name": "Franziska Brantner",
@@ -425,7 +425,7 @@
             "source_status": "brave_verified",
             "source_url": "https://simple.wikipedia.org/wiki/2029_German_federal_election",
             "source_title": "2029 German federal election - Simple English Wikipedia, the free encyclopedia",
-            "source_checked_at": "2026-12-13T07:52:06+00:00"
+            "source_checked_at": "2026-12-20T10:07:45+00:00"
           },
           {
             "name": "Franziska Brantner",
@@ -618,7 +618,7 @@
             "source_status": "brave_verified",
             "source_url": "https://bundestagwahlumfrage.de/analyse/nrw-landtagswahl-2027-analyse-afd-wuest/",
             "source_title": "NRW Wahlen 2027: Umfragen, Kandidaten & die Wüst-Frage | Wahl Watch Berlin",
-            "source_checked_at": "2026-12-13T07:52:06+00:00"
+            "source_checked_at": "2026-12-20T10:07:45+00:00"
           },
           {
             "name": "Mona Neubaur",
@@ -800,7 +800,7 @@
             "source_status": "brave_verified",
             "source_url": "https://bundestagwahlumfrage.de/analyse/nrw-landtagswahl-2027-analyse-afd-wuest/",
             "source_title": "NRW Wahlen 2027: Umfragen, Kandidaten & die Wüst-Frage | Wahl Watch Berlin",
-            "source_checked_at": "2026-12-13T07:52:06+00:00"
+            "source_checked_at": "2026-12-20T10:07:45+00:00"
           },
           {
             "name": "Mona Neubaur",
@@ -995,7 +995,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.welt.de/politik/deutschland/article6af87ab39849eea0701e2d64/schleswig-holstein-guenther-will-cdu-bei-wahl-2027-wieder-ueber-40-prozent-fuehren.html",
             "source_title": "Schleswig-Holstein: Günther will CDU bei Wahl 2027 wieder über 40 Prozent führen - WELT",
-            "source_checked_at": "2026-12-13T07:52:06+00:00"
+            "source_checked_at": "2026-12-20T10:07:45+00:00"
           },
           {
             "name": "Lasse Petersdotter",
@@ -1179,7 +1179,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.welt.de/politik/deutschland/article6af87ab39849eea0701e2d64/schleswig-holstein-guenther-will-cdu-bei-wahl-2027-wieder-ueber-40-prozent-fuehren.html",
             "source_title": "Schleswig-Holstein: Günther will CDU bei Wahl 2027 wieder über 40 Prozent führen - WELT",
-            "source_checked_at": "2026-12-13T07:52:06+00:00"
+            "source_checked_at": "2026-12-20T10:07:45+00:00"
           },
           {
             "name": "Lasse Petersdotter",
@@ -1381,7 +1381,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.stern.de/politik/deutschland/hamburger-buergerschaftswahl--alle-spitzenkandidaten-im-ueberblick-35510790.html",
             "source_title": "Hamburger Bürgerschaftswahl: Alle Spitzenkandidaten im Überblick | STERN.de",
-            "source_checked_at": "2026-12-13T07:52:06+00:00"
+            "source_checked_at": "2026-12-20T10:07:45+00:00"
           },
           {
             "name": "Katharina Fegebank",
@@ -1391,7 +1391,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.ndr.de/nachrichten/hamburg/Buergerschaftswahl-Hamburg-So-lief-Triell-der-Spitzenkandidaten,triell208.html",
             "source_title": "Bürgerschaftswahl Hamburg: So lief das Triell der Spitzenkandidaten | ndr.de",
-            "source_checked_at": "2026-12-13T07:52:06+00:00"
+            "source_checked_at": "2026-12-20T10:07:45+00:00"
           }
         ],
         "unresolved_probability": 14
@@ -1572,7 +1572,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.stern.de/politik/deutschland/hamburger-buergerschaftswahl--alle-spitzenkandidaten-im-ueberblick-35510790.html",
             "source_title": "Hamburger Bürgerschaftswahl: Alle Spitzenkandidaten im Überblick | STERN.de",
-            "source_checked_at": "2026-12-13T07:52:06+00:00"
+            "source_checked_at": "2026-12-20T10:07:45+00:00"
           },
           {
             "name": "Katharina Fegebank",
@@ -1582,7 +1582,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.ndr.de/nachrichten/hamburg/Buergerschaftswahl-Hamburg-So-lief-Triell-der-Spitzenkandidaten,triell208.html",
             "source_title": "Bürgerschaftswahl Hamburg: So lief das Triell der Spitzenkandidaten | ndr.de",
-            "source_checked_at": "2026-12-13T07:52:06+00:00"
+            "source_checked_at": "2026-12-20T10:07:45+00:00"
           }
         ],
         "unresolved_probability": 13
