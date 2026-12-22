@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T11:51:33+00:00",
+  "updated_at": "2026-12-22T11:38:42+00:00",
   "jobs": [
     {
       "title": "Senior Data Analyst (Engineer)",
@@ -235,9 +235,9 @@
       "date_posted": "2026-12-12",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-21",
-      "experimentation_query_date": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "freshness": "Experimentation Jobs refresh 2026-12-22",
+      "experimentation_query_date": "2026-12-22",
+      "last_seen": "2026-12-22"
     },
     {
       "title": "E-Commerce Consultant / Conversion Rate Optimierung & Datenanalyst (m/w/d)",
@@ -252,6 +252,20 @@
       "freshness": "Experimentation Jobs refresh 2026-12-19",
       "experimentation_query_date": "2026-12-19",
       "last_seen": "2026-12-19"
+    },
+    {
+      "title": "Data Scientist – Digital Products Development",
+      "company": "Grüne Erde",
+      "location": "Germany (Remote)",
+      "work_mode": "Remote",
+      "level": "",
+      "url": "https://experimentationjobs.com/job/grune-erde-data-scientist-digital-products-development-germany-remote/",
+      "date_posted": "2026-12-21",
+      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Experimentation Jobs refresh 2026-12-22",
+      "experimentation_query_date": "2026-12-22",
+      "last_seen": "2026-12-22"
     }
   ]
 }
