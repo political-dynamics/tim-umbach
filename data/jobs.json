@@ -1,12 +1,12 @@
 {
   "meta": {
-    "generated_at": "2026-12-22T11:40:10+00:00",
+    "generated_at": "2026-12-23T11:33:18+00:00",
     "mode": "Daily employer link check",
-    "job_count": 25,
+    "job_count": 26,
     "archived_job_count": 59,
     "location": "Hamburg",
     "retention_days": 60,
-    "employer_office_mapped_job_count": 2,
+    "employer_office_mapped_job_count": 3,
     "city_area_mapped_job_count": 18,
     "salary_benchmark": "Bundesagentur für Arbeit Entgeltatlas 2025",
     "salary_benchmark_url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/129987?alter=3&region=5",
@@ -19,9 +19,9 @@
     "published_salary_uplift_applied": false,
     "market_salary_reference_eur": 77184,
     "market_salary_reference_source": "Entgeltatlas 2025 annualised median floor",
-    "preference_excluded_count": 27,
+    "preference_excluded_count": 31,
     "brave_search_status": "Brave daily budget: success (10/10 requests used, 10 accepted)",
-    "experimentation_jobs_status": "Experimentation Jobs refresh: success (2 accepted)",
+    "experimentation_jobs_status": "Experimentation Jobs refresh: success (4 accepted)",
     "ba_jobs_status": "BA API refresh: error (0 detailed)",
     "errors": [
       "EDEKA: PermissionError: robots.txt does not allow collection: https://verbund.edeka/karriere/stellenb%C3%B6rse/",
@@ -39,11 +39,11 @@
       "date_posted": "",
       "description": "Data Scientist __vacancyopjusttionswidget.opt-Type of Employment__ Full-time __vacancyopjusttionswidget.opt-Brands__ Vattenfall __vacancyopjusttionswidget.opt-Unit__ Hydro __vacancyopjusttionswidget.opt-Category__ Business Development __vacancyopjusttionswidget.opt-Location __ Hamburg __vacancyopjusttionswidget.opt-Job Type__ Professional __vacancyopjusttionswidget.opt-Employment Type__ Permanent __jobinformationwidget.freetext.ExternalReference__ REF11466L Share This vacancy has now expired. Please see similar roles below... We are now looking for a Data Scientist located in our office in Berlin, Hamburg or Hohenwarte. As a Data Scientist , you will transform complex datasets into meaningful, actionable insights. You will work hands-on with our data platform, build analytical solutions, and partner closely with business teams, Data Engineers, Architects, and fellow Data Scientists. Your",
       "discovery_source": "Brave Search API — daily request budget",
-      "freshness": "Employer page checked 2026-12-22",
-      "brave_query_date": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "freshness": "Employer page checked 2026-12-23",
+      "brave_query_date": "2026-12-23",
+      "last_seen": "2026-12-23",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-23",
       "id": "29f1c2d5cca2",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
@@ -80,7 +80,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "Senior Product Analyst (m/f/d)",
@@ -92,11 +92,11 @@
       "date_posted": "2026-11-09",
       "description": "Senior Product Analyst (m/f/d) Full-time Company Description About Redcare Pharmacy: As Europe’s No.1 e-pharmacy Redcare Pharmacy is powered by passionate teams and cutting-edge innovation. We strive to create a healthy collaborative work environment where every employee feels valued and inspired to contribute to our vision “Until every human has their health” . If you’re seeking a career that offers purpose and aligns with your values join us and start your #Redcareer today. About the Role Are you passionate about using data to shape Product decisions, challenge assumptions and drive measurable business impact? At Redcare Pharmacy, we're looking for a Senior Product Analyst to join our growing Product Analytics team, supporting two of our key business domains: Retail Media and Marketplace. As one of Europe's leading online pharmacies, we're continuously investing in our digital platform",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Employer page checked 2026-12-22",
-      "experimentation_query_date": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "freshness": "Employer page checked 2026-12-23",
+      "experimentation_query_date": "2026-12-23",
+      "last_seen": "2026-12-23",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-23",
       "id": "0467258972f0",
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
@@ -123,7 +123,7 @@
       "salary_currency": "EUR",
       "salary_source": "Estimate: indicative role-family and seniority model",
       "salary_confidence": "low",
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "Senior Data Scientist (Senior Prozess- und Qualitätsmanager:in) m/w/d – AI Evaluation & Analytics",
@@ -137,9 +137,9 @@
       "description": "Für die Vattenfall Europe Sales GmbH suchen wir eine:n Senior Data Scientist (Senior Prozess- und Qualitätsmanager:in) m/w/d – AI Evaluation & Analytics am Standort Berlin oder Hamburg. Im Bereich Transformation & Innovation entwickeln und betreiben wir KI-Services, die bereits heute im Kundenservice und Vertrieb produktiv eingesetzt werden. Damit diese Systeme zuverlässig, wirtschaftlich und verantwortungsvoll arbeiten, brauchen wir belastbare Messmethoden und klare Entscheidungen auf Basis von Daten. In dieser Senior-Rolle kümmerst du dich um die Qualität von Machine-Learning-Modellen, generativen KI-Anwendungen und AI Agents. Du verbindest Data Science, Statistik und technisches Verständnis mit dem Blick für Kundennutzen und operative Wirkung. Deine Analysen fließen direkt in Modell-, Freigabe- und Verbesserungsentscheidungen ein. Deine Aufgaben Du entwickelst Evaluierungsstrategien f",
       "discovery_source": "Official career page",
       "application_deadline": "2027-01-09",
-      "last_verified": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "freshness": "Employer page checked 2026-12-22",
+      "last_verified": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "freshness": "Employer page checked 2026-12-23",
       "id": "81e836bc2435",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
@@ -183,11 +183,11 @@
       "date_posted": "2026-12-12",
       "description": "Senior Data Scientist (Senior Prozess- und Qualitätsmanager:in) m/w/d – AI Evaluation & Analytics Vollzeit Arbeitsplatz (LinkedIn): Hybrid Type of Employment (Career Site): Full-time and Part-time Unternehmensbeschreibung Es gibt einen Weg in eine fossilfreie Zukunft – und wir bei Vattenfall Europe Sales gestalten ihn aktiv mit. Wir verantworten die Entwicklung, Vermarktung und den Vertrieb unserer Strom- und Gasprodukte sowie unserer neuen Energielösungen – von Solaranlagen über Wärmepumpen bis hin zu Wallboxen. Mit unserem Angebot richten wir uns an Kund:innen in Hamburg, Berlin und ganz Deutschland. Dabei entwickeln wir unser Commodity-Geschäft gezielt weiter und bauen gleichzeitig unsere Position im Bereich dezentraler Energielösungen wie Photovoltaik, Wärmepumpen und Batteriespeicher aus. Nachhaltigkeit treibt uns an: Wir gestalten den Übergang zu einem fossilfreien Energiesystem un",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Employer page checked 2026-12-22",
+      "freshness": "Employer page checked 2026-12-23",
       "experimentation_query_date": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-23",
       "id": "11e59a0d3534",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
@@ -219,7 +219,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "DTC Analytics & Automations Manager – More Nutrition (gn)",
@@ -233,9 +233,9 @@
       "description": "DTC Analytics & Automations Manager – More Nutrition (gn) Deutschland, remote Get the job You will build the analytical backbone of DTC at More Nutrition, enabling structured, scalable and data-driven decision-making across all commercial levers. Your goal is to move DTC from reactive analysis to proactive performance management, while establishing robust frameworks, playbooks and scalable systems to support our next growth phase. You will leverage automation and AI as key enablers to increase speed, depth and scalability of insights across the organization. As one of the fastest-growing DTC businesses in Germany, you will play a key role in shaping how data drives our path toward €1Bn+ international expansion. Your Mission End-to-End DTC Performance Analytics You own and evolve DTC performance analysis across traffic, conversion, revenue and customer behavior You identify key drivers of",
       "discovery_source": "Official career page",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "freshness": "Employer page checked 2026-12-22",
+      "last_verified": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "freshness": "Employer page checked 2026-12-23",
       "id": "2bf751e1bebd",
       "work_mode_fit": "unclear",
       "work_mode_note": "Hybrid or remote policy is not stated; verify on the job page",
@@ -269,7 +269,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "Data Analyst - Marketing Data Analytics (all genders)",
@@ -281,11 +281,11 @@
       "date_posted": "2026-12-04",
       "description": "Data Analyst - Marketing Data Analytics (all genders) Vollzeit Vergütung: EUR 60000 - EUR 70000 - jährlich Unternehmensbeschreibung ABOUT YOU gehört zu den am schnellsten wachsenden E-Commerce-Unternehmen Europas. Mit Standorten in Hamburg und Berlin bringen wir Mode und Technologie zusammen. Unsere Mission ist es, Online-Shopping neu zu denken und persönlicher zu gestalten. Dafür braucht es mehr als nur gute Ideen. Es braucht Menschen, die Eigeninitiative zeigen und den Status quo hinterfragen. Wir setzen auf flache Hierarchien, direkte Kommunikation und pragmatische Entscheidungen. Bei uns gibt es keine langen Abstimmungswege. Wir arbeiten engagiert und legen gleichzeitig Wert darauf, die gemeinsame Zeit zu genießen, sei es beim Team-Lunch, bei After-Work-Drinks, auf Firmenevents oder bei einem schnellen Kaffee zwischen zwei Meetings. Stellenbeschreibung Als Marketing-Data-Analytics-Te",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Employer page checked 2026-12-22",
-      "experimentation_query_date": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "freshness": "Employer page checked 2026-12-23",
+      "experimentation_query_date": "2026-12-23",
+      "last_seen": "2026-12-23",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-23",
       "id": "c6c7b4d269db",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
@@ -324,7 +324,7 @@
         "osm_url": "https://www.openstreetmap.org/way/45851583",
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "Consultant AI & Data Analytics / Data Science (m/w/d)",
@@ -336,11 +336,11 @@
       "date_posted": "2026-12-12T08:11:35+00:00",
       "description": "Du willst im Bereich Strategy, Risk & Transactions – Advisory – Digital Risk unsere Kunden dabei unterstützen, digitale Risiken in Chancen zu verwandeln? Unser Team entwickelt innovative Services, um digitale Risiken zu reduzieren, Bedrohungen zu vermeiden und das Wachstum unserer Mandanten durch eine risikovermeidende Digitalisierung zu fördern. Sichere unseren gemeinsamen Erfolg und mach mit uns den Unterschied: als Consultant AI & Data Analytics (m/w/d). Standorte: Düsseldorf, Berlin, Frankfurt (Main), Hamburg und München. ## Dein Impact: Als Consultant AI & Data Analytics (m/w/d) berätst du Mandanten im Risikomanagement nachhaltig. In diesem Rahmen erarbeitest und setzt du innovative, cutting-edge Lösungen um. - Fachkompetenz: Du bringst deine Kenntnisse und kritisches Denken ein, um komplexe Probleme geschickt mit Technik zu lösen. Von der Handlungsempfehlung bis zur Umsetzung - Art",
       "discovery_source": "Brave Search API — daily request budget",
-      "freshness": "Employer page checked 2026-12-22",
-      "brave_query_date": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "freshness": "Employer page checked 2026-12-23",
+      "brave_query_date": "2026-12-23",
+      "last_seen": "2026-12-23",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-23",
       "id": "300389c68620",
       "work_mode_fit": "unclear",
       "work_mode_note": "Hybrid or remote policy is not stated; verify on the job page",
@@ -376,7 +376,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "Senior Consultant Data Analytics & Business Insights (m/w/d)",
@@ -388,11 +388,11 @@
       "date_posted": "2026-12-09T09:33:33+00:00",
       "description": "Du willst im Bereich Strategy, Risk & Transactions – Advisory – Mergers & Acquisitions Kunden entlang des gesamten M&A-Deal-Zyklus begleiten – von Strategie und Due Diligence über Finanzierungs- und Technologiefragen bis hin zur erfolgreichen Umsetzung und Integration von Transaktionen? Unser Team unterstützt Mandanten beim Kauf, Verkauf oder Zusammenschluss von Unternehmen - strategisch, finanziell und rechtlich. Sichere unseren gemeinsamen Erfolg und mach mit uns den Unterschied: als Senior Consultant Data Analytics & Business Insights (m/w/d). Standorte: Berlin, Düsseldorf, Frankfurt (Main), Hamburg und München. ## Dein Impact: Als Senior Consultant Data Analytics & Business Insights (m/w/d) berätst du Mandanten bei komplexen M&A-Transaktionen – und kombinierst dabei Finance-Expertise mit Data Analytics, um nachhaltige Entscheidungen zu ermöglichen. - Data Analytics: Mit Hilfe moderns",
       "discovery_source": "Brave Search API — daily request budget",
-      "freshness": "Employer page checked 2026-12-22",
-      "brave_query_date": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "freshness": "Employer page checked 2026-12-23",
+      "brave_query_date": "2026-12-23",
+      "last_seen": "2026-12-23",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-23",
       "id": "e38b64489916",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
@@ -422,7 +422,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "(Senior) Manager Data Analytics & Business Insights (m/w/d)",
@@ -434,11 +434,11 @@
       "date_posted": "2026-12-17T10:39:16+00:00",
       "description": "Du willst im Bereich Strategy, Risk & Transactions – Advisory – Mergers & Acquisitions Kunden entlang des gesamten M&A-Deal-Zyklus begleiten – von Strategie und Due Diligence über Finanzierungs- und Technologiefragen bis hin zur erfolgreichen Umsetzung und Integration von Transaktionen? Unser Team unterstützt Mandanten beim Kauf, Verkauf oder Zusammenschluss von Unternehmen - strategisch, finanziell und rechtlich. Sichere unseren gemeinsamen Erfolg und mach mit uns den Unterschied: als (Senior) Manager Data Analytics & Business Insights (m/w/d). Standorte: Berlin, Düsseldorf, Frankfurt (Main), Hamburg und München. ## Dein Impact: Als (Senior) Manager Data Analytics & Business Insights (m/w/d) berätst du Mandanten mithilfe neuester Technologien und Analytics-Tools bei Merger & Acquisitions – und trägst so zu nachhaltigen Entscheidungen sowie zukunftweisenden Prozessen und Projekten in Unt",
       "discovery_source": "Brave Search API — daily request budget",
-      "freshness": "Employer page checked 2026-12-22",
-      "brave_query_date": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "freshness": "Employer page checked 2026-12-23",
+      "brave_query_date": "2026-12-23",
+      "last_seen": "2026-12-23",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-23",
       "id": "d89363e22f4e",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
@@ -468,7 +468,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "Data Science Lead (f/m/d)",
@@ -482,9 +482,9 @@
       "description": "Data Science Lead The adjoe Ads Data Science team owns the entire bidding algorithm that decides which ad you are most likely to enjoy from start to finish: conversion prediction, user quality estimation, and bid shading. Every bid adjoe placed in an ad auction is the output of ML models making 50 billion predictions daily, trained on data from our mobile SDKs that capture real user behavior at scale. The team moves fast: new ideas tested offline, A/B tests launched in production within minutes. We rely on industry-proven state of the art technology, adapted to our needs and self-hosted where it matters: PyTorch and TensorFlow for modeling, Trino and Athena for querying a 350TB Iceberg data lake, Airflow and Ray for orchestrating our different training pipelines across multiple GPU clusters. Models are built on 600+ features and trained on 200 million data points, with the full ML lifecy",
       "discovery_source": "Official career page",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "freshness": "Employer page checked 2026-12-22",
+      "last_verified": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "freshness": "Employer page checked 2026-12-23",
       "id": "9780d6dc8993",
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
@@ -523,7 +523,7 @@
         "osm_url": "https://www.openstreetmap.org/node/7146806439",
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "Data Scientist - Digital Products Development (w/m/d)",
@@ -535,12 +535,12 @@
       "date_posted": "2026-12-15T17:22:59.408+01:00",
       "description": "DEINE AUFGABEN WAS ERWARTET DICH? Datenanalyse und Modelle Du entwickelst und implementierst datengetriebene Analysen, Features und Modelle zur Lösung konkreter Geschäftsfragestellungen. Dabei nutzt du statistische, empirische und mathematisch-physikalische Methoden, um fundierte Erkenntnisse und Entscheidungsgrundlagen zu schaffen. Du analysierst umfangreiche Datensätze, identifizierst Muster, Trends und Zusammenhänge und leitest daraus Handlungsempfehlungen und Optimierungspotenziale ab. Datenpflege und Reporting Du optimierst und pflegst bestehende Modelle, Bibliotheken und Feature-Pipelines und sorgst für deren zuverlässige und effiziente Nutzung im operativen Umfeld. Dabei arbeitest du eng mit verschiedenen Fachbereichen zusammen, bereitest Analyseergebnisse zielgruppengerecht auf und erstellst Berichte, Auswertungen und Präsentationen zur transparenten Kommunikation deiner Erkenntn",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Employer page checked 2026-12-22",
+      "freshness": "Employer page checked 2026-12-23",
       "experimentation_query_date": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "application_deadline": "2028-12-15",
       "valid_through": "2028-12-15T17:22:59.408+01:00",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-23",
       "id": "db61c7a62b26",
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
@@ -575,11 +575,11 @@
       "date_posted": "2026-12-09",
       "description": "Ready to lead, disrupt and reinvent the sleep industry? We are Emma – The Sleep Company . Founded in 2015, we have grown into the world’s largest direct-to-consumer (D2C) sleep brand, with a presence in over 20 markets and more than 35 Emma stores across Europe. Our mission is simple: to develop sleep comfort products that empower our customers to awaken their best every day. Today, our products are trusted by millions and recommended by leading consumer associations worldwide. It’s our people who bring this mission to life. At Emma, you’ll join a driven, international team that values ownership, collaboration, and continuous knowledge sharing. With colleagues from over 70 nationalities, we combine diverse perspectives with a shared ambition to learn, grow, and create lasting impact, together. Ready to awaken your best with us? Emma is hiring a Senior CRO Specialist for the Online Store.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Employer page checked 2026-12-22",
+      "freshness": "Employer page checked 2026-12-23",
       "experimentation_query_date": "2026-12-17",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-23",
       "id": "92fd60c3d6df",
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
@@ -595,7 +595,7 @@
       "salary_currency": "EUR",
       "salary_source": "Estimate: indicative role-family and seniority model",
       "salary_confidence": "low",
-      "archive_on": "2027-02-20",
+      "archive_on": "2027-02-21",
       "matched_skills": [
         "Experimentation",
         "SQL",
@@ -620,9 +620,9 @@
       "description": "Senior Consultant (Gen) AI & Data Scientist | AI Garage (w/m/d) Berlin, Frankfurt am Main, Hamburg, Köln, München, Stuttgart Apply Wir bei Capgemini Invent glauben, dass unterschiedliche Perspektiven den Wandel vorantreiben. Als innovative Transformationsberater vereinen wir unsere strategischen, kreativen und wissenschaftlichen Fähigkeiten und arbeiten eng mit unseren Kunden zusammen, um zukunftsweisende Lösungen zu entwickeln. Hilf uns dabei, den Wandel voranzutreiben, der auf die Herausforderungen unserer Kunden von heute und morgen zugeschnitten ist. Informiert und validiert durch Wissenschaft und Daten. Verstärkt durch Kreativität und Design. Und das alles auf der Grundlage von Technologien. Deine Rolle Als (Gen) AI & Data Scientist entwickelst du innovative datengetriebene Lösungen und begleitest unsere Kund:innen von der ersten Idee bis zur erfolgreichen Implementierung mit messba",
       "discovery_source": "Official career page",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "freshness": "Employer page checked 2026-12-22",
+      "last_verified": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "freshness": "Employer page checked 2026-12-23",
       "id": "1dc898ded085",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
@@ -650,7 +650,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "Senior Business Analyst",
@@ -664,9 +664,9 @@
       "description": "Are you passionate about working at the intersection of business and IT in an industry undergoing significant transformation and facing complex challenges? At Vattenfall, you will drive improvements that create real business value, today and for the future. Working closely with the business and a broad range of decision-makers, you will help shape meaningful change, contribute to Vattenfall’s important role in the Nordic electricity market, and support the development of a more sustainable energy system. As a Senior Business Analyst , you will lead business analysis and requirements management from the initial idea through to implementation. Acting as a key link between business and IT, you will collaborate with senior decision-makers, business stakeholders, and technical specialists, including Solution Architects and Product Owners. Combining strategic thinking with hands-on execution, ",
       "discovery_source": "Official career page",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "freshness": "Employer page checked 2026-12-22",
+      "last_verified": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "freshness": "Employer page checked 2026-12-23",
       "id": "059b4d5b44c5",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
@@ -688,7 +688,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-20",
+      "archive_on": "2027-02-21",
       "matched_skills": [
         "Stakeholder consulting"
       ],
@@ -705,11 +705,11 @@
       "date_posted": "2026-11-29T06:59:33+00:00",
       "description": "Du willst im Bereich Consulting – Artificial Intelligence and Data Kunden helfen, strategische Entscheidungen zu AI & Data zu treffen? Unser Team unterstützt von der Definition der AI & Data-Strategie über die Implementierung groß angelegter Datenplattformen und Visual Analytics Programme bis hin zu Einführung smarter \"Age of With\"-Lösungen. Sichere unseren gemeinsamen Erfolg und mach mit uns den Unterschied: als Consultant Business Intelligence (m/w/d). Standorte: Berlin, Düsseldorf, Frankfurt (Main), Hamburg, Hannover, Köln, München und Stuttgart. ## Dein Impact: Als Consultant Business & AI Insights (m/w/d) steigst du in die Welte von KI und Analytics ein und baust erste Erfahrungen aus. Du arbeitest du im Team an kundenrelevante Lösungen mit, die einen Impact erzeugen. Lösungen, die auf Basis komplexer Daten echte Orientierung geben – von der ersten Idee über Prototypen bis zur produ",
       "discovery_source": "Brave Search API — daily request budget",
-      "freshness": "Employer page checked 2026-12-22",
-      "brave_query_date": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "freshness": "Employer page checked 2026-12-23",
+      "brave_query_date": "2026-12-23",
+      "last_seen": "2026-12-23",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-23",
       "id": "b4a47d47a063",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
@@ -742,7 +742,51 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
+    },
+    {
+      "title": "Data Analyst (Mensch) mit dem Schwerpunkt Go-to-Market & Insights",
+      "company": "Eventinc",
+      "location": "Hamburg, de",
+      "work_mode": "Hybrid",
+      "level": "experienced",
+      "url": "https://join.com/companies/eventinc/17053108-data-analyst-mensch-mit-dem-schwerpunkt-go-to-market-und-insights",
+      "date_posted": "2026-12-18T16:33:13.215Z",
+      "description": "Worum gehts? Bei Event Inc wollen wir Entscheidungen konsequent auf Basis von Daten treffen. Das gilt von der Go-to-Market-Strategie bis zur Conversion-Optimierung, in Marketing, Sales und Product. Mit dir bündeln wir die Analysekompetenz an einer Stelle und schaffen eine gemeinsame Datenbasis, auf die sich alle verlassen können. Deine Rolle Als Data Analyst (Mensch) mit dem Schwerpunkt Go-to-Market & Insights bist du die zentrale Anlaufstelle für Datenanalysen entlang unserer gesamten Wertschöpfungskette. Du bist Teil unseres Product Teams und arbeitest Hand in Hand mit unseren Data Engineers. Du begleitest Maßnahmen von der ersten Exploration über die Empfehlung bis zur Wirkungsmessung. Performance im Blick: Du überwachst laufend unsere GTM-Performance über Marketing, Sales und Product hinweg, von Funnel-Analysen über Kanal-Performance bis zu Conversion-Raten. Zahlen, die etwas bewegen",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Employer page checked 2026-12-23",
+      "experimentation_query_date": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "application_deadline": "",
+      "last_verified": "2026-12-23",
+      "id": "3d1476dbdaab",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 58,
+      "matched_skills": [
+        "Product analytics",
+        "Python"
+      ],
+      "domain_fit": "product",
+      "fit_reasons": [
+        "Role alignment: Senior Data Analyst",
+        "Skill overlap: Product analytics, Python",
+        "Hamburg location"
+      ],
+      "skill_gaps": [],
+      "salary_min": 63000,
+      "salary_mid": 77000,
+      "salary_max": 91000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
+      "salary_confidence": "medium",
+      "map": {
+        "latitude": 53.54288,
+        "longitude": 9.98635,
+        "label": "Hamburg",
+        "precision": "city area"
+      },
+      "archive_on": "2027-02-21"
     },
     {
       "title": "Intern - Business Insights & Analytics Consultant (gn)",
@@ -756,9 +800,9 @@
       "description": "Intern - Business Insights & Analytics Consultant (gn) Hamburg (hybrid) Get the job Start: ab sofort | Level: Intern | Location: Hamburg,hybrid | Arbeitszeit: Vollzeit (40h/Woche) Du interessierst dich für Datenanalyse und willst wissen, wie aus Zahlen strategische Entscheidungen entstehen? Dann bewirb dich bei uns! Wir suchen einen Intern Business Insights & Analytics Consultant (gn) . Dich erwarten spannende Projekte, moderne BI-Tools und die Chance, echte Einblicke in datengetriebene Unternehmenssteuerung zu bekommen. Werde Teil unseres Teams – wir freuen uns auf dich! Deine Mission bei uns Du erstellst regelmäßige Berichte und Dashboards für das Top-Management mit klaren Handlungsempfehlungen. Du unterstützt bei datenbezogene Anfragen und führst eigenverantwortlich Analysen durch – insbesondere mit SQL. Du generierst strategisch relevante Insights durch eine Kombination aus internen ",
       "discovery_source": "Official career page",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "freshness": "Employer page checked 2026-12-22",
+      "last_verified": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "freshness": "Employer page checked 2026-12-23",
       "id": "efe75d9c0263",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
@@ -789,7 +833,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "Senior Consultant Data & Innovation I Data Driven Government (w/m/d)",
@@ -803,9 +847,9 @@
       "description": "Senior Consultant Data & Innovation I Data Driven Government (w/m/d) Berlin, Frankfurt am Main, Hamburg, Köln, München, Stuttgart Apply Wir bei Capgemini Invent glauben, dass unterschiedliche Perspektiven den Wandel vorantreiben. Als innovative Transformationsberater vereinen wir unsere strategischen, kreativen und wissenschaftlichen Fähigkeiten und arbeiten eng mit unseren Kunden zusammen, um zukunftsweisende Lösungen zu entwickeln. Hilf uns dabei, den Wandel voranzutreiben, der auf die Herausforderungen unserer Kunden von heute und morgen zugeschnitten ist. Informiert und validiert durch Wissenschaft und Daten. Verstärkt durch Kreativität und Design. Und das alles auf der Grundlage von Technologien. Deine Rolle Als Senior Consultant im Bereich Data Driven Government gestaltest du gemeinsam mit unseren Kund:innen aus dem öffentlichen Sektor datenbasierte Lösungen, um staatliche Prozesse",
       "discovery_source": "Official career page",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "freshness": "Employer page checked 2026-12-22",
+      "last_verified": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "freshness": "Employer page checked 2026-12-23",
       "id": "577625399817",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
@@ -832,7 +876,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "CRO Manager - E-Commerce I Offer & Funnel (m/w/d)",
@@ -844,11 +888,11 @@
       "date_posted": "2026-11-05T12:12:37.937Z",
       "description": "Über diese Rolle Du liebst es, den Engpass im Funnel zu finden und $100 Million Offers zu bauen? Als CRO Manager (m/w/d) verantwortest du die Performance unseres Onlineshops vom ersten Klick auf die Ad bis zum letzten Upsell. Du analysierst den Funnel von A bis Z, findest den Engpass und löst ihn mit besseren Offers, Funnels und Tests. Wir sind ein schnell wachsendes E-Commerce Scale Up mit Sitz in der Speicherstadt Hamburg. Unsere Mission ist es, Kinder mit innovativen Produkten für das lebenslange Lernen zu begeistern und das Leben von Millionen Familien liebevoller und bunter zu gestalten. Bewirb dich jetzt und gestalte aktiv die Zukunft eines dynamischen Unternehmens mit! Deine Aufgaben Offer Building: Du entwickelst Offers, Bundles und Angebotsmechaniken auf Basis von Consumer Psychology, die Conversion Rate und AOV steigern. Funnel Building: Du konzipierst Listicles, Advertorials, ",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Employer page checked 2026-12-22",
+      "freshness": "Employer page checked 2026-12-23",
       "experimentation_query_date": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-23",
       "id": "9e5444300ab2",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
@@ -879,7 +923,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "Senior Consultant (Gen) AI & Data Strategy (w/m/d)",
@@ -893,9 +937,9 @@
       "description": "Senior Consultant (Gen) AI & Data Strategy (w/m/d) Berlin, Frankfurt am Main, Hamburg, Köln, München, Stuttgart Apply Wir bei Capgemini Invent glauben, dass unterschiedliche Perspektiven den Wandel vorantreiben. Als innovative Transformationsberater vereinen wir unsere strategischen, kreativen und wissenschaftlichen Fähigkeiten und arbeiten eng mit unseren Kunden zusammen, um zukunftsweisende Lösungen zu entwickeln. Hilf uns dabei, den Wandel voranzutreiben, der auf die Herausforderungen unserer Kunden von heute und morgen zugeschnitten ist. Informiert und validiert durch Wissenschaft und Daten. Verstärkt durch Kreativität und Design. Und das alles auf der Grundlage von Technologien. Deine Rolle Als Senior Consultant im Bereich (Gen) AI & Data Strategy gestaltest du datengetriebene Transformationen und entwickelst innovative AI-Strategien für unsere Kunden. Konzeption innovativer, dateng",
       "discovery_source": "Official career page",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "freshness": "Employer page checked 2026-12-22",
+      "last_verified": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "freshness": "Employer page checked 2026-12-23",
       "id": "ae34df76e683",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
@@ -919,7 +963,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "Senior Consultant AI & Data Strategy (m/w/d)",
@@ -931,11 +975,11 @@
       "date_posted": "2026-12-17T16:43:00+00:00",
       "description": "DDu willst im Bereich Consulting – Artificial Intelligence and Data Kunden helfen, strategische Entscheidungen zu AI & Data zu treffen? Unser Team unterstützt von der Definition der AI & Data-Strategie über die Implementierung groß angelegter Datenplattformen und Visual Analytics Programme bis hin zu Einführung smarter \"Age of With\"-Lösungen Sichere unseren gemeinsamen Erfolg und mach mit uns den Unterschied: als Senior Consultant AI & Data Strategy (m/w/d). Standorte: Berlin, Düsseldorf, Frankfurt (Main), Hamburg, Hannover, Köln, München, Stuttgart und Walldorf. ## Dein Impact: Als Senior Consultant AI & Data Strategy (m/w/d) bist du in puncto Analytics der Kontaktpunkt auf allen Ebenen. Von der C-Suite bis zum Betrieb unterstützt du unsere Kunden bei der Implementierung groß angelegter Datenprogramme, die an sie gestellten Forderungen erfüllen. - AI & Data: Von der einzelnen Einheit bi",
       "discovery_source": "Brave Search API — daily request budget",
-      "freshness": "Employer page checked 2026-12-22",
+      "freshness": "Employer page checked 2026-12-23",
       "brave_query_date": "2026-12-17",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-23",
       "id": "4174112615fe",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
@@ -956,7 +1000,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-20",
+      "archive_on": "2027-02-21",
       "matched_skills": [],
       "domain_fit": "",
       "skill_gaps": []
@@ -973,9 +1017,9 @@
       "description": "Analytics - Future Leaders Graduate Program Graduate Programs 📍Hamburg Apply Directly Real ownership. Real impact. Builder from day one. Tricks of the trade Your Picnic Path Your superpowers Why Picnic? Picnic Perks FAQ Real ownership. Real impact. Builder from day one. Are you an ambitious graduate ready to tackle complex , real-world challenges at the intersection of data, business strategy and tech? The Analytics - Future Leaders Graduate role at Picnic is your launchpad for exceptional talents. From day one, you join a team, own a part of the business, and become an expert in your field. Tricks of the trade Lead with ambition : Bring your relentless determination, creativity, and grit. Take the driver’s seat and redefine the grocery shopping experience for millions. You will be expected to think independently, move fast, and deliver results Steep learning curve : Your growth comes fr",
       "discovery_source": "Official career page",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "freshness": "Employer page checked 2026-12-22",
+      "last_verified": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "freshness": "Employer page checked 2026-12-23",
       "id": "7129f653899d",
       "work_mode_fit": "unclear",
       "work_mode_note": "Hybrid or remote policy is not stated; verify on the job page",
@@ -1005,7 +1049,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "E-Commerce Consultant / CRO & Datenanalyst:in (m/w/d)",
@@ -1017,11 +1061,11 @@
       "date_posted": "2026-08-21",
       "description": "E-Commerce Consultant / CRO & Datenanalyst:in (m/w/d) Remote, Berlin, Köln Vollzeit Befristet Auf diese Stelle bewerben ⭐ Deine Aufgaben Du bist unser Datenprofi für die Shop-Performance unserer Kund:innen. Mit strukturierten Audits deckst du auf, wo Nutzer:innen im Kaufprozess hängen bleiben oder abspringen, leitest daraus konkrete Optimierungsmaßnahmen ab und testest sie im laufenden Betrieb mit A/B-Tests. Diese Rolle gibt es bei tante-e seit letztem Jahr und ist für unser Wachstum zentral. Dabei fängst du nicht bei null an, sondern übernimmst und entwickelst eine bestehende Audit-Struktur eigenständig weiter. Deine Erkenntnisse bringst du dabei nicht nur zu Papier, sondern besprichst sie direkt mit Brands und leitest gemeinsam die nächsten Schritte ab. Dein Blick für Details und effiziente Optimierungen sorgt dafür, dass Brands noch erfolgreicher werden und weiter wachsen können. ⭐ Da",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Employer page checked 2026-12-22",
-      "experimentation_query_date": "2026-12-19",
-      "last_seen": "2026-12-22",
+      "freshness": "Employer page checked 2026-12-23",
+      "experimentation_query_date": "2026-12-23",
+      "last_seen": "2026-12-23",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-23",
       "id": "6d663204f12b",
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
@@ -1043,7 +1087,7 @@
       "salary_currency": "EUR",
       "salary_source": "Estimate: indicative role-family and seniority model",
       "salary_confidence": "low",
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "Werkstudent:in / Praktikant:in: Analytics Engineering & BI – Supply Chain (m/w/d)",
@@ -1057,9 +1101,9 @@
       "description": "Werkstudent:in / Praktikant:in: Analytics Engineering & BI – Supply Chain (m/w/d) Berlin, Remote Voll- oder Teilzeit Praktikum/Werkstudium Apply for this job 1KOMMA5° Bei 1KOMMA5° verfolgen wir eine Vision: Living on wind and sunlight forever for free . Dafür bauen wir mit Heartbeat AI das Energiesystem der Zukunft. Bist du dabei? Wir bringen regionales Handwerk und skalierbare Software zusammen: Solar, Speicher, Wärmepumpe und E-Mobilität denken wir nicht einzeln, sondern steuern sie als intelligentes, integriertes Gesamtsystem in unserem virtuellen Kraftwerk. Direkt verbunden mit dem Strommarkt – in Echtzeit, vollautomatisiert. So wird Energie dann genutzt, wenn sie erneuerbar verfügbar und besonders günstig ist. Bis 2030 wollen wir 1,5 Millionen Haushalte auf erneuerbare Energien umstellen. Über 3.000 Menschen arbeiten jeden Tag daran, an mehr als 80 Standorten weltweit, von Finnland ",
       "discovery_source": "Official career page",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "freshness": "Employer page checked 2026-12-22",
+      "last_verified": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "freshness": "Employer page checked 2026-12-23",
       "id": "7cead6744e6c",
       "work_mode_fit": "unclear",
       "work_mode_note": "Hybrid or remote policy is not stated; verify on the job page",
@@ -1084,12 +1128,16 @@
       "salary_source": "Estimate: indicative role-family and seniority model",
       "salary_confidence": "low",
       "map": {
-        "latitude": 53.55488,
-        "longitude": 10.00835,
-        "label": "Hamburg",
-        "precision": "city area"
+        "latitude": 53.56317,
+        "longitude": 9.975486,
+        "label": "1KOMMA5° · Hamburg office",
+        "precision": "verified employer office",
+        "address": "Messeplatz 1, 20357 Hamburg, Germany",
+        "source_url": "https://1komma5.com/de/standorte/hamburg/",
+        "osm_url": "https://www.openstreetmap.org/node/3452021823",
+        "location_note": "Employer office reference; the vacancy may use another worksite."
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "Consultant AI & Data Strategy (m/w/d)",
@@ -1101,11 +1149,11 @@
       "date_posted": "2026-12-17T16:31:01+00:00",
       "description": "Du willst im Bereich Consulting – Artificial Intelligence and Data Kunden helfen, strategische Entscheidungen zu AI & Data zu treffen? Unser Team unterstützt von der Definition der AI & Data-Strategie über die Implementierung groß angelegter Datenplattformen und Visual Analytics Programme bis hin zu Einführung smarter \"Age of With\"-Lösungen. Sichere unseren gemeinsamen Erfolg und mach mit uns den Unterschied: als Consultant Datenstrategie / AI & Data (m/w/d). Standorte: Berlin, Düsseldorf, Frankfurt (Main), Hamburg, Hannover, Köln, München, Stuttgart und Walldorf. ## Dein Impact: Als Consultant Datenstrategie (m/w/d) bist du in puncto Analytics der Kontaktpunkt auf allen Ebenen. Von der C-Suite bis zum Betrieb unterstützt du unsere Kunden bei der Implementierung groß angelegter Datenprogramme. - AI & Data: Von der einzelnen Einheit bis zur Konzernebene entwickelst und operationalisierst ",
       "discovery_source": "Brave Search API — daily request budget",
-      "freshness": "Employer page checked 2026-12-22",
-      "brave_query_date": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "freshness": "Employer page checked 2026-12-23",
+      "brave_query_date": "2026-12-23",
+      "last_seen": "2026-12-23",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-23",
       "id": "2a62b52639f1",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
@@ -1129,7 +1177,7 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     },
     {
       "title": "Senior Conversion Rate Optimization Manager (m/w/d)",
@@ -1141,11 +1189,11 @@
       "date_posted": "2026-11-03",
       "description": "Stellenausschreibung Mit unserer Marke deinSchrank.de stehen wir für maßgefertigte Möbel „Made in Germany“. In unserer eigenen Produktion fertigen wir in Losgröße 1 und begeistern Kundinnen und Kunden in ganz Europa – überwiegend über unsere digitalen Kanäle. Unser Marketing bauen wir gerade neu auf. Ein zentraler Hebel für unser Wachstum ist eine konsequent getestete Customer Experience – vom ersten Besuch über die Planung im Konfigurator bis zur Bestellung. Dafür suchen wir zum nächstmöglichen Zeitpunkt – remote aus ganz Deutschland – eine erfahrene Persönlichkeit als Senior Conversion Rate Optimization Manager (m/w/d) . Beschreibung Das erwartet dich Du verantwortest die Conversion-Optimierung unserer Online-Shops und baust ein systematisches Testprogramm auf, in dem dauerhaft Tests laufen. Du entwickelst Hypothesen aus Daten, Nutzerverhalten, Kundenfeedback und Wettbewerbsvergleichen",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Employer page checked 2026-12-22",
+      "freshness": "Employer page checked 2026-12-23",
       "experimentation_query_date": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "application_deadline": "",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-23",
       "id": "3265de043115",
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
@@ -1168,7 +1216,7 @@
       "salary_currency": "EUR",
       "salary_source": "Estimate: indicative role-family and seniority model",
       "salary_confidence": "low",
-      "archive_on": "2027-02-20"
+      "archive_on": "2027-02-21"
     }
   ],
   "archived_jobs": [
@@ -1184,9 +1232,9 @@
       "description": "Senior Data Scientist & ML Analyst (m/w/d) __vacancyopjusttionswidget.opt-Type of Employment__ Full-time __vacancyopjusttionswidget.opt-Brands__ Vattenfall __vacancyopjusttionswidget.opt-Unit__ Customers & Solutions __vacancyopjusttionswidget.opt-Category__ Sales __vacancyopjusttionswidget.opt-Location __ Hamburg __vacancyopjusttionswidget.opt-Job Type__ Professional __vacancyopjusttionswidget.opt-Employment Type__ Permanent __jobinformationwidget.freetext.ExternalReference__ REF13092B Share This vacancy has now expired. Please see similar roles below... Wir bei der Vattenfall Europe Sales GmbH suchen dich als Senior Data Scientist & ML Analyst (m/w/d) für Berlin oder Hamburg zur Verstärkung unseres Teams Customer Insight innerhalb der Abteilung Business Intelligence . In dieser Rolle übernimmst du Verantwortung für die Entwicklung, den Betrieb und die Weiterentwicklung geschäftsrelevant",
       "discovery_source": "Official career page",
       "application_deadline": "2026-12-14",
-      "last_verified": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "freshness": "Employer page checked 2026-12-22",
+      "last_verified": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "freshness": "Employer page checked 2026-12-23",
       "id": "0edff86f5a88",
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
@@ -1217,7 +1265,7 @@
         "precision": "city area"
       },
       "archive_reason": "Application deadline passed on 2026-12-14",
-      "archived_at": "2026-12-22"
+      "archived_at": "2026-12-23"
     },
     {
       "title": "Data / BI Analyst - Operations (m/w/d)",

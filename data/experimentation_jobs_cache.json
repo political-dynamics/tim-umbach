@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T11:38:42+00:00",
+  "updated_at": "2026-12-23T11:31:27+00:00",
   "jobs": [
     {
       "title": "Senior Data Analyst (Engineer)",
@@ -109,9 +109,9 @@
       "date_posted": "2026-11-09",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-21",
-      "experimentation_query_date": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "freshness": "Experimentation Jobs refresh 2026-12-23",
+      "experimentation_query_date": "2026-12-23",
+      "last_seen": "2026-12-23"
     },
     {
       "title": "Senior Conversion Rate Optimization Manager",
@@ -179,9 +179,9 @@
       "date_posted": "2026-12-04",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-21",
-      "experimentation_query_date": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "freshness": "Experimentation Jobs refresh 2026-12-23",
+      "experimentation_query_date": "2026-12-23",
+      "last_seen": "2026-12-23"
     },
     {
       "title": "Senior CRO & Funnel Marketing Manager",
@@ -249,9 +249,9 @@
       "date_posted": "2026-08-21",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-19",
-      "experimentation_query_date": "2026-12-19",
-      "last_seen": "2026-12-19"
+      "freshness": "Experimentation Jobs refresh 2026-12-23",
+      "experimentation_query_date": "2026-12-23",
+      "last_seen": "2026-12-23"
     },
     {
       "title": "Data Scientist – Digital Products Development",
@@ -266,6 +266,20 @@
       "freshness": "Experimentation Jobs refresh 2026-12-22",
       "experimentation_query_date": "2026-12-22",
       "last_seen": "2026-12-22"
+    },
+    {
+      "title": "Data Analyst (Mensch) mit dem Schwerpunkt Go-to-Market & Insights",
+      "company": "Eventinc",
+      "location": "Hamburg, Germany",
+      "work_mode": "Hybrid",
+      "level": "",
+      "url": "https://experimentationjobs.com/job/eventinc-data-analyst-mensch-mit-dem-schwerpunkt-go-to-market-and-insights-hamburg-germany/",
+      "date_posted": "2026-12-21",
+      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Experimentation Jobs refresh 2026-12-23",
+      "experimentation_query_date": "2026-12-23",
+      "last_seen": "2026-12-23"
     }
   ]
 }
