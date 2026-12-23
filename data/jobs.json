@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generated_at": "2026-12-23T11:33:18+00:00",
+    "generated_at": "2026-12-23T20:04:24+00:00",
     "mode": "Daily employer link check",
-    "job_count": 26,
+    "job_count": 27,
     "archived_job_count": 59,
     "location": "Hamburg",
     "retention_days": 60,
     "employer_office_mapped_job_count": 3,
-    "city_area_mapped_job_count": 18,
+    "city_area_mapped_job_count": 19,
     "salary_benchmark": "Bundesagentur für Arbeit Entgeltatlas 2025",
     "salary_benchmark_url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/129987?alter=3&region=5",
     "salary_benchmark_annual_eur": 77184,
@@ -19,10 +19,10 @@
     "published_salary_uplift_applied": false,
     "market_salary_reference_eur": 77184,
     "market_salary_reference_source": "Entgeltatlas 2025 annualised median floor",
-    "preference_excluded_count": 31,
-    "brave_search_status": "Brave daily budget: success (10/10 requests used, 10 accepted)",
-    "experimentation_jobs_status": "Experimentation Jobs refresh: success (4 accepted)",
-    "ba_jobs_status": "BA API refresh: error (0 detailed)",
+    "preference_excluded_count": 36,
+    "brave_search_status": "Brave daily budget already used (10/10); skipped",
+    "experimentation_jobs_status": "Experimentation Jobs daily refresh already used; cached",
+    "ba_jobs_status": "BA API daily search already used; cached",
     "errors": [
       "EDEKA: PermissionError: robots.txt does not allow collection: https://verbund.edeka/karriere/stellenb%C3%B6rse/",
       "Publicis Groupe: PermissionError: robots.txt does not allow collection: https://careers.publicisgroupe.com/jobs?location=Hamburg%2C%20Germany"
@@ -48,25 +48,11 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 95,
-      "matched_skills": [
-        "SQL",
-        "Python",
-        "Stakeholder consulting",
-        "Statistics & econometrics",
-        "E-commerce",
-        "Machine learning",
-        "Data pipelines",
-        "Data visualization"
-      ],
-      "domain_fit": "retail",
       "fit_reasons": [
         "Role alignment: Data Scientist",
         "Skill overlap: SQL, Python, Stakeholder consulting, Statistics & econometrics",
         "Hamburg location",
         "Relevant e-commerce / retail domain"
-      ],
-      "skill_gaps": [
-        "Spark"
       ],
       "salary_min": 63000,
       "salary_mid": 77000,
@@ -80,7 +66,21 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-21"
+      "archive_on": "2027-02-21",
+      "matched_skills": [
+        "SQL",
+        "Python",
+        "Stakeholder consulting",
+        "Statistics & econometrics",
+        "E-commerce",
+        "Machine learning",
+        "Data pipelines",
+        "Data visualization"
+      ],
+      "domain_fit": "retail",
+      "skill_gaps": [
+        "Spark"
+      ]
     },
     {
       "title": "Senior Product Analyst (m/f/d)",
@@ -101,6 +101,18 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
       "match_score": 93,
+      "fit_reasons": [
+        "Role alignment: Product Analyst",
+        "Skill overlap: Experimentation, SQL, Product analytics, Python",
+        "Relevant e-commerce / retail domain"
+      ],
+      "salary_min": 65000,
+      "salary_mid": 87000,
+      "salary_max": 109000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: indicative role-family and seniority model",
+      "salary_confidence": "low",
+      "archive_on": "2027-02-21",
       "matched_skills": [
         "Experimentation",
         "SQL",
@@ -111,19 +123,7 @@
         "Data visualization"
       ],
       "domain_fit": "retail",
-      "fit_reasons": [
-        "Role alignment: Product Analyst",
-        "Skill overlap: Experimentation, SQL, Product analytics, Python",
-        "Relevant e-commerce / retail domain"
-      ],
-      "skill_gaps": [],
-      "salary_min": 65000,
-      "salary_mid": 87000,
-      "salary_max": 109000,
-      "salary_currency": "EUR",
-      "salary_source": "Estimate: indicative role-family and seniority model",
-      "salary_confidence": "low",
-      "archive_on": "2027-02-21"
+      "skill_gaps": []
     },
     {
       "title": "Senior Data Scientist (Senior Prozess- und Qualitätsmanager:in) m/w/d – AI Evaluation & Analytics",
@@ -192,21 +192,11 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 87,
-      "matched_skills": [
-        "SQL",
-        "Product analytics",
-        "Python",
-        "Statistics & econometrics",
-        "Machine learning",
-        "Data visualization"
-      ],
-      "domain_fit": "",
       "fit_reasons": [
         "Role alignment: Data Scientist",
         "Skill overlap: SQL, Product analytics, Python, Statistics & econometrics",
         "Hamburg location"
       ],
-      "skill_gaps": [],
       "salary_min": 71000,
       "salary_mid": 86000,
       "salary_max": 101000,
@@ -219,7 +209,17 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-21"
+      "archive_on": "2027-02-21",
+      "matched_skills": [
+        "SQL",
+        "Product analytics",
+        "Python",
+        "Statistics & econometrics",
+        "Machine learning",
+        "Data visualization"
+      ],
+      "domain_fit": "",
+      "skill_gaps": []
     },
     {
       "title": "DTC Analytics & Automations Manager – More Nutrition (gn)",
@@ -290,23 +290,11 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 78,
-      "matched_skills": [
-        "BigQuery",
-        "SQL",
-        "Python",
-        "Stakeholder consulting",
-        "E-commerce",
-        "Data visualization"
-      ],
-      "domain_fit": "retail",
       "fit_reasons": [
         "Role alignment: Senior Data Analyst",
         "Skill overlap: BigQuery, SQL, Python, Stakeholder consulting",
         "Hamburg location",
         "Relevant e-commerce / retail domain"
-      ],
-      "skill_gaps": [
-        "dbt"
       ],
       "salary_min": 63000,
       "salary_mid": 77000,
@@ -324,7 +312,19 @@
         "osm_url": "https://www.openstreetmap.org/way/45851583",
         "location_note": "Employer office reference; the vacancy may use another worksite."
       },
-      "archive_on": "2027-02-21"
+      "archive_on": "2027-02-21",
+      "matched_skills": [
+        "BigQuery",
+        "SQL",
+        "Python",
+        "Stakeholder consulting",
+        "E-commerce",
+        "Data visualization"
+      ],
+      "domain_fit": "retail",
+      "skill_gaps": [
+        "dbt"
+      ]
     },
     {
       "title": "Consultant AI & Data Analytics / Data Science (m/w/d)",
@@ -345,24 +345,10 @@
       "work_mode_fit": "unclear",
       "work_mode_note": "Hybrid or remote policy is not stated; verify on the job page",
       "match_score": 75,
-      "matched_skills": [
-        "SQL",
-        "Python",
-        "GCP",
-        "Machine learning",
-        "Data pipelines",
-        "Data visualization"
-      ],
-      "domain_fit": "",
       "fit_reasons": [
         "Role alignment: Data Analytics Consultant",
         "Skill overlap: SQL, Python, GCP, Machine learning",
         "Hamburg location"
-      ],
-      "skill_gaps": [
-        "AWS",
-        "PyTorch",
-        "Spark"
       ],
       "salary_min": 54000,
       "salary_mid": 72000,
@@ -376,7 +362,21 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-21"
+      "archive_on": "2027-02-21",
+      "matched_skills": [
+        "SQL",
+        "Python",
+        "GCP",
+        "Machine learning",
+        "Data pipelines",
+        "Data visualization"
+      ],
+      "domain_fit": "",
+      "skill_gaps": [
+        "AWS",
+        "PyTorch",
+        "Spark"
+      ]
     },
     {
       "title": "Senior Consultant Data Analytics & Business Insights (m/w/d)",
@@ -397,19 +397,11 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 75,
-      "matched_skills": [
-        "SQL",
-        "Python",
-        "Stakeholder consulting",
-        "Data visualization"
-      ],
-      "domain_fit": "",
       "fit_reasons": [
         "Role alignment: Data Analytics Consultant",
         "Skill overlap: SQL, Python, Stakeholder consulting, Data visualization",
         "Hamburg location"
       ],
-      "skill_gaps": [],
       "salary_min": 61000,
       "salary_mid": 81000,
       "salary_max": 101000,
@@ -422,7 +414,15 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-21"
+      "archive_on": "2027-02-21",
+      "matched_skills": [
+        "SQL",
+        "Python",
+        "Stakeholder consulting",
+        "Data visualization"
+      ],
+      "domain_fit": "",
+      "skill_gaps": []
     },
     {
       "title": "(Senior) Manager Data Analytics & Business Insights (m/w/d)",
@@ -443,19 +443,11 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 73,
-      "matched_skills": [
-        "SQL",
-        "Python",
-        "Stakeholder consulting",
-        "Data visualization"
-      ],
-      "domain_fit": "",
       "fit_reasons": [
         "Role alignment: Analytics Manager",
         "Skill overlap: SQL, Python, Stakeholder consulting, Data visualization",
         "Hamburg location"
       ],
-      "skill_gaps": [],
       "salary_min": 75000,
       "salary_mid": 91000,
       "salary_max": 107000,
@@ -468,7 +460,15 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-21"
+      "archive_on": "2027-02-21",
+      "matched_skills": [
+        "SQL",
+        "Python",
+        "Stakeholder consulting",
+        "Data visualization"
+      ],
+      "domain_fit": "",
+      "skill_gaps": []
     },
     {
       "title": "Data Science Lead (f/m/d)",
@@ -526,6 +526,58 @@
       "archive_on": "2027-02-21"
     },
     {
+      "title": "Data Analyst (w/m/d)",
+      "company": "Fielmann",
+      "location": "Hamburg, Germany",
+      "work_mode": "Hybrid / mobile work",
+      "level": "experienced",
+      "url": "https://jobs.fielmann.com/en/job-offers/detail/68043-data-analyst-wmd",
+      "date_posted": "",
+      "valid_through": "",
+      "description": "Data Analyst (w/m/d) back to search Data Analyst (w/m/d) Als Data Analyst (w/m/d) übersetzt du komplexe Daten in klare Insights und unterstützt die Geschäftsbereiche dabei, fundierte Entscheidungen zu treffen. Dabei verbindest du analytisches Denken mit echtem Business Impact und bringst strategisch relevante Fragestellungen gemeinsam mit den Fachbereichen voran. Das erwartet dich bei uns. Deine Aufgaben. End-to-End Projektsteuerung: Du steuerst datengetriebene Vorhaben von der Business-Frage über die Analyse bis zur Umsetzung konkreter Lösungen. Anforderungsmanagement: Gemeinsam mit den Fachbereichen identifizierst du die entscheidenden Fragestellungen, leitest daraus den konkreten Datenbedarf ab und erschließt die passenden Datenquellen. Business Partnering: Du verwandelst Daten in klare Insights und konkrete Handlungsempfehlungen – von strategischen Themen bis hin zu täglichen Anwendu",
+      "discovery_source": "Official career page",
+      "application_deadline": "",
+      "last_verified": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "freshness": "Employer page checked 2026-12-23",
+      "id": "7ae593f5c9a8",
+      "work_mode_fit": "fit",
+      "work_mode_note": "Hybrid work in the Hamburg area is stated",
+      "match_score": 72,
+      "matched_skills": [
+        "SQL",
+        "Python",
+        "Stakeholder consulting",
+        "E-commerce",
+        "Data visualization"
+      ],
+      "domain_fit": "retail",
+      "fit_reasons": [
+        "Role alignment: Senior Data Analyst",
+        "Skill overlap: SQL, Python, Stakeholder consulting, E-commerce",
+        "Hamburg location",
+        "Relevant e-commerce / retail domain"
+      ],
+      "skill_gaps": [],
+      "salary_min": 63000,
+      "salary_mid": 77000,
+      "salary_max": 91000,
+      "salary_currency": "EUR",
+      "salary_source": "Estimate: BA Entgeltatlas 2025 role benchmark, adjusted for seniority",
+      "salary_confidence": "medium",
+      "map": {
+        "latitude": 53.580257,
+        "longitude": 10.030299,
+        "label": "Fielmann · Hamburg office",
+        "precision": "verified employer office",
+        "address": "Weidestraße 118a, 22083 Hamburg, Germany",
+        "source_url": "https://www.fielmann-group.com/fileadmin/fielmann/Dokumente/Hauptversammlung/2025/DE/Hinweise_zum_Datenschutz.pdf",
+        "osm_url": "https://www.openstreetmap.org/node/1214564522",
+        "location_note": "Employer office reference; the vacancy may use another worksite."
+      },
+      "archive_on": "2027-02-21"
+    },
+    {
       "title": "Data Scientist - Digital Products Development (w/m/d)",
       "company": "Grüne Erde",
       "location": "Dresden, Sachsen, Deutschland",
@@ -545,17 +597,9 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
       "match_score": 69,
-      "matched_skills": [
-        "SQL",
-        "Python"
-      ],
-      "domain_fit": "",
       "fit_reasons": [
         "Role alignment: Data Scientist",
         "Skill overlap: SQL, Python"
-      ],
-      "skill_gaps": [
-        "dbt"
       ],
       "salary_min": 58000,
       "salary_mid": 78000,
@@ -563,7 +607,15 @@
       "salary_currency": "EUR",
       "salary_source": "Estimate: indicative role-family and seniority model",
       "salary_confidence": "low",
-      "archive_on": "2028-12-16"
+      "archive_on": "2028-12-16",
+      "matched_skills": [
+        "SQL",
+        "Python"
+      ],
+      "domain_fit": "",
+      "skill_gaps": [
+        "dbt"
+      ]
     },
     {
       "title": "Senior CRO Specialist",
@@ -714,21 +766,10 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 58,
-      "matched_skills": [
-        "SQL",
-        "Python",
-        "Data pipelines",
-        "Data visualization",
-        "Docker & Linux"
-      ],
-      "domain_fit": "",
       "fit_reasons": [
         "Role alignment: Business Intelligence",
         "Skill overlap: SQL, Python, Data pipelines, Data visualization",
         "Hamburg location"
-      ],
-      "skill_gaps": [
-        "Kubernetes"
       ],
       "salary_min": 54000,
       "salary_mid": 72000,
@@ -742,7 +783,18 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-21"
+      "archive_on": "2027-02-21",
+      "matched_skills": [
+        "SQL",
+        "Python",
+        "Data pipelines",
+        "Data visualization",
+        "Docker & Linux"
+      ],
+      "domain_fit": "",
+      "skill_gaps": [
+        "Kubernetes"
+      ]
     },
     {
       "title": "Data Analyst (Mensch) mit dem Schwerpunkt Go-to-Market & Insights",
@@ -763,17 +815,11 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 58,
-      "matched_skills": [
-        "Product analytics",
-        "Python"
-      ],
-      "domain_fit": "product",
       "fit_reasons": [
         "Role alignment: Senior Data Analyst",
         "Skill overlap: Product analytics, Python",
         "Hamburg location"
       ],
-      "skill_gaps": [],
       "salary_min": 63000,
       "salary_mid": 77000,
       "salary_max": 91000,
@@ -786,7 +832,13 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-21"
+      "archive_on": "2027-02-21",
+      "matched_skills": [
+        "Product analytics",
+        "Python"
+      ],
+      "domain_fit": "product",
+      "skill_gaps": []
     },
     {
       "title": "Intern - Business Insights & Analytics Consultant (gn)",
@@ -897,19 +949,11 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 50,
-      "matched_skills": [
-        "Product analytics",
-        "E-commerce"
-      ],
-      "domain_fit": "retail",
       "fit_reasons": [
         "Role alignment: Analytics Manager",
         "Skill overlap: Product analytics, E-commerce",
         "Hamburg location",
         "Relevant e-commerce / retail domain"
-      ],
-      "skill_gaps": [
-        "GA4"
       ],
       "salary_min": 62000,
       "salary_mid": 83000,
@@ -923,7 +967,15 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-21"
+      "archive_on": "2027-02-21",
+      "matched_skills": [
+        "Product analytics",
+        "E-commerce"
+      ],
+      "domain_fit": "retail",
+      "skill_gaps": [
+        "GA4"
+      ]
     },
     {
       "title": "Senior Consultant (Gen) AI & Data Strategy (w/m/d)",
@@ -1070,24 +1122,24 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
       "match_score": 47,
-      "matched_skills": [
-        "Product analytics",
-        "E-commerce"
-      ],
-      "domain_fit": "retail",
       "fit_reasons": [
         "Role alignment: Data Analytics Consultant",
         "Skill overlap: Product analytics, E-commerce",
         "Relevant e-commerce / retail domain"
       ],
-      "skill_gaps": [],
       "salary_min": 54000,
       "salary_mid": 72000,
       "salary_max": 90000,
       "salary_currency": "EUR",
       "salary_source": "Estimate: indicative role-family and seniority model",
       "salary_confidence": "low",
-      "archive_on": "2027-02-21"
+      "archive_on": "2027-02-21",
+      "matched_skills": [
+        "Product analytics",
+        "E-commerce"
+      ],
+      "domain_fit": "retail",
+      "skill_gaps": []
     },
     {
       "title": "Werkstudent:in / Praktikant:in: Analytics Engineering & BI – Supply Chain (m/w/d)",
@@ -1108,19 +1160,11 @@
       "work_mode_fit": "unclear",
       "work_mode_note": "Hybrid or remote policy is not stated; verify on the job page",
       "match_score": 46,
-      "matched_skills": [
-        "BigQuery",
-        "SQL",
-        "GCP",
-        "Data visualization"
-      ],
-      "domain_fit": "",
       "fit_reasons": [
         "Role alignment: Supply Chain Analyst",
         "Skill overlap: BigQuery, SQL, GCP, Data visualization",
         "Hamburg location"
       ],
-      "skill_gaps": [],
       "salary_min": 27000,
       "salary_mid": 36000,
       "salary_max": 45000,
@@ -1128,16 +1172,20 @@
       "salary_source": "Estimate: indicative role-family and seniority model",
       "salary_confidence": "low",
       "map": {
-        "latitude": 53.56317,
-        "longitude": 9.975486,
-        "label": "1KOMMA5° · Hamburg office",
-        "precision": "verified employer office",
-        "address": "Messeplatz 1, 20357 Hamburg, Germany",
-        "source_url": "https://1komma5.com/de/standorte/hamburg/",
-        "osm_url": "https://www.openstreetmap.org/node/3452021823",
-        "location_note": "Employer office reference; the vacancy may use another worksite."
+        "latitude": 53.55488,
+        "longitude": 10.00835,
+        "label": "Hamburg",
+        "precision": "city area"
       },
-      "archive_on": "2027-02-21"
+      "archive_on": "2027-02-21",
+      "matched_skills": [
+        "BigQuery",
+        "SQL",
+        "GCP",
+        "Data visualization"
+      ],
+      "domain_fit": "",
+      "skill_gaps": []
     },
     {
       "title": "Consultant AI & Data Strategy (m/w/d)",
@@ -1158,13 +1206,10 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Hybrid work in the Hamburg area is stated",
       "match_score": 45,
-      "matched_skills": [],
-      "domain_fit": "",
       "fit_reasons": [
         "Role alignment: Data Analytics Consultant",
         "Hamburg location"
       ],
-      "skill_gaps": [],
       "salary_min": 54000,
       "salary_mid": 72000,
       "salary_max": 90000,
@@ -1177,7 +1222,10 @@
         "label": "Hamburg",
         "precision": "city area"
       },
-      "archive_on": "2027-02-21"
+      "archive_on": "2027-02-21",
+      "matched_skills": [],
+      "domain_fit": "",
+      "skill_gaps": []
     },
     {
       "title": "Senior Conversion Rate Optimization Manager (m/w/d)",
@@ -1198,17 +1246,10 @@
       "work_mode_fit": "fit",
       "work_mode_note": "Remote eligibility appears compatible with Hamburg",
       "match_score": 45,
-      "matched_skills": [
-        "E-commerce"
-      ],
-      "domain_fit": "retail",
       "fit_reasons": [
         "Role alignment: Analytics Manager",
         "Skill overlap: E-commerce",
         "Relevant e-commerce / retail domain"
-      ],
-      "skill_gaps": [
-        "GA4"
       ],
       "salary_min": 62000,
       "salary_mid": 83000,
@@ -1216,7 +1257,14 @@
       "salary_currency": "EUR",
       "salary_source": "Estimate: indicative role-family and seniority model",
       "salary_confidence": "low",
-      "archive_on": "2027-02-21"
+      "archive_on": "2027-02-21",
+      "matched_skills": [
+        "E-commerce"
+      ],
+      "domain_fit": "retail",
+      "skill_gaps": [
+        "GA4"
+      ]
     }
   ],
   "archived_jobs": [
