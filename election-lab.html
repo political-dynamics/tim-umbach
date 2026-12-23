@@ -8,8 +8,8 @@
     <meta name="theme-color" content="#fafbf9">
     <title>Election Lab · Tim Umbach</title>
     <link rel="icon" href="assets/density-ridges-icon.svg" type="image/svg+xml" sizes="any">
-    <link rel="stylesheet" href="assets/styles.css?v=20261223">
-    <script src="assets/election-models.js?v=20261223" defer></script>
+    <link rel="stylesheet" href="assets/styles.css?v=20261223-paths">
+    <script src="assets/election-models.js?v=20261223-paths" defer></script>
   </head>
   <body class="election-page">
     <a class="skip-link" href="#forecast">Skip to the forecast</a>
@@ -79,7 +79,7 @@
         <article class="forecast-stat-card coalition-summary-card">
           <p>Highest formation probability</p>
           <h2 id="top-coalition">—</h2>
-          <div id="top-coalition-parties" class="coalition-party-dots" aria-label="Coalition parties"></div>
+          <div id="top-coalition-parties" class="coalition-party-dots" aria-label="Cabinet and outside support"></div>
           <span><strong id="coalition-probability">—</strong> modeled pathway</span>
         </article>
         <article class="forecast-stat-card">
@@ -125,13 +125,13 @@
           <div class="panel-heading">
             <div>
               <p class="overline">From arithmetic to government</p>
-              <h2>Coalition paths</h2>
+              <h2>Government paths</h2>
             </div>
           </div>
           <div id="coalition-list" class="coalition-list">
             <div class="loading-block"></div>
           </div>
-          <p class="formation-note">Formation probability combines simulated seat majorities with an explicit compatibility prior. It is not the same as majority probability.</p>
+          <p class="formation-note">Ranked by formation probability. Outside supporters count toward a majority and stay out of the cabinet.</p>
         </article>
       </section>
 
@@ -206,7 +206,7 @@
             </details>
             <details>
               <summary>Important limits</summary>
-              <p>Candidate names are Brave-verified where a matching current source is found and otherwise remain explicitly curated fallbacks. Their probabilities are inferred from modeled coalition paths, not direct candidate polling. Formation priors encode present political compatibility and can change. Tactical voting, direct mandates, turnout shocks, campaign effects, and the full state-specific seat laws are simplified.</p>
+              <p>Candidate names are Brave-verified where a matching current source is found and otherwise remain explicitly curated fallbacks. Their probabilities are inferred from modeled coalition paths, not direct candidate polling. The model gives seven hypothetical AfD minority arrangements equal shares of a 22% prior. BSW, CDU/CSU (CDU in state elections) and FDP can tolerate a cabinet individually or together. Each named supporter must win seats. AfD must hold seats without an outright majority, and the combined bloc must exceed 50%. These assumptions do not imply pledges of support. Tactical voting, direct mandates, turnout shocks, campaign effects, and the full state-specific seat laws are simplified.</p>
             </details>
           </div>
         </div>

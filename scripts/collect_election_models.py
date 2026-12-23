@@ -26,6 +26,7 @@ import urllib.request
 from collections import defaultdict
 from copy import deepcopy
 from datetime import date, datetime
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 
@@ -176,7 +177,6 @@ TARGETS: dict[str, dict[str, Any]] = {
             {"name": "Black–red–green", "parties": ["CDU", "SPD", "Grüne"], "prior": 0.62},
             {"name": "Black–red–left", "parties": ["CDU", "SPD", "Linke"], "prior": 0.34},
             {"name": "Black–left–green", "parties": ["CDU", "Linke", "Grüne"], "prior": 0.18},
-            {"name": "Blue minority", "parties": ["AfD"], "prior": 0.22},
         ],
     },
     "nordrhein-westfalen": {
@@ -458,6 +458,34 @@ def seat_share(draw: dict[str, float], threshold_exempt: list[str]) -> dict[str,
     return {party: value / total for party, value in eligible.items()}
 
 
+def minority_paths(union: str) -> list[dict[str, Any]]:
+    """Split the former 0.22 minority prior across all hypothetical agreements."""
+    parties = ("BSW", union, "FDP")
+    agreements = [
+        list(group)
+        for size in range(1, len(parties) + 1)
+        for group in combinations(parties, size)
+    ]
+    return [
+        {
+            "name": "AfD minority",
+            "parties": ["AfD"],
+            "tolerated_by": supporters,
+            "prior": 0.22 / len(agreements),
+        }
+        for supporters in agreements
+    ]
+
+
+def minority_viable(seats: dict[str, float], supporters: list[str]) -> bool:
+    cabinet = seats.get("AfD", 0)
+    return (
+        0 < cabinet <= 0.5
+        and all(seats.get(party, 0) > 0 for party in supporters)
+        and cabinet + sum(seats[party] for party in supporters) > 0.5
+    )
+
+
 def simulate_model(
     means: dict[str, float],
     uncertainty: dict[str, float],
@@ -510,54 +538,56 @@ def simulate_model(
 
     coalition_rows = []
     raw_formation = []
-    for coalition in target["coalitions"]:
-        support = [
-            sum(seat.get(party, 0) for party in coalition["parties"])
-            for seat in seat_draws
-        ]
-        majority_probability = sum(value > 0.5 for value in support) / draws_count
+    union = "CDU/CSU" if target["parliament_id"] == "0" else "CDU"
+    for coalition in target["coalitions"] + minority_paths(union):
+        supporters = coalition.get("tolerated_by", [])
+        bloc = coalition["parties"] + supporters
+        support = [sum(seat.get(party, 0) for party in bloc) for seat in seat_draws]
         average_support = statistics.fmean(support)
-        # A majority is necessary for regular coalitions. Minority options keep
-        # a small pathway through their declared prior.
-        if "minority" in coalition["name"].lower():
-            viability = max(0.05, sum(value >= 0.43 for value in support) / draws_count)
+        if supporters:
+            viable = sum(minority_viable(seat, supporters) for seat in seat_draws)
         else:
-            viability = majority_probability
-        formation_weight = viability * coalition["prior"] * (0.90 ** max(0, len(coalition["parties"]) - 2))
+            viable = sum(value > 0.5 for value in support)
+        majority_probability = viable / draws_count
+        formation_weight = majority_probability * coalition["prior"] * (0.90 ** max(0, len(coalition["parties"]) - 2))
         raw_formation.append(formation_weight)
         coalition_rows.append(
             {
                 "name": coalition["name"],
                 "parties": coalition["parties"],
+                "tolerated_by": supporters,
                 "majority_probability": round(majority_probability * 100),
                 "seat_share": round(average_support * 100, 1),
-                "formation_prior": round(coalition["prior"] * 100),
+                "formation_prior": round(coalition["prior"] * 100, 1),
             }
         )
     unresolved_weight = 0.32
     total_weight = sum(raw_formation) + unresolved_weight
     for row, weight in zip(coalition_rows, raw_formation):
-        row["formation_probability"] = round(weight / total_weight * 100)
+        row["formation_probability"] = weight / total_weight * 100
         row["party_colors"] = [PARTY_COLORS.get(party, "#aaa19b") for party in row["parties"]]
     coalition_rows.sort(key=lambda item: item["formation_probability"], reverse=True)
 
     candidate_probabilities: defaultdict[str, float] = defaultdict(float)
     candidate_parties: dict[str, str] = {}
+    candidates = {"AfD": "AfD candidate (unnamed)", **target["candidates"]}
     for coalition in coalition_rows:
-        eligible = [party for party in coalition["parties"] if party in target["candidates"]]
+        eligible = [party for party in coalition["parties"] if party in candidates]
         if not eligible:
             continue
         lead_party = max(eligible, key=lambda party: mean_seat_share.get(party, 0))
-        candidate = target["candidates"][lead_party]
+        candidate = candidates[lead_party]
         candidate_probabilities[candidate] += coalition["formation_probability"]
         candidate_parties[candidate] = lead_party
+    for row in coalition_rows:
+        row["formation_probability"] = round(row["formation_probability"], 1)
     candidate_rows = [
         {
             "name": candidate,
             "party": candidate_parties[candidate],
             "probability": round(probability),
             "color": PARTY_COLORS.get(candidate_parties[candidate], "#aaa19b"),
-            "source_status": target.get("candidate_evidence", {}).get(candidate_parties[candidate], {}).get("status", "curated"),
+            "source_status": target.get("candidate_evidence", {}).get(candidate_parties[candidate], {}).get("status", "curated" if candidate_parties[candidate] in target["candidates"] else "unnamed"),
             "source_url": target.get("candidate_evidence", {}).get(candidate_parties[candidate], {}).get("source_url", ""),
             "source_title": target.get("candidate_evidence", {}).get(candidate_parties[candidate], {}).get("source_title", ""),
             "source_checked_at": target.get("candidate_evidence", {}).get(candidate_parties[candidate], {}).get("checked_at", ""),
@@ -584,7 +614,7 @@ def simulate_model(
         "parties": party_rows,
         "coalitions": coalition_rows,
         "candidates": candidate_rows,
-        "unresolved_probability": max(0, 100 - sum(row["formation_probability"] for row in coalition_rows)),
+        "unresolved_probability": round(unresolved_weight / total_weight * 100),
     }
 
 
@@ -674,7 +704,7 @@ def build_snapshot(
         "meta": {
             "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
             "dawum_updated_at": database_update,
-            "method_version": "1.0",
+            "method_version": "1.1",
             "license": payload["Database"]["License"],
             "economy": CURRENT_ECONOMY,
             "candidate_search": {

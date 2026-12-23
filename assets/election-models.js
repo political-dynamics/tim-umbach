@@ -95,6 +95,12 @@ function partyLabel(party) {
   return `<span class="coalition-party" data-party="${electionEscape(party)}">${electionEscape(party)}</span>`;
 }
 
+function governmentLabels(row) {
+  const cabinet = row.parties.map(partyLabel).join("");
+  if (!row.tolerated_by?.length) return cabinet;
+  return cabinet + '<span class="toleration">Tolerated by</span>' + row.tolerated_by.map(partyLabel).join("");
+}
+
 function renderSummary() {
   const election = selectedElection();
   const model = selectedModel();
@@ -107,11 +113,11 @@ function renderSummary() {
   electionElements.leaderParty.textContent = leader.party;
   electionElements.leaderProbability.textContent = `${leader.probability}%`;
   electionElements.topCoalition.textContent = coalition.name;
-  electionElements.topCoalitionParties.innerHTML = coalition.parties.map(partyLabel).join("");
+  electionElements.topCoalitionParties.innerHTML = governmentLabels(coalition);
   electionElements.coalitionProbability.textContent = `${coalition.formation_probability}%`;
   electionElements.majorityProbability.textContent = `${coalition.majority_probability}%`;
   electionElements.majorityRing.style.setProperty("--value", coalition.majority_probability);
-  electionElements.majoritySupport.textContent = `${coalition.seat_share}% projected seat share`;
+  electionElements.majoritySupport.textContent = `${coalition.seat_share}% ${coalition.tolerated_by?.length ? "including outside support" : "projected seat share"}`;
   electionElements.pollCount.textContent = election.poll_count;
   electionElements.latestPoll.textContent = `Latest poll ${dateLabel(election.latest_poll)}`;
 }
@@ -160,21 +166,30 @@ function renderVoteChart() {
 }
 
 function renderCoalitions() {
-  const rows = selectedModel().coalitions.slice(0, 5);
-  electionElements.coalitionList.innerHTML = rows.map((coalition, index) => (
+  // The collector ranks all paths before rounding formation probabilities.
+  const list = electionElements.coalitionList;
+  const expanded = list.querySelector("details")?.open;
+  const rows = selectedModel().coalitions.map((coalition, index) => (
     `<article class="coalition-row ${index === 0 ? "is-leading" : ""}">
-      <div class="coalition-rank">0${index + 1}</div>
+      <div class="coalition-rank">${String(index + 1).padStart(2, "0")}</div>
       <div class="coalition-detail">
         <div class="coalition-name-row">
           <h3>${electionEscape(coalition.name)}</h3>
           <strong>${coalition.formation_probability}%</strong>
         </div>
-        <div class="coalition-dots">${coalition.parties.map(partyLabel).join("")}</div>
+        <div class="coalition-dots">${governmentLabels(coalition)}</div>
         <div class="coalition-track"><span style="width:${coalition.formation_probability}%"></span></div>
-        <div class="coalition-foot"><span>${coalition.seat_share}% seats</span><span>${coalition.majority_probability}% majority chance</span><span>${coalition.formation_prior}% prior</span></div>
+        <div class="coalition-foot"><span>${coalition.seat_share}% ${coalition.tolerated_by?.length ? "combined seats" : "seats"}</span><span>${coalition.majority_probability}% ${coalition.tolerated_by?.length ? "viable" : "majority chance"}</span><span>${coalition.formation_prior}% prior</span></div>
       </div>
     </article>`
-  )).join("");
+  ));
+  const remaining = rows.slice(5);
+  const accordion = remaining.length ? `
+    <details class="other-paths"${expanded ? " open" : ""}>
+      <summary>${remaining.length} more government ${remaining.length === 1 ? "path" : "paths"}</summary>
+      ${remaining.join("")}
+    </details>` : "";
+  list.innerHTML = rows.slice(0, 5).join("") + accordion;
 }
 
 function renderCandidates() {
@@ -185,7 +200,7 @@ function renderCandidates() {
     const sourceUrl = safeElectionUrl(candidate.source_url);
     const evidence = sourceUrl
       ? `<a href="${sourceUrl}" target="_blank" rel="noopener noreferrer" title="${electionEscape(candidate.source_title || "Candidate evidence")}">Brave-checked source ↗</a>`
-      : `<span>Curated fallback</span>`;
+      : `<span>${candidate.source_status === "unnamed" ? "No candidate assigned" : "Curated fallback"}</span>`;
     return `<article class="candidate-row" data-party="${electionEscape(candidate.party)}">
       <div class="candidate-rank">${index + 1}</div>
       <div class="candidate-avatar">${electionEscape(initials(candidate.name))}</div>
@@ -274,7 +289,7 @@ function bindElectionEvents() {
 
 async function initializeElectionLab() {
   try {
-    const response = await fetch("data/election_models.json");
+    const response = await fetch("data/election_models.json", { cache: "no-cache" });
     if (!response.ok) throw new Error("Election model data could not be loaded");
     electionState.payload = await response.json();
     if (!electionState.payload.elections[electionState.selected]) {

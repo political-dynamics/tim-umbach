@@ -14,6 +14,46 @@ import election_candidates  # noqa: E402
 import collect_election_models  # noqa: E402
 
 
+class MinorityGovernmentTests(unittest.TestCase):
+    def test_support_requires_seats_and_strict_combined_majority(self):
+        viable = collect_election_models.minority_viable
+        self.assertTrue(viable({"AfD": .42, "FDP": .09}, ["FDP"]))
+        self.assertTrue(viable({"AfD": .42, "BSW": .09}, ["BSW"]))
+        self.assertFalse(viable({"AfD": .42, "BSW": .08}, ["BSW"]))
+        self.assertFalse(viable({"AfD": .51, "BSW": .09}, ["BSW"]))
+        self.assertFalse(viable({"CDU": .55}, ["CDU"]))
+        self.assertFalse(viable({"AfD": .42, "CDU": .14}, ["BSW", "CDU"]))
+        self.assertTrue(viable({"AfD": .35, "BSW": .08, "CDU": .10}, ["BSW", "CDU"]))
+
+    def test_only_cabinet_party_can_supply_government_head(self):
+        for slug, union in [("bundestag", "CDU/CSU"), ("hamburg", "CDU")]:
+            for link in ("logit", "probit"):
+                with self.subTest(slug=slug, link=link):
+                    target = dict(collect_election_models.TARGETS[slug], coalitions=[])
+                    votes = {"AfD": 25, union: 27, "BSW": 9, "FDP": 18, "SPD": 21}
+                    result = collect_election_models.simulate_model(
+                        votes, dict.fromkeys(votes, 0), target, link, seed=13, draws_count=100
+                    )
+                    rows = {tuple(row["tolerated_by"]): row for row in result["coalitions"]}
+                    self.assertEqual(set(rows), {
+                        ("BSW",), (union,), ("FDP",), ("BSW", union),
+                        ("BSW", "FDP"), (union, "FDP"), ("BSW", union, "FDP"),
+                    })
+                    self.assertEqual(rows[("FDP",)]["formation_probability"], 0)
+                    self.assertGreater(rows[("BSW", "FDP")]["formation_probability"], 0)
+                    self.assertGreater(rows[(union, "FDP")]["formation_probability"], 0)
+                    self.assertGreater(rows[("BSW", union, "FDP")]["formation_probability"], 0)
+                    self.assertEqual(rows[("BSW",)]["formation_probability"], 0)
+                    self.assertGreater(rows[(union,)]["formation_probability"], 0)
+                    self.assertGreater(rows[("BSW", union)]["formation_probability"], 0)
+                    self.assertTrue(all(row["parties"] == ["AfD"] for row in rows.values()))
+                    self.assertEqual([row["party"] for row in result["candidates"]], ["AfD"])
+                    self.assertAlmostEqual(
+                        result["candidates"][0]["probability"],
+                        sum(row["formation_probability"] for row in rows.values()), delta=0.85,
+                    )
+
+
 class ElectionModelSnapshotTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

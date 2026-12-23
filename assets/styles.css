@@ -473,6 +473,7 @@ details p { color: var(--ink); font-size: .84rem; line-height: 1.65; }
 .forecast-stat-card > span { color: var(--ink); font-size: .65rem; }
 .coalition-party-dots, .coalition-dots { display: flex; flex-wrap: wrap; gap: 5px; }
 .coalition-summary-card .coalition-party-dots { margin-bottom: 15px; }
+.toleration { font-size: .62rem; font-weight: 700; }
 .coalition-party { color: var(--ink); font-size: .62rem; }
 .coalition-party::before, .party-pill[data-party]::before { content: ""; display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .4em; background: var(--party); }
 .summary-ring { --value: 0; display: grid; place-items: center; width: 92px; height: 92px; margin: auto 0 13px; border-radius: 50%; background: conic-gradient(var(--blue) calc(var(--value) * 1%), var(--mist) 0); }
@@ -508,6 +509,10 @@ details p { color: var(--ink); font-size: .84rem; line-height: 1.65; }
 
 .coalition-panel { background: var(--mist); }
 .coalition-list { display: grid; margin-top: 19px; }
+.other-paths { padding: 0; }
+.other-paths summary { padding: 14px; border-radius: 8px; background: var(--paper); color: var(--blue); font-size: .82rem; }
+.other-paths summary:hover { text-decoration: underline; }
+.other-paths summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .coalition-row { display: grid; grid-template-columns: 30px 1fr; gap: 11px; padding: 15px 0; border-top: 1px solid var(--mist); }
 .coalition-row.is-leading { padding: 17px 13px; border: 0; border-radius: 11px; background: var(--paper); }
 .coalition-rank { padding-top: 3px; color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .55rem; }
@@ -517,7 +522,7 @@ details p { color: var(--ink); font-size: .84rem; line-height: 1.65; }
 .coalition-dots { margin: 7px 0 10px; }
 .coalition-track { height: 4px; overflow: hidden; border-radius: 4px; background: var(--mist); }
 .coalition-track span { display: block; height: 100%; border-radius: inherit; background: var(--blue); }
-.coalition-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; color: var(--ink); font-size: .49rem; }
+.coalition-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 7px; color: var(--ink); font-size: .49rem; }
 .formation-note { margin: 15px 0 0; color: var(--ink); font-size: .58rem; line-height: 1.5; }
 
 .signal-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 16px; margin-top: 16px; }
@@ -715,7 +720,6 @@ details p { color: var(--ink); font-size: .84rem; line-height: 1.65; }
   .vote-panel .chart-note { margin-top: 10px; text-align: left; }
   .vote-chart { min-height: 280px; overflow-x: auto; }
   .vote-chart svg { min-width: 650px; }
-  .coalition-foot span:last-child { display: none; }
   .candidate-card { grid-template-columns: 1fr; gap: 20px; }
   .candidate-row { grid-template-columns: 18px 38px 1fr 78px; }
   .economy-values { gap: 5px; }
