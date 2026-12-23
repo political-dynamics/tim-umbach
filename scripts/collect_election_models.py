@@ -448,14 +448,19 @@ def economic_adjustment(
     return {party: value * scale for party, value in result.items()}
 
 
-def seat_share(draw: dict[str, float], threshold_exempt: list[str]) -> dict[str, float]:
+def allocate_seats(votes: dict[str, float], total: int, exempt: list[str]) -> dict[str, int]:
+    """Apply the threshold first, then allocate all seats by largest remainder."""
     eligible = {
-        party: value
-        for party, value in draw.items()
-        if party != "Sonstige" and (value >= 5.0 or party in threshold_exempt)
+        party: value for party, value in votes.items()
+        if party != "Sonstige" and value > 0 and (value >= 5 or party in exempt)
     }
-    total = sum(eligible.values()) or 1.0
-    return {party: value / total for party, value in eligible.items()}
+    total_votes = sum(eligible.values())
+    quotas = {party: total * vote / total_votes for party, vote in eligible.items()}
+    seats = {party: int(quota) for party, quota in quotas.items()}
+    order = sorted(quotas, key=lambda party: quotas[party] - seats[party], reverse=True)
+    for party in order[:total - sum(seats.values())]:
+        seats[party] += 1
+    return seats
 
 
 def minority_paths(union: str) -> list[dict[str, Any]]:
@@ -477,12 +482,12 @@ def minority_paths(union: str) -> list[dict[str, Any]]:
     ]
 
 
-def minority_viable(seats: dict[str, float], supporters: list[str]) -> bool:
+def minority_viable(seats: dict[str, int], supporters: list[str], total: int) -> bool:
     cabinet = seats.get("AfD", 0)
     return (
-        0 < cabinet <= 0.5
+        0 < cabinet <= total / 2
         and all(seats.get(party, 0) > 0 for party in supporters)
-        and cabinet + sum(seats[party] for party in supporters) > 0.5
+        and cabinet + sum(seats[party] for party in supporters) > total / 2
     )
 
 
@@ -498,7 +503,8 @@ def simulate_model(
     parties = sorted(means, key=lambda party: PARTY_ORDER.index(party) if party in PARTY_ORDER else 99)
     threshold_exempt = target.get("threshold_exempt", [])
     draws: list[dict[str, float]] = []
-    seat_draws: list[dict[str, float]] = []
+    total = target["seats"]
+    seat_draws: list[dict[str, int]] = []
     for _ in range(draws_count):
         sampled: dict[str, float] = {}
         common_shock = rng.gauss(0, 0.45)
@@ -514,15 +520,11 @@ def simulate_model(
         scale = 100 / sum(sampled.values())
         sampled = {party: value * scale for party, value in sampled.items()}
         draws.append(sampled)
-        seat_draws.append(seat_share(sampled, threshold_exempt))
+        seat_draws.append(allocate_seats(sampled, total, threshold_exempt))
 
     party_rows = []
-    mean_seat_share: dict[str, float] = {}
     for party in parties:
         values = sorted(draw[party] for draw in draws)
-        seats = [seat.get(party, 0) for seat in seat_draws]
-        avg_seat = statistics.fmean(seats)
-        mean_seat_share[party] = avg_seat
         party_rows.append(
             {
                 "party": party,
@@ -530,10 +532,12 @@ def simulate_model(
                 "vote": round(statistics.fmean(values), 1),
                 "low": round(values[int(draws_count * 0.1)], 1),
                 "high": round(values[int(draws_count * 0.9)], 1),
-                "seats": round(avg_seat * target["seats"]),
                 "threshold_probability": round(sum(value >= 5 for value in values) / draws_count * 100),
             }
         )
+    projected = allocate_seats({row["party"]: row["vote"] for row in party_rows}, total, threshold_exempt)
+    for row in party_rows:
+        row["seats"] = projected.get(row["party"], 0)
     party_rows.sort(key=lambda item: item["vote"], reverse=True)
 
     coalition_rows = []
@@ -542,12 +546,18 @@ def simulate_model(
     for coalition in target["coalitions"] + minority_paths(union):
         supporters = coalition.get("tolerated_by", [])
         bloc = coalition["parties"] + supporters
-        support = [sum(seat.get(party, 0) for party in bloc) for seat in seat_draws]
-        average_support = statistics.fmean(support)
-        if supporters:
-            viable = sum(minority_viable(seat, supporters) for seat in seat_draws)
+        missing = [party for party in bloc if not projected.get(party)]
+        projected_support = sum(projected.get(party, 0) for party in bloc)
+        if missing:
+            viable = 0
+        elif supporters:
+            viable = sum(minority_viable(seat, supporters, total) for seat in seat_draws)
         else:
-            viable = sum(value > 0.5 for value in support)
+            viable = sum(
+                all(seat.get(party, 0) for party in bloc)
+                and sum(seat[party] for party in bloc) > total / 2
+                for seat in seat_draws
+            )
         majority_probability = viable / draws_count
         formation_weight = majority_probability * coalition["prior"] * (0.90 ** max(0, len(coalition["parties"]) - 2))
         raw_formation.append(formation_weight)
@@ -557,7 +567,8 @@ def simulate_model(
                 "parties": coalition["parties"],
                 "tolerated_by": supporters,
                 "majority_probability": round(majority_probability * 100),
-                "seat_share": round(average_support * 100, 1),
+                "seat_share": round(projected_support / total * 100, 1),
+                "missing_parties": missing,
                 "formation_prior": round(coalition["prior"] * 100, 1),
             }
         )
@@ -575,7 +586,7 @@ def simulate_model(
         eligible = [party for party in coalition["parties"] if party in candidates]
         if not eligible:
             continue
-        lead_party = max(eligible, key=lambda party: mean_seat_share.get(party, 0))
+        lead_party = max(eligible, key=lambda party: projected.get(party, 0))
         candidate = candidates[lead_party]
         candidate_probabilities[candidate] += coalition["formation_probability"]
         candidate_parties[candidate] = lead_party
@@ -704,7 +715,7 @@ def build_snapshot(
         "meta": {
             "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
             "dawum_updated_at": database_update,
-            "method_version": "1.1",
+            "method_version": "1.2",
             "license": payload["Database"]["License"],
             "economy": CURRENT_ECONOMY,
             "candidate_search": {

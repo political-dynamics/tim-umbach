@@ -14,16 +14,53 @@ import election_candidates  # noqa: E402
 import collect_election_models  # noqa: E402
 
 
+class SeatProjectionTests(unittest.TestCase):
+    def test_threshold_exemption_and_remainders(self):
+        seats = collect_election_models.allocate_seats(
+            {"CDU": 42, "SPD": 35, "FDP": 4.9, "BSW": 5, "SSW": 3, "Sonstige": 10.1},
+            69, ["SSW"],
+        )
+        self.assertEqual(seats, {"CDU": 34, "SPD": 28, "BSW": 4, "SSW": 3})
+
+    def test_subthreshold_parties_cannot_enable_governments(self):
+        target = dict(collect_election_models.TARGETS["bundestag"], coalitions=[
+            {"name": "With FDP", "parties": ["CDU/CSU", "SPD", "FDP"], "prior": .5},
+            {"name": "Without FDP", "parties": ["CDU/CSU", "SPD"], "prior": .5},
+        ])
+        for link in ("logit", "probit"):
+            with self.subTest(link=link):
+                model = collect_election_models.simulate_model(
+                    {"CDU/CSU": 30, "SPD": 26, "AfD": 36, "BSW": 4, "FDP": 4},
+                    {"BSW": 1.3, "FDP": 1.3}, target, link, seed=7, draws_count=500,
+                )
+                parties = {row["party"]: row for row in model["parties"]}
+                self.assertEqual(sum(row["seats"] for row in parties.values()), 630)
+                for party in ("FDP", "BSW"):
+                    self.assertGreater(parties[party]["threshold_probability"], 0)
+                    self.assertLess(parties[party]["vote"], 5)
+                    self.assertEqual(parties[party]["seats"], 0)
+                for row in model["coalitions"]:
+                    bloc = row["parties"] + row["tolerated_by"]
+                    seats = sum(parties[party]["seats"] for party in bloc)
+                    self.assertEqual(row["seat_share"], round(seats / 630 * 100, 1))
+                    if set(bloc) & {"FDP", "BSW"}:
+                        self.assertTrue(row["missing_parties"])
+                        self.assertEqual(row["formation_probability"], 0)
+                        self.assertEqual(row["majority_probability"], 0)
+                    else:
+                        self.assertGreater(row["formation_probability"], 0)
+
+
 class MinorityGovernmentTests(unittest.TestCase):
     def test_support_requires_seats_and_strict_combined_majority(self):
         viable = collect_election_models.minority_viable
-        self.assertTrue(viable({"AfD": .42, "FDP": .09}, ["FDP"]))
-        self.assertTrue(viable({"AfD": .42, "BSW": .09}, ["BSW"]))
-        self.assertFalse(viable({"AfD": .42, "BSW": .08}, ["BSW"]))
-        self.assertFalse(viable({"AfD": .51, "BSW": .09}, ["BSW"]))
-        self.assertFalse(viable({"CDU": .55}, ["CDU"]))
-        self.assertFalse(viable({"AfD": .42, "CDU": .14}, ["BSW", "CDU"]))
-        self.assertTrue(viable({"AfD": .35, "BSW": .08, "CDU": .10}, ["BSW", "CDU"]))
+        self.assertTrue(viable({"AfD": 42, "FDP": 9}, ["FDP"], 100))
+        self.assertTrue(viable({"AfD": 42, "BSW": 9}, ["BSW"], 100))
+        self.assertFalse(viable({"AfD": 42, "BSW": 8}, ["BSW"], 100))
+        self.assertFalse(viable({"AfD": 51, "BSW": 9}, ["BSW"], 100))
+        self.assertFalse(viable({"CDU": 55}, ["CDU"], 100))
+        self.assertFalse(viable({"AfD": 42, "CDU": 14}, ["BSW", "CDU"], 100))
+        self.assertTrue(viable({"AfD": 35, "BSW": 8, "CDU": 10}, ["BSW", "CDU"], 100))
 
     def test_only_cabinet_party_can_supply_government_head(self):
         for slug, union in [("bundestag", "CDU/CSU"), ("hamburg", "CDU")]:

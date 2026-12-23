@@ -124,14 +124,15 @@ function renderSummary() {
 
 function renderSeatRibbon() {
   const election = selectedElection();
-  const parties = selectedModel().parties.filter((party) => party.seats > 0 && party.party !== "Sonstige");
+  const named = selectedModel().parties.filter((party) => party.party !== "Sonstige");
+  const parties = named.filter((party) => party.seats > 0);
   const totalSeats = parties.reduce((total, party) => total + party.seats, 0) || election.seat_count;
   electionElements.seatTotal.textContent = `${election.seat_count} nominal seats`;
   electionElements.seatRibbon.innerHTML = parties.map((party) => {
     const width = party.seats / totalSeats * 100;
     return `<span data-party="${electionEscape(party.party)}" style="width:${width}%" title="${electionEscape(party.party)}: ${party.seats} modeled seats"><i>${width >= 8 ? electionEscape(party.party) : ""}</i></span>`;
   }).join("");
-  electionElements.seatCounts.textContent = parties.map((party) => `${party.party} ${party.seats}`).join(" · ");
+  electionElements.seatCounts.textContent = named.map((party) => `${party.party} ${party.seats}`).join(" · ");
 }
 
 function renderVoteChart() {
@@ -179,7 +180,9 @@ function renderCoalitions() {
         </div>
         <div class="coalition-dots">${governmentLabels(coalition)}</div>
         <div class="coalition-track"><span style="width:${coalition.formation_probability}%"></span></div>
-        <div class="coalition-foot"><span>${coalition.seat_share}% ${coalition.tolerated_by?.length ? "combined seats" : "seats"}</span><span>${coalition.majority_probability}% ${coalition.tolerated_by?.length ? "viable" : "majority chance"}</span><span>${coalition.formation_prior}% prior</span></div>
+        <div class="coalition-foot">${coalition.missing_parties?.length
+          ? `<span>No projected seats for ${electionEscape(coalition.missing_parties.join(", "))}</span>`
+          : `<span>${coalition.seat_share}% ${coalition.tolerated_by?.length ? "combined seats" : "seats"}</span><span>${coalition.majority_probability}% ${coalition.tolerated_by?.length ? "viable" : "majority chance"}</span><span>${coalition.formation_prior}% prior</span>`}</div>
       </div>
     </article>`
   ));

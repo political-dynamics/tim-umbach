@@ -8,8 +8,8 @@
     <meta name="theme-color" content="#fafbf9">
     <title>Election Lab · Tim Umbach</title>
     <link rel="icon" href="assets/density-ridges-icon.svg" type="image/svg+xml" sizes="any">
-    <link rel="stylesheet" href="assets/styles.css?v=20261223-paths">
-    <script src="assets/election-models.js?v=20261223-paths" defer></script>
+    <link rel="stylesheet" href="assets/styles.css?v=20261223-seats">
+    <script src="assets/election-models.js?v=20261223-seats" defer></script>
   </head>
   <body class="election-page">
     <a class="skip-link" href="#forecast">Skip to the forecast</a>
@@ -118,7 +118,7 @@
           <div id="vote-chart" class="vote-chart" role="img" aria-label="Projected party vote shares and uncertainty intervals">
             <div class="loading-block"></div>
           </div>
-          <div class="threshold-note"><i></i> The 5% threshold is modeled; direct mandates and overhang/leveling details are not.</div>
+          <div class="threshold-note"><i></i> Parties below 5% of the displayed vote receive zero seats, except SSW in Schleswig-Holstein. Seats are distributed by largest remainder.</div>
         </article>
 
         <article class="election-panel coalition-panel">
@@ -131,7 +131,7 @@
           <div id="coalition-list" class="coalition-list">
             <div class="loading-block"></div>
           </div>
-          <p class="formation-note">Ranked by formation probability. Outside supporters count toward a majority and stay out of the cabinet.</p>
+          <p class="formation-note">Ranked by formation probability. Every cabinet party and outside supporter needs projected seats. Majority chances count only simulations where all of them win seats.</p>
         </article>
       </section>
 
