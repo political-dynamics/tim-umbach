@@ -274,3 +274,15 @@ current eligible apartment IDs, checks unchanged size/capacity for index pairs,
 deduplicates unit-month captures and gives buildings equal total weight. Raw
 prices exclude separate fees. Capture month is not stay month. Historical prices
 and tested year effects are descriptive only and never enter the current model.
+
+## AI Workbench downloads
+
+The Work page links to `ai-workbench.html`. Its scripts and guides are static copies from the sibling `ai-workbench` repository so the downloads work independently of GitHub repository visibility. Refresh a reviewed release from this site’s root in Bash.
+
+```bash
+cp ../ai-workbench/{install-ai-workbench.sh,test-ai-workbench.sh,uninstall-ai-workbench.sh,QUICKSTART.md,README.md} downloads/ai-workbench/
+(cd downloads/ai-workbench && sha256sum *.sh > SHA256SUMS.txt)
+python3 -m unittest discover -s tests -p test_workbench.py
+```
+
+Review the script diff and the guide together before publishing. The checksum list detects download errors. It does not authenticate the publisher.

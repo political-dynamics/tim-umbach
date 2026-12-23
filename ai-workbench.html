@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Download AI Workbench for Linux. Install OpenCode in rootless Podman, choose a local model and follow the illustrated setup tutorial.">
+    <link rel="canonical" href="https://tim-umbach.de/ai-workbench.html">
+    <meta name="theme-color" content="#131524">
+    <title>AI Workbench · Tim Umbach</title>
+    <link rel="icon" href="assets/density-ridges-icon.svg" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="assets/styles.css?v=20261223-workbench">
+    <link rel="stylesheet" href="assets/workbench.css?v=2">
+    <script src="assets/workbench.js?v=2" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Tim Umbach home">
+        <span class="brand-copy"><strong>Tim Umbach</strong><small>Data Scientist</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="./">About</a>
+        <details class="nav-work-menu current">
+          <summary><span class="nav-work-label">Work</span><span class="nav-work-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="nav-work-menu-panel">
+            <a href="./#work">All work</a>
+            <a href="job-radar.html">Job Radar</a>
+            <a href="election-lab.html">Election Lab</a>
+            <a href="amrum.html">Amrum Price Lab</a>
+            <a href="ai-workbench.html" aria-current="page">AI Workbench</a>
+          </div>
+        </details>
+        <a class="tutorial-link" href="#tutorial">Tutorial</a>
+        <a href="cv.html">CV</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="night" aria-labelledby="title">
+        <div class="section-shell intro">
+          <div>
+            <p class="label">Linux · Music &amp; research</p>
+            <h1 id="title">AI <em>Workbench</em></h1>
+            <p class="lead">I built this for my brother Till. It puts a coding assistant, a music studio and a research desk in one Linux terminal.</p>
+            <p>Run a model locally without an account, or connect a cloud service. You choose which folder the assistant can see.</p>
+            <div class="actions">
+              <a class="download" href="downloads/ai-workbench/install-ai-workbench.sh" download>Download installer <span aria-hidden="true">↓</span></a>
+              <a href="#install">Installation guide ↓</a>
+            </div>
+            <p class="dedication">From Tim Tom, for Till Jonas</p>
+          </div>
+          <div class="terminal" role="group" aria-label="Interactive preview of three Workbench windows">
+            <div class="bar"><span aria-hidden="true">● ● ●</span> ai-workbench <small>PREVIEW</small></div>
+            <div class="windows" hidden>
+              <button aria-controls="agent" aria-pressed="true">1 Agent</button>
+              <button aria-controls="music" aria-pressed="false">2 Music</button>
+              <button aria-controls="research" aria-pressed="false">3 Research</button>
+            </div>
+            <div class="screen" id="agent">
+              <pre aria-hidden="true"><span>     /\_/\     ♪</span>
+<b>    ( o.o )  ♫</b>
+<i>    / &gt;o&lt; \  /)</i>
+   (_/   \_)/</pre>
+              <strong>Welcome back, Till</strong>
+              <small>~/AI-Workbench/private/Music</small>
+            </div>
+            <div class="screen" id="music" hidden>
+              <p>~/Music <i>❯ umbach --midi</i></p>
+              <p class="notes">D F A G │ C G F D</p>
+              <strong>Saved umbach.mid</strong>
+              <a href="#tutorial">Start the tutorial ↓</a>
+            </div>
+            <div class="screen" id="research" hidden>
+              <p>~/Research <i>❯ python</i></p>
+              <p>Original<br><b>0 2 7 3 9 1 8 4 10 5 11 6</b></p>
+              <p>Inversion<br><i>0 10 5 9 3 11 4 8 2 7 1 6</i></p>
+              <a href="#navigation">Window shortcuts ↓</a>
+            </div>
+            <div class="status"><strong>● PRIVATE</strong><span>Ctrl+B · 1 / 2 / 3</span></div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="sections" aria-label="On this page">
+        <div class="section-shell">
+          <a href="#install">Install</a><a href="#tutorial">Tutorial</a><a href="#modes">Choose AI</a><a href="#help">Help</a><a href="#files">Downloads</a>
+        </div>
+      </nav>
+      <div class="section-shell guide">
+        <section id="install">
+          <header><span class="label">01 / Setup</span><h2>Install on Linux</h2></header>
+          <div>
+            <p>Start in a Linux terminal with a normal user account, an internet connection and several GB of free space. The first build downloads OpenCode, Python, Chromium, TeX and audio tools. Allow extra space for a local model.</p>
+            <h3>1. Review the installer</h3>
+            <p>Save the <a href="downloads/ai-workbench/install-ai-workbench.sh" download>installer</a> in your Downloads folder. If your browser saved it elsewhere, change the first line. Press <kbd>q</kbd> to close the viewer.</p>
+            <pre><code>cd ~/Downloads
+less install-ai-workbench.sh</code></pre>
+            <h3>2. Build the workbench</h3>
+            <pre><code>sh install-ai-workbench.sh</code></pre>
+            <p>Run it without <code>sudo</code>. If Podman, Python or Bash is missing, the script asks before using your system package manager. Approve only if you want to install those packages. Keep the terminal open through the image build and self-tests.</p>
+            <h3>3. Open the menu</h3>
+            <p>When you see <code>Installed</code>, launch the menu. Use this same command to return after closing a session.</p>
+            <pre><code>~/.local/bin/ai-workbench</code></pre>
+            <p>When you see “Welcome back, Till”, follow the <a href="#tutorial">screenshot tutorial</a> below to set up a local model. For an existing account, go to <a href="#modes">Choose your AI</a>.</p>
+          </div>
+        </section>
+
+        <section id="tutorial" aria-labelledby="tutorial-title">
+          <header>
+            <span class="label">02 / Tutorial</span>
+            <h2 id="tutorial-title">Your first session</h2>
+            <p>Start with a small local model. You’ll need internet for the download. No account is required.</p>
+            <p><a href="#install">Install first ↑</a> · <a href="#modes">Cloud setup ↓</a></p>
+          </header>
+          <div class="walkthrough">
+            <p>Run <code>~/.local/bin/ai-workbench</code>. At each prompt, type the number and press <kbd>Enter</kbd>. Pressing <kbd>Enter</kbd> alone accepts the number in brackets.</p>
+            <nav class="step-index" aria-label="Tutorial steps">
+              <a href="#launch">1. Start</a>
+              <a href="#models">2. Models</a>
+              <a href="#download">3. Size</a>
+              <a href="#processor">4. CPU</a>
+              <a href="#workspace">5. Folder</a>
+              <a href="#access">6. Access</a>
+            </nav>
+            <article id="launch">
+              <h3>1. Choose Local AI</h3>
+              <p>Press <kbd>1</kbd> for <strong>Local AI</strong>. The assistant will run offline once the model is on your computer.</p>
+              <a href="assets/workbench/launch.png"><img src="assets/workbench/launch.png" width="1053" height="546" alt="The welcome menu lists Local AI first, followed by three API options and a subscription option."></a>
+            </article>
+            <article id="models">
+              <h3>2. Open the model list</h3>
+              <p>Select <strong>Choose a model to download</strong>. On a fresh install this is <kbd>2</kbd>. If models are already installed, their names appear above this option and the number changes.</p>
+              <a href="assets/workbench/models.png"><img src="assets/workbench/models.png" width="1053" height="258" alt="Local AI menu with a resource check and an option to choose a model manually."></a>
+              <p>Prefer a suggestion? Pick <kbd>1</kbd> to check memory and storage. If you accept a CPU suggestion and confirm the download, continue at <a href="#workspace">step 5</a>.</p>
+            </article>
+            <article id="download">
+              <h3>3. Pick the small model</h3>
+              <p>Choose <kbd>1</kbd> for <strong>Qwen3 1.7B</strong>. It’s the smallest preset and a good starting point for checking the setup. You can try another model later without reinstalling.</p>
+              <a href="assets/workbench/download.png"><img src="assets/workbench/download.png" width="1053" height="402" alt="The download menu starts with Qwen3 1.7B and lists 4B, 8B, 14B and a custom model ID."></a>
+            </article>
+            <article id="processor">
+              <h3>4. Use the CPU and confirm the download</h3>
+              <p>Press <kbd>1</kbd> for <strong>CPU</strong>. At the next prompt, type <kbd>y</kbd> and press <kbd>Enter</kbd>. Wait for the workspace menu. No project folder is shared during the download.</p>
+              <a href="assets/workbench/processor.png"><img src="assets/workbench/processor.png" width="1053" height="258" alt="Run on menu with CPU selected by default and an optional NVIDIA GPU check."></a>
+            </article>
+            <article id="workspace">
+              <h3>5. Choose one workspace</h3>
+              <p>Press <kbd>1</kbd> for <strong>Music</strong>. Workbench creates <code>~/AI-Workbench/private/Music</code> if needed. Inside the container, that folder is called <code>/workspace</code>.</p>
+              <a href="assets/workbench/workspace.png"><img src="assets/workbench/workspace.png" width="1179" height="402" alt="Workspace choices include Music, Research, Documents, an existing folder and the entire default workspace."></a>
+            </article>
+            <article id="access">
+              <h3>6. Set file access</h3>
+              <p>Press <kbd>Enter</kbd> for <strong>Read only</strong> on your first visit. Choose <kbd>2</kbd> only when you want to let the assistant create, change or delete files in that folder.</p>
+              <a href="assets/workbench/access.png"><img src="assets/workbench/access.png" width="1053" height="258" alt="Access to the private Music folder defaults to read only. Option 2 enables writing."></a>
+              <p>Look for the green <strong class="local">PRIVATE</strong> label and the Agent window. To change permissions later, exit and reopen the same folder.</p>
+            </article>
+            <div class="step-controls" hidden>
+              <button type="button" class="previous">← Back</button>
+              <span role="status" aria-live="polite"></span>
+              <button type="button" class="next">Next →</button>
+            </div>
+            <dialog class="zoom" aria-label="Enlarged launcher screenshot">
+              <form method="dialog"><button autofocus>Close ×</button></form>
+              <div tabindex="0" aria-label="Scroll to see the full menu"></div>
+            </dialog>
+            <p class="caption">Select a screenshot to enlarge it. These menus were captured from the launcher with a simulated Podman setup and an example home directory.</p>
+            <h3 id="navigation">Switch windows and leave safely</h3>
+            <p>Press <kbd>Ctrl</kbd> + <kbd>B</kbd>, release both keys, then press <kbd>1</kbd> for Agent, <kbd>2</kbd> for Music or <kbd>3</kbd> for Research. All three windows share your chosen folder.</p>
+            <p>Save your files in <code>/workspace</code> before pressing <kbd>Ctrl</kbd> + <kbd>B</kbd>, then <kbd>d</kbd>. This stops running processes. To return, run the launcher again and choose the same model and folder.</p>
+          </div>
+        </section>
+
+        <section id="modes">
+          <header><span class="label">03 / Connections</span><h2>Choose your AI</h2></header>
+          <div>
+            <p>Every session starts with one project folder. Read-only access protects files from edits. It still lets the assistant read their contents. Keep credentials and unrelated documents outside the folder.</p>
+            <details open>
+              <summary class="local">Local AI · Private</summary>
+              <p>No account or API key needed. The resource check estimates a fit using available memory, CPU capacity, storage and reported NVIDIA memory. You can also pick an installed model or download a smaller one.</p>
+              <p>Downloading a model uses the internet. During the session, OpenCode talks only to the local Ollama service. Your Music folder is <code>~/AI-Workbench/private/Music</code>.</p>
+            </details>
+            <details>
+              <summary class="cloud">OpenCode Go, OpenRouter or a custom API</summary>
+              <p>For <a href="https://opencode.ai/console/go">OpenCode Go</a>, sign in, choose a plan and <a href="https://opencode.ai/docs/console/harnesses">create a personal API key</a>. For <a href="https://openrouter.ai/settings/keys">OpenRouter</a>, create a key and start with the <a href="https://openrouter.ai/openrouter/free">free router</a> if you want to avoid paid models.</p>
+              <p>Pick the provider and model. A custom provider needs an HTTPS base URL for OpenAI-compatible Chat Completions and an exact model ID. Confirm the folder, type <code>CLOUD</code>, then paste the key at the hidden prompt. The host relay holds the key for this session.</p>
+              <p>The provider can receive file contents, history and tool output. Check usage limits and spending controls first. Cloud projects start in <code>~/AI-Workbench/cloud</code>.</p>
+            </details>
+            <details>
+              <summary class="cloud">Use an existing subscription · Online</summary>
+              <p>Choose <strong>Use a subscription</strong> to open <a href="https://developers.openai.com/codex/auth/">Codex</a>, <a href="https://code.claude.com/docs/en/cli-reference">Claude Code</a> or <a href="https://antigravity.google/docs/cli/reference/">Google Antigravity</a> directly. Check that your plan includes the client.</p>
+              <p>Choose a trusted folder. Typing <code>ONLINE</code> grants direct network access and authorises the client download. Follow its sign-in link. Login data persists separately for each client and folder. The client and its tools can access saved credentials. Workbench’s relay and OpenCode permission rules do not apply.</p>
+            </details>
+          </div>
+        </section>
+
+        <section id="help">
+          <header><span class="label">04 / Reference</span><h2>Help &amp; upkeep</h2></header>
+          <div>
+            <details>
+              <summary>How do I leave and return?</summary>
+              <p>Save files in <code>/workspace</code>. Press <kbd>Ctrl</kbd> + <kbd>B</kbd>, release, then <kbd>d</kbd>. This stops running processes. Relaunch the menu and choose the same mode and folder for saved files and history.</p>
+            </details>
+            <details>
+              <summary>How do I check an installation?</summary>
+              <p>Download the <a href="downloads/ai-workbench/test-ai-workbench.sh" download>test script</a>, inspect it and run it from Downloads. It uses disposable files to test tools, offline networking, folder permissions and MIDI and PDF output. It does not test model responses.</p>
+              <pre><code>cd ~/Downloads
+bash test-ai-workbench.sh</code></pre>
+              <p>If Podman reports a rootless error, check <code>podman info</code> as your usual user and review the <a href="https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md">rootless setup guide</a>.</p>
+            </details>
+            <details>
+              <summary>Can I use an NVIDIA GPU?</summary>
+              <p>Install the Linux driver and <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html">NVIDIA Container Toolkit with CDI</a>. After downloading a model, check device visibility.</p>
+              <pre><code>~/.local/bin/ai-workbench resources
+~/.local/bin/ai-workbench gpu-check</code></pre>
+              <p>Choose NVIDIA in the local menu. After sending a prompt, run <code>~/.local/bin/ai-workbench status</code> in another terminal. Look for GPU use under PROCESSOR. CPU mode works without NVIDIA.</p>
+            </details>
+            <details>
+              <summary>How do I update or remove Workbench?</summary>
+              <p>Close active sessions. Download the latest installer and run it again to rebuild. For menu changes alone, use the faster launcher update.</p>
+              <pre><code>cd ~/Downloads
+sh install-ai-workbench.sh --update-launcher</code></pre>
+              <p>To remove Workbench, download and inspect the <a href="downloads/ai-workbench/uninstall-ai-workbench.sh" download>uninstaller</a>. Preview the list first. Standard removal keeps projects, saved logins, histories, models and Podman.</p>
+              <pre><code>cd ~/Downloads
+bash uninstall-ai-workbench.sh --dry-run</code></pre>
+              <p>To proceed, run <code>bash uninstall-ai-workbench.sh</code> and type <code>UNINSTALL</code>. See the manual for permanent volume removal.</p>
+            </details>
+          </div>
+        </section>
+        <section id="files">
+          <header><span class="label">05 / Downloads</span><h2>Files to keep</h2></header>
+          <div class="files">
+            <a href="downloads/ai-workbench/install-ai-workbench.sh" download>Linux installer <span>SH ↓</span></a>
+            <a href="downloads/ai-workbench/test-ai-workbench.sh" download>Post-install checks <span>SH ↓</span></a>
+            <a href="downloads/ai-workbench/uninstall-ai-workbench.sh" download>Uninstaller <span>SH ↓</span></a>
+            <a href="downloads/ai-workbench/QUICKSTART.md" download>Till’s quick start <span>MD ↓</span></a>
+            <a href="downloads/ai-workbench/README.md" download>Full manual <span>MD ↓</span></a>
+            <a href="downloads/ai-workbench/SHA256SUMS.txt" download>Script checksums <span>TXT ↓</span></a>
+            <p>With all three scripts and the checksum file in one folder, run <code>sha256sum -c SHA256SUMS.txt</code> there to check for download errors.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer section-shell">
+      <div><strong>Tim Umbach · Hamburg</strong></div>
+      <p><a href="./#work">All work</a> · <a href="contact.html">Contact</a> · <a href="impressum.html" lang="de">Impressum</a></p>
+    </footer>
+  </body>
+</html>

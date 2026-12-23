@@ -1,0 +1,3 @@
+17dde4ea0cfd2a40e69b5fe3cea7852ef2c0f99e3243279913f463d65b789449  install-ai-workbench.sh
+e4a4776521d044edfef0e1ce11eef20009003fcaa1739ffd3058ef0187295857  test-ai-workbench.sh
+1b6fe86b27e96cebb750d52a6d04ba4cda92c1338456d0dc63c2dbe8ab9c7785  uninstall-ai-workbench.sh

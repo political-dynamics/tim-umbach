@@ -350,7 +350,7 @@ details p { color: var(--ink); font-size: .84rem; line-height: 1.65; }
 .home-role-detail dt { color: var(--ink); font-size: .52rem; letter-spacing: .06em; text-transform: uppercase; }
 .home-role-detail dd { margin: 8px 0 0; font-size: .82rem; font-weight: 760; }
 .home-role-detail .arrow-link { width: fit-content; margin-top: auto; }
-.work-example-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 28px; margin-top: 24px; }
+.work-example-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; margin-top: 24px; }
 .work-example-card { display: flex; flex-direction: column; min-width: 0; padding-top: 16px; border-top: 1px solid var(--mist); }
 .work-example-card h3 { margin: 5px 0 14px; font-size: clamp(1.65rem, 3vw, 2.45rem); letter-spacing: -.045em; }
 .work-example-card > p:not(.overline) { max-width: 500px; margin: 0; color: var(--ink); font-size: .88rem; line-height: 1.7; }
