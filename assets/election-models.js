@@ -92,7 +92,7 @@ function populateElectionSelect() {
 }
 
 function partyLabel(party) {
-  return `<span class="coalition-party">${electionEscape(party)}</span>`;
+  return `<span class="coalition-party" data-party="${electionEscape(party)}">${electionEscape(party)}</span>`;
 }
 
 function renderSummary() {
@@ -103,6 +103,7 @@ function renderSummary() {
   electionElements.headTitle.textContent = election.head_title.toLowerCase();
   electionElements.leaderInitials.textContent = initials(leader.name);
   electionElements.leaderName.textContent = leader.name;
+  electionElements.leaderParty.dataset.party = leader.party;
   electionElements.leaderParty.textContent = leader.party;
   electionElements.leaderProbability.textContent = `${leader.probability}%`;
   electionElements.topCoalition.textContent = coalition.name;
@@ -122,7 +123,7 @@ function renderSeatRibbon() {
   electionElements.seatTotal.textContent = `${election.seat_count} nominal seats`;
   electionElements.seatRibbon.innerHTML = parties.map((party) => {
     const width = party.seats / totalSeats * 100;
-    return `<span style="width:${width}%" title="${electionEscape(party.party)}: ${party.seats} modeled seats"><i>${width >= 8 ? electionEscape(party.party) : ""}</i></span>`;
+    return `<span data-party="${electionEscape(party.party)}" style="width:${width}%" title="${electionEscape(party.party)}: ${party.seats} modeled seats"><i>${width >= 8 ? electionEscape(party.party) : ""}</i></span>`;
   }).join("");
   electionElements.seatCounts.textContent = parties.map((party) => `${party.party} ${party.seats}`).join(" · ");
 }
@@ -144,7 +145,7 @@ function renderVoteChart() {
   const threshold = `<line class="vote-threshold" x1="${x(5)}" x2="${x(5)}" y1="${padding.top - 12}" y2="${height - padding.bottom + 3}"></line>`;
   const rows = parties.map((party, index) => {
     const y = padding.top + index * rowHeight;
-    return `<g class="vote-row">
+    return `<g class="vote-row" data-party="${electionEscape(party.party)}">
       <text class="party-label" x="${padding.left - 15}" y="${y + 5}" text-anchor="end">${electionEscape(party.party)}</text>
       <line class="uncertainty-line" x1="${x(party.low)}" x2="${x(party.high)}" y1="${y}" y2="${y}"></line>
       <circle class="vote-mean" cx="${x(party.vote)}" cy="${y}" r="7"></circle>
@@ -185,7 +186,7 @@ function renderCandidates() {
     const evidence = sourceUrl
       ? `<a href="${sourceUrl}" target="_blank" rel="noopener noreferrer" title="${electionEscape(candidate.source_title || "Candidate evidence")}">Brave-checked source ↗</a>`
       : `<span>Curated fallback</span>`;
-    return `<article class="candidate-row">
+    return `<article class="candidate-row" data-party="${electionEscape(candidate.party)}">
       <div class="candidate-rank">${index + 1}</div>
       <div class="candidate-avatar">${electionEscape(initials(candidate.name))}</div>
       <div><h3>${electionEscape(candidate.name)}</h3><p>${electionEscape(candidate.party)}</p><div class="candidate-evidence">${evidence}</div></div>

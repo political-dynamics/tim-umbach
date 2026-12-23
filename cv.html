@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#fafbf9">
     <title>CV · Tim Umbach</title>
     <link rel="icon" href="assets/density-ridges-icon.svg" type="image/svg+xml" sizes="any">
-    <link rel="stylesheet" href="assets/styles.css?v=20261212-ridges">
+    <link rel="stylesheet" href="assets/styles.css?v=20261223">
   </head>
   <body class="cv-page">
     <a class="skip-link" href="#cv">Skip to CV</a>
@@ -52,17 +52,108 @@
         <div class="cv-document-heading">
           <div>
             <p class="section-number">Full CV</p>
-            <h2 id="cv-document-title">Read it here.</h2>
+            <h2 id="cv-document-title">Tim Umbach</h2>
           </div>
-          <p>English · 2 pages · Experience, education, methods, and tools</p>
+          <p>Data Scientist · Hamburg, Germany</p>
         </div>
-        <object class="cv-pdf" data="assets/tim-umbach-cv-en.pdf?v=20261213" type="application/pdf" aria-label="Tim Umbach's English curriculum vitae">
-          <div class="cv-pdf-fallback">
-            <h3>Your browser cannot display the embedded PDF.</h3>
-            <p>You can still open or download the CV directly.</p>
-            <a class="button-link dark-button" href="assets/tim-umbach-cv-en.pdf?v=20261213">Open the CV <span aria-hidden="true">→</span></a>
-          </div>
-        </object>
+        <!-- Keep the HTML edition in sync with the English PDF. -->
+        <div class="cv-reader">
+          <p>Data scientist and applied econometrician. I turn large-scale customer data into trustworthy evidence for product decisions and explain it clearly to every audience, from engineers to executives, combining academic rigour with a pragmatic, AI-native way of working.</p>
+          <h3>Experience</h3>
+          <article>
+            <p class="cv-dates">Oct 2025 – present</p>
+            <h4>Data Scientist, Experimentation &amp; Product Analytics</h4>
+            <p>bonprix Handelsgesellschaft mbH, Otto Group · Hamburg, Germany</p>
+            <ul>
+              <li>Own more than 20 A/B tests end to end along the e-commerce funnel: hypotheses and KPI definitions, power and MDE, randomisation checks, segmentation, effect estimation and business interpretation.</li>
+              <li>Analyse large-scale clickstream and transaction data on Google Cloud with BigQuery (SQL) and Python; build reusable, version-controlled workflows for experimentation, KPI monitoring and product analytics.</li>
+              <li>Develop a dashboard for free-text NPS feedback: a locally hosted open-source LLM clusters responses by topic, flags newly emerging topics and rates how sharp the criticism is, giving stakeholders a prioritised view of customer pain points.</li>
+              <li>Develop a Bayesian, MCMC-based shop model and prototype models and analytical tooling in Vertex AI.</li>
+              <li>Work AI-natively: use coding agents (Claude Code, Codex, OpenCode) for development, code review and documentation, shortening the path from analytical idea to reusable tool.</li>
+              <li>Apply causal and robust statistical methods to constrained experiments and observational questions, including difference-in-differences, instrumental variables, panel models, resampling and multiple-testing corrections.</li>
+              <li>Present test results and complex analyses to technical and non-technical teams (product, design, marketing, CRM) as well as VPs and the management board, translating statistical uncertainty into clear recommendations and evidence-based prioritisation.</li>
+            </ul>
+          </article>
+          <article>
+            <p class="cv-dates">Nov 2024 – Jun 2025</p>
+            <h4>IT Management Trainee, Digital Strategy</h4>
+            <p>Free and Hanseatic City of Hamburg, Senate Chancellery · Hamburg, Germany</p>
+            <ul>
+              <li>Coordinated cross-agency data and AI initiatives across the City of Hamburg and contributed to governance for data procurement, classification, sharing and reuse.</li>
+              <li>Prepared strategic briefings and decision papers for the Chief Digital Officer and senior leadership, condensing complex topics into clear options; supported interdepartmental workshops and committees.</li>
+            </ul>
+          </article>
+          <article>
+            <p class="cv-dates">Dec 2017 – Apr 2024</p>
+            <h4>Research Associate &amp; Developer, Economics</h4>
+            <p>University of Cologne · Cologne, Germany</p>
+            <ul>
+              <li>Conducted empirical research in applied microeconomics, labour economics, crime and illicit markets, using quasi-experimental designs, instrumental variables, panel data and time-series methods; presented results at academic conferences.</li>
+              <li>Built an automated data pipeline that collected darknet market data for approximately 18 months to study pricing in illegal drug markets.</li>
+              <li>Taught microeconomics and quantitative methods to large student cohorts, making complex quantitative concepts accessible; supervised theses and developed adaptive STACK/Maxima exercises.</li>
+              <li>Ran research and teaching infrastructure: Python automation, web scraping, Linux server administration and reproducible data workflows.</li>
+            </ul>
+          </article>
+          <article>
+            <p class="cv-dates">Dec 2020 – Apr 2024</p>
+            <h4>Data Mining Developer (Freelance)</h4>
+            <p>Research and industry clients · Remote</p>
+            <ul>
+              <li>Developed automated web-scraping and analysis pipelines in Python for research and industry clients.</li>
+              <li>Built structured labour-market datasets for an industry partner, including NLP-based text classification.</li>
+            </ul>
+          </article>
+          <article>
+            <p class="cv-dates">Sep 2008 – Aug 2009</p>
+            <h4>International Development Service</h4>
+            <p>German Development Service / CSG · Hanoi, Vietnam</p>
+            <p>Supported grant applications for a local NGO and taught English to staff of several NGOs.</p>
+          </article>
+          <h3>Education</h3>
+          <article>
+            <p class="cv-dates">2017 – 2024</p>
+            <h4>Doctoral Studies in Economics (not completed)</h4>
+            <p>University of Cologne · Coursework average: 1.2</p>
+            <p>Advanced coursework and research in empirical methods, causal inference and machine learning (incl. Machine Learning for Economists, grade 1.3); NLP summer school at Ruhr University Bochum.</p>
+          </article>
+          <article>
+            <p class="cv-dates">2015 – 2017</p>
+            <h4>M.Sc. Quantitative Economics</h4>
+            <p>Kiel University · Final grade: 1.6</p>
+            <p>Focus on statistics, econometrics and public policy. Thesis: Spatial Crime Patterns in Germany and their Socio-Economic Determinants.</p>
+          </article>
+          <article>
+            <p class="cv-dates">2009 – 2015</p>
+            <h4>B.Sc. Economics</h4>
+            <p>Humboldt University of Berlin · Final grade: 1.8</p>
+            <p>Focus on empirical methods and public policy. Thesis: A Capital Allocation Puzzle within the EU? Also studied art history in parallel (2011 – 2015, no degree).</p>
+          </article>
+          <h3>Core skills</h3>
+          <dl>
+            <dt>Experimentation</dt>
+            <dd>A/B testing · Experiment design · Metric &amp; KPI design · Power &amp; MDE Analysis · Randomisation checks · Multi-Armed-bandits &amp; Interleaving · CUPED</dd>
+            <dt>Statistics &amp; econometrics</dt>
+            <dd>Causal inference · Bayesian modelling &amp; MCMC · Regression modelling · Difference-in-differences · Instrumental variables · Panel &amp; time-series models · Bootstrap &amp; permutation</dd>
+            <dt>Machine learning &amp; NLP</dt>
+            <dd>Predictive modelling · LLM-based text analysis · Clustering Algorithms · Text classification · Local open-source LLMs</dd>
+            <dt>Programming</dt>
+            <dd>Python (statsmodels, scikit-learn, PyTorch, matplotlib, plotly) · SQL · Git &amp; GitHub · R · LaTeX · Linux · Web scraping &amp; APIs</dd>
+            <dt>Cloud &amp; AI tooling</dt>
+            <dd>Google Cloud Platform · BigQuery · Vertex AI · Agentic engineering · Claude Code · Codex</dd>
+            <dt>Communication</dt>
+            <dd>Stakeholder management · Data storytelling · Executive decision papers · Workshop facilitation · Teaching &amp; training</dd>
+            <dt>Tools</dt>
+            <dd>Dynamic Yield · Kameleoon · Unleash · Tableau · Power BI · Jira &amp; Kanban</dd>
+          </dl>
+          <h3>Selected research</h3>
+          <p>Hansen, P., Struth, L., Thon, M. and Umbach, T. (2021). The Impact of the COVID-19 Pandemic on Teaching Outcomes in Higher Education. ECONtribute Discussion Paper No. 073.</p>
+          <p>Umbach, T. (2020). A Vicious Cycle of Regional Unemployment and Crime? Evidence from German Counties. Annual Conference of the German Economic Association.</p>
+          <p>Fath, J., Hansen, P., Scheicher, C. and Umbach, T. (2019). E-homework with Individual Feedback for Large Lectures. 1st International STACK Conference.</p>
+          <h3>Engagement &amp; languages</h3>
+          <p>2018 – 2019 · Deputy member of the Faculty Council, University of Cologne</p>
+          <p>2015 – 2017 · Founding board member, Pluralist Economics Kiel</p>
+          <p>German: native · English: C2, TOEFL iBT 113/120 · French: A2</p>
+        </div>
       </section>
     </main>
 
