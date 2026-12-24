@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T11:31:27+00:00",
+  "updated_at": "2026-12-24T07:57:12+00:00",
   "jobs": [
     {
       "title": "Senior Data Analyst (Engineer)",
@@ -109,9 +109,9 @@
       "date_posted": "2026-11-09",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-23",
-      "experimentation_query_date": "2026-12-23",
-      "last_seen": "2026-12-23"
+      "freshness": "Experimentation Jobs refresh 2026-12-24",
+      "experimentation_query_date": "2026-12-24",
+      "last_seen": "2026-12-24"
     },
     {
       "title": "Senior Conversion Rate Optimization Manager",
@@ -277,9 +277,23 @@
       "date_posted": "2026-12-21",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-23",
-      "experimentation_query_date": "2026-12-23",
-      "last_seen": "2026-12-23"
+      "freshness": "Experimentation Jobs refresh 2026-12-24",
+      "experimentation_query_date": "2026-12-24",
+      "last_seen": "2026-12-24"
+    },
+    {
+      "title": "Experimentation & Analytics Team Lead",
+      "company": "Emma",
+      "location": "Germany or Portugal (Remote)",
+      "work_mode": "Remote",
+      "level": "",
+      "url": "https://experimentationjobs.com/job/emma-experimentation-and-analytics-team-lead-germany-or-portugal-remote/",
+      "date_posted": "2026-12-21",
+      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Experimentation Jobs refresh 2026-12-24",
+      "experimentation_query_date": "2026-12-24",
+      "last_seen": "2026-12-24"
     }
   ]
 }
