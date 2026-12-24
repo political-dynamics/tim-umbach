@@ -9,8 +9,8 @@
     <title>Tutorial · AI Workbench · Tim Umbach</title>
     <link rel="icon" href="assets/density-ridges-icon.svg" type="image/svg+xml" sizes="any">
     <link rel="stylesheet" href="assets/styles.css?v=20261223-workbench">
-    <link rel="stylesheet" href="assets/workbench.css?v=3">
-    <script src="assets/workbench.js?v=3" defer></script>
+    <link rel="stylesheet" href="assets/workbench.css?v=4">
+    <script src="assets/workbench.js?v=4" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -42,7 +42,7 @@
           <a class="label" href="ai-workbench.html">← AI Workbench</a>
           <h1>Workbench <em>Tutorial</em></h1>
           <p>Choose a model, control what it can access and move your setup to another Linux computer.</p>
-          <p><a href="ai-workbench.html#install">Installation guide</a> · <a href="downloads/ai-workbench.zip" download>Download ZIP ↓</a></p>
+          <p><a href="ai-workbench.html#install">Quick start on Linux</a> · <a href="downloads/ai-workbench.zip" download>Download ZIP ↓</a></p>
         </div>
       </div>
       <div class="section-shell guide manual">
@@ -55,6 +55,7 @@
           <a href="#network">Playwright &amp; internet</a>
           <a href="#backup">Back up the image</a>
           <a href="#transfer">Move to another PC</a>
+          <a href="#help">Maintenance</a>
         </nav>
         <div class="chapters">
           <section id="modes">
@@ -254,6 +255,34 @@ podman volume create ai-workbench-ollama-models &amp;&amp;
 podman volume import ai-workbench-ollama-models models.tar</code></pre>
             </details>
             <p>Run <code>~/.local/bin/ai-workbench</code> and open a restored folder read-only. Check the file list before enabling edits. For an independent check, download the <a href="downloads/ai-workbench/test-ai-workbench.sh" download>test script</a>.</p>
+          </section>
+          <section id="help">
+            <span class="label">08 / Maintenance</span>
+            <h2>Check, update or remove Workbench</h2>
+            <details>
+              <summary>How do I check an installation?</summary>
+              <p>Inspect the <a href="downloads/ai-workbench/test-ai-workbench.sh" download>test script</a> in the extracted ZIP and run it there. It uses disposable files to test tools, offline networking, folder permissions and MIDI and PDF output. It does not test model responses.</p>
+              <pre><code>cd ~/Downloads/ai-workbench
+bash test-ai-workbench.sh</code></pre>
+              <p>If Podman reports a rootless error, check <code>podman info</code> as your usual user and review the <a href="https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md">rootless setup guide</a>.</p>
+            </details>
+            <details>
+              <summary>Can I use an NVIDIA GPU?</summary>
+              <p>Install the Linux driver and <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html">NVIDIA Container Toolkit with CDI</a>. After downloading a model, check device visibility.</p>
+              <pre><code>~/.local/bin/ai-workbench resources
+~/.local/bin/ai-workbench gpu-check</code></pre>
+              <p>Choose NVIDIA in the local menu. After sending a prompt, run <code>~/.local/bin/ai-workbench status</code> in another terminal. Look for GPU use under PROCESSOR. CPU mode works without NVIDIA.</p>
+            </details>
+            <details>
+              <summary>How do I update or remove Workbench?</summary>
+              <p>Close active sessions. Extract the latest ZIP into a fresh folder and run the installer again to rebuild. For menu changes alone, use the faster launcher update.</p>
+              <pre><code>cd ~/Downloads/ai-workbench
+sh install-ai-workbench.sh --update-launcher</code></pre>
+              <p>To remove Workbench, inspect the bundled <a href="downloads/ai-workbench/uninstall-ai-workbench.sh" download>uninstaller</a>. Preview the list first. Standard removal keeps projects, saved logins, histories, models and Podman.</p>
+              <pre><code>cd ~/Downloads/ai-workbench
+bash uninstall-ai-workbench.sh --dry-run</code></pre>
+              <p>To proceed, run <code>bash uninstall-ai-workbench.sh</code> and type <code>UNINSTALL</code>. See the <a href="downloads/ai-workbench/README.md" download>manual</a> for permanent volume removal.</p>
+            </details>
             <p><a href="#main">Back to the guide ↑</a> · <a href="ai-workbench.html#files">All downloads →</a></p>
           </section>
         </div>

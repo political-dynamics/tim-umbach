@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Download AI Workbench for Linux with a guide, installer, test script and uninstaller. Run OpenCode locally with Podman or connect a cloud provider.">
+    <meta name="description" content="Run OpenCode in a Linux container with read-only project access by default. Work offline with a local model or limit cloud requests to your chosen provider.">
     <link rel="canonical" href="https://tim-umbach.de/ai-workbench.html">
     <meta name="theme-color" content="#131524">
     <title>AI Workbench · Tim Umbach</title>
     <link rel="icon" href="assets/density-ridges-icon.svg" type="image/svg+xml" sizes="any">
     <link rel="stylesheet" href="assets/styles.css?v=20261223-workbench">
-    <link rel="stylesheet" href="assets/workbench.css?v=3">
-    <script src="assets/workbench.js?v=3" defer></script>
+    <link rel="stylesheet" href="assets/workbench.css?v=4">
+    <script src="assets/workbench.js?v=4" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -40,14 +40,14 @@
       <section class="night" aria-labelledby="title">
         <div class="section-shell intro">
           <div>
-            <p class="label">Linux · Music &amp; research</p>
+            <p class="label">Linux · Privacy &amp; security</p>
             <h1 id="title">AI <em>Workbench</em></h1>
-            <p class="lead">I built this for my brother Till to keep his scores, research tools and AI assistant together in one Linux terminal.</p>
-            <p>Keep a draft on your own computer with a local model, or share a single project with a cloud provider. Start with read-only access and decide when to allow edits.</p>
+            <p class="lead">I built this for my brother Till so he could ask AI about a score without uploading it or giving the assistant access to his whole computer.</p>
+            <p>Choose which folder OpenCode can read. It opens read-only by default. In private mode, the assistant and the model run on your machine with no internet access.</p>
             <div class="actions">
               <a class="download" href="downloads/ai-workbench.zip" download>Download ZIP <span aria-hidden="true">↓</span></a>
+              <a class="tutorial-button" href="ai-workbench-guide.html">Tutorial →</a>
               <a href="#install">Quick start ↓</a>
-              <a href="ai-workbench-guide.html">Tutorial →</a>
             </div>
             <div class="utilities">
               <a href="downloads/ai-workbench/install-ai-workbench.sh" download>Installer ↓</a>
@@ -90,21 +90,24 @@
 
       <nav class="sections" aria-label="Workbench links">
         <div class="section-shell">
-          <a href="#why">Why Workbench?</a><a href="#install">Quick start</a><a href="ai-workbench-guide.html">Tutorial →</a><a href="#help">Help</a><a href="#files">Downloads</a>
+          <a href="#why">Privacy &amp; security</a><a href="#install">Quick start</a><a href="ai-workbench-guide.html">Tutorial →</a><a href="#files">Downloads</a>
         </div>
       </nav>
       <div class="section-shell guide">
         <section id="why">
-          <header><span class="label">01 / Benefits</span><h2>Why Workbench?</h2></header>
+          <header><span class="label">01 / Privacy &amp; security</span><h2>What can the assistant access?</h2></header>
           <div class="benefits">
-            <h3>Keep unfinished work local</h3>
-            <p>After downloading a model, you can disconnect from the internet. OpenCode and Ollama work together on your machine, without an account or per-request fees.</p>
-            <h3>Give each project its own space</h3>
-            <p>Choose one folder at launch. OpenCode gets a separate history for each folder and mode. You can inspect a collection without allowing edits, then work on a copy when you’re ready.</p>
+            <h3>Files are read-only by default</h3>
+            <p>OpenCode runs in a Podman container. It can read every file in the folder you select, so leave out passwords and unrelated documents. It can only change or delete project files if you <a href="ai-workbench-guide.html#permissions">enable write access</a>.</p>
+            <h3>Private mode blocks internet access</h3>
+            <p>Download a model once, then run it offline with Ollama. Even if your computer is online, commands and browser tools inside the private session have no route to the internet.</p>
+            <h3>Cloud mode limits where requests go</h3>
+            <p>A relay sends model requests to your chosen provider and keeps the API key outside the container. The provider can still receive file contents, even with read-only access.</p>
+            <p>Subscription clients such as Codex and Claude Code have direct internet access. Workbench asks you to type <code>ONLINE</code> before starting one. <a href="ai-workbench-guide.html#network">Compare network permissions</a>.</p>
             <h3>Install the tools together</h3>
             <p>Podman keeps Python, LilyPond, music21, Chromium and the document tools in one image. Your Linux system can keep its own package versions. <a href="ai-workbench-guide.html#backup">Save the image</a> to take the same tools to another computer.</p>
             <h3>Change models without rebuilding</h3>
-            <p>Use a smaller model on a laptop or choose a cloud model when you need more capacity. Cloud services can receive your files, so <a href="ai-workbench-guide.html#modes">compare access modes</a> before sharing a folder.</p>
+            <p>Check which models fit your hardware or use a cloud provider for a larger task. <a href="ai-workbench-guide.html#modes">Compare the options</a> before you choose a folder.</p>
           </div>
         </section>
 
@@ -129,41 +132,8 @@ less install-ai-workbench.sh</code></pre>
           </div>
         </section>
 
-        <section id="help">
-          <header><span class="label">03 / Reference</span><h2>Help &amp; upkeep</h2></header>
-          <div>
-            <details>
-              <summary>How do I leave and return?</summary>
-              <p>Save files in <code>/workspace</code>. Press <kbd>Ctrl</kbd> + <kbd>B</kbd>, release, then <kbd>d</kbd>. This stops running processes. Relaunch the menu and choose the same mode and folder for saved files and history.</p>
-            </details>
-            <details>
-              <summary>How do I check an installation?</summary>
-              <p>Inspect the <a href="downloads/ai-workbench/test-ai-workbench.sh" download>test script</a> in the extracted ZIP and run it there. It uses disposable files to test tools, offline networking, folder permissions and MIDI and PDF output. It does not test model responses.</p>
-              <pre><code>cd ~/Downloads/ai-workbench
-bash test-ai-workbench.sh</code></pre>
-              <p>If Podman reports a rootless error, check <code>podman info</code> as your usual user and review the <a href="https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md">rootless setup guide</a>.</p>
-            </details>
-            <details>
-              <summary>Can I use an NVIDIA GPU?</summary>
-              <p>Install the Linux driver and <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html">NVIDIA Container Toolkit with CDI</a>. After downloading a model, check device visibility.</p>
-              <pre><code>~/.local/bin/ai-workbench resources
-~/.local/bin/ai-workbench gpu-check</code></pre>
-              <p>Choose NVIDIA in the local menu. After sending a prompt, run <code>~/.local/bin/ai-workbench status</code> in another terminal. Look for GPU use under PROCESSOR. CPU mode works without NVIDIA.</p>
-            </details>
-            <details>
-              <summary>How do I update or remove Workbench?</summary>
-              <p>Close active sessions. Extract the latest ZIP into a fresh folder and run the installer again to rebuild. For menu changes alone, use the faster launcher update.</p>
-              <pre><code>cd ~/Downloads/ai-workbench
-sh install-ai-workbench.sh --update-launcher</code></pre>
-              <p>To remove Workbench, inspect the bundled <a href="downloads/ai-workbench/uninstall-ai-workbench.sh" download>uninstaller</a>. Preview the list first. Standard removal keeps projects, saved logins, histories, models and Podman.</p>
-              <pre><code>cd ~/Downloads/ai-workbench
-bash uninstall-ai-workbench.sh --dry-run</code></pre>
-              <p>To proceed, run <code>bash uninstall-ai-workbench.sh</code> and type <code>UNINSTALL</code>. See the manual for permanent volume removal.</p>
-            </details>
-          </div>
-        </section>
         <section id="files">
-          <header><span class="label">04 / Downloads</span><h2>Files to keep</h2></header>
+          <header><span class="label">03 / Downloads</span><h2>Files to keep</h2></header>
           <div class="files">
             <a href="downloads/ai-workbench.zip" download>Complete package <span>ZIP ↓</span></a>
             <a href="downloads/ai-workbench/install-ai-workbench.sh" download>Linux installer <span>SH ↓</span></a>

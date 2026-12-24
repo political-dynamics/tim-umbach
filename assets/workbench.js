@@ -102,7 +102,7 @@ if (document.querySelector('.walkthrough')) {
   markTopic();
 } else {
   // Preserve links to the original single-page tutorial.
-  const moved = ['tutorial', 'modes', 'launch', 'models', 'download', 'processor', 'workspace', 'access', 'navigation'];
+  const moved = ['help', 'tutorial', 'modes', 'launch', 'models', 'download', 'processor', 'workspace', 'access', 'navigation'];
   function followOldLink() {
     const id = location.hash.slice(1);
     if (moved.includes(id)) location.replace('ai-workbench-guide.html#' + (id === 'tutorial' ? 'local' : id));
