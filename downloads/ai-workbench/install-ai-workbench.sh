@@ -416,17 +416,31 @@ def gpu_report():
             print("GPU and VRAM unavailable to this Linux session.")
     return 0
 
-def suggest(ram, cpu, disk, vram, installed):
-    # Conservative headroom for 16K context, tools, downloads and temporary files.
-    for model, minimum, cores, space, video in [
-        ("qwen3:14b", 20, 8, 13, 14), ("qwen3:8b", 12, 4, 9, 9),
-        ("qwen3:4b", 7, 2, 6, 6), ("qwen3:1.7b", 4, 1, 4, 4)]:
-        if ram >= minimum and (vram >= video if vram else cpu >= cores):
-            if disk >= (1 if model in installed else space):
-                return model
-    return ""
+# Largest first. Estimates for RAM (GiB), CPU threads, free disk and free VRAM
+# at 16K context. Reserve space for the runtime and a working project.
+FAMILIES = {
+    "qwen3": ("Qwen 3", [
+        ("14b", 20, 8, 13, 14), ("8b", 12, 4, 9, 9),
+        ("4b", 7, 2, 6, 6), ("1.7b", 4, 1, 4, 4)]),
+    "llama3.2": ("Llama 3.2", [
+        ("3b", 6, 2, 5, 5), ("1b", 4, 1, 4, 4)]),
+    "ministral-3": ("Ministral 3", [
+        ("14b", 20, 8, 13, 14), ("8b", 13, 4, 10, 10), ("3b", 8, 2, 6, 6)]),
+    "gemma4": ("Gemma 4", [
+        ("31b", 36, 12, 25, 28), ("26b", 32, 8, 24, 26),
+        ("12b", 18, 6, 12, 13), ("e4b", 16, 4, 13, 12), ("e2b", 12, 3, 11, 10)]),
+    "gpt-oss": ("GPT-OSS", [
+        ("120b", 96, 24, 78, 80), ("20b", 24, 8, 19, 20)]),
+}
 
-def report(installed):
+def fits(family, ram, cpu, disk, vram, installed):
+    for size, minimum, cores, space, video in FAMILIES[family][1]:
+        tag = f"{family}:{size}"
+        if ram >= minimum and (vram >= video if vram else cpu >= cores):
+            if disk >= (1 if tag in installed else space):
+                yield tag
+
+def report():
     mem = {l.split(":")[0]: int(l.split()[1])/1048576 for l in
            read("/proc/meminfo").splitlines() if l.startswith(("MemTotal:", "MemAvailable:"))}
     total, ram = mem["MemTotal"], mem["MemAvailable"]
@@ -455,19 +469,37 @@ def report(installed):
         disk = 0
         print("Podman storage unavailable. Check disk space before downloading.")
     gpu = gpu_report()
-    cpu_model = suggest(ram, cpu, disk, 0, installed)
-    gpu_model = suggest(ram, cpu, disk, gpu, installed) if gpu else ""
-    print("CPU suggestion:", cpu_model or "No comfortable fit detected")
-    if gpu:
-        print("NVIDIA suggestion if Podman supports it:", gpu_model or "Use CPU")
-    print("Estimates assume a 16K context. GPU detection alone does not confirm acceleration.")
-    return cpu_model, gpu_model
+    print("Estimates assume a 16K context. GPU access still needs a container check.")
+    return ram, cpu, disk, gpu
+
+def options(family, hardware, installed):
+    ram, cpu, disk, gpu = hardware
+    for device, video in (("CPU", 0), ("NVIDIA", gpu)):
+        if device == "NVIDIA" and not video:
+            continue
+        for index, tag in enumerate(fits(family, ram, cpu, disk, video, installed)):
+            label = "recommended" if index == 0 else "smaller"
+            if tag in installed:
+                label += ", installed"
+            yield device, tag, label
 
 if __name__ == "__main__":
-    from contextlib import redirect_stdout
-    with redirect_stdout(sys.stderr):
-        cpu_model, gpu_model = report(sys.argv[1:])
-    print(cpu_model or "-", gpu_model or "-")
+    if sys.argv[1:] == ["--families"]:
+        for key, (title, sizes) in FAMILIES.items():
+            print(key, title, "·", " / ".join(row[0].upper() for row in reversed(sizes)))
+    elif len(sys.argv) > 1:
+        from contextlib import redirect_stdout
+        with redirect_stdout(sys.stderr):
+            hardware = report()
+        for row in options(sys.argv[1], hardware, sys.argv[2:]):
+            print(*row)
+    else:
+        hardware = report()
+        for key, (title, _) in FAMILIES.items():
+            best = [f"{device} {tag}" for device, tag, label in options(key, hardware, [])
+                    if label == "recommended"]
+            print(title, "·", ", ".join(best) or "No comfortable fit detected")
+
 RESOURCES
 cat > "$BIN/ai-workbench" <<'BASH'
 #!/usr/bin/env bash
@@ -497,7 +529,7 @@ Environment: AI_LOCAL_MODEL=qwen3:8b, AI_CONTEXT=16384 (local) / 65536 (cloud),
 EOF
 }
 mode=${1:-menu}; [[ $# -eq 0 ]] || shift
-case "$mode" in resources) python3 "$base/resources.py" >/dev/null; exit;; help|-h|--help) usage; exit 0;; esac
+case "$mode" in resources) python3 "$base/resources.py"; exit;; help|-h|--help) usage; exit 0;; esac
 [[ $(id -u) != 0 && $(podman info --format '{{.Host.Security.Rootless}}') == true ]] || fail 'Rootless Podman required.'
 podman image exists "$image" || fail 'Run install-ai-workbench.sh first.'
 # Refuse automatically configured secret mounts rather than silently exposing them.
@@ -599,7 +631,7 @@ choose(){
   done
 }
 local_menu(){
-  local listing name rest report cpu_model gpu_model
+  local listing name rest report
   local -a available=() options=()
   if podman image exists "$ollama_image" && podman volume exists "$models"; then
     start_local
@@ -609,37 +641,38 @@ local_menu(){
       available+=("$name")
     done <<< "$listing"
   fi
+  local family title catalog device tag label
+  local -a families=() labels=() devices=() tags=()
+  catalog=$(python3 "$base/resources.py" --families)
+  while read -r family title; do
+    families+=("$family")
+    labels+=("$title")
+  done <<< "$catalog"
+  for name in "${available[@]}"; do labels+=("Installed · $name"); done
   while true; do
-    choose 'Local AI' 'Check resources and suggest a model' "${available[@]}" 'Choose a model to download'
-    if (( choice == 1 )); then
-      report=$(python3 "$base/resources.py" "${available[@]}")
-      read -r cpu_model gpu_model <<< "$report"
-      options=()
-      if [[ $cpu_model != - ]]; then options+=("CPU · $cpu_model"); fi
-      if [[ $gpu_model != - ]]; then options+=("NVIDIA GPU · $gpu_model"); fi
-      if (( ! ${#options[@]} )); then
-        echo 'No automatic selection. Free resources or choose a model manually.'
+    choose 'Local AI · choose a family to check hardware' "${labels[@]}" 'Enter an Ollama model ID'
+    if (( choice <= ${#families[@]} )); then
+      family=${families[choice-1]}
+      report=$(python3 "$base/resources.py" "$family" "${available[@]}")
+      if [[ -z $report ]]; then
+        echo "No comfortable fit for $family. Check free space or choose a smaller family."
         continue
       fi
-      choose 'Suggested models' "${options[@]}" 'Back to list'
+      options=(); devices=(); tags=()
+      while read -r device tag label; do
+        options+=("$device · $tag · $label")
+        devices+=("$device")
+        tags+=("$tag")
+      done <<< "$report"
+      choose 'Estimated fits' "${options[@]}" 'Back to families'
       if (( choice > ${#options[@]} )); then continue; fi
-      if [[ ${options[choice-1]} == CPU* ]]; then
-        AI_GPU=cpu; AI_LOCAL_MODEL=$cpu_model
-      else
-        AI_GPU=nvidia; AI_LOCAL_MODEL=$gpu_model
-      fi
+      AI_LOCAL_MODEL=${tags[choice-1]}
+      AI_GPU=${devices[choice-1],,}
       break
-    elif (( choice <= ${#available[@]} + 1 )); then
-      AI_LOCAL_MODEL=${available[choice-2]}
+    elif (( choice <= ${#labels[@]} )); then
+      AI_LOCAL_MODEL=${available[choice-${#families[@]}-1]}
     else
-      choose 'Download a local model' 'Qwen3 1.7B' 'Qwen3 4B' 'Qwen3 8B' 'Qwen3 14B' 'Enter an Ollama model ID'
-      case $choice in
-        1) AI_LOCAL_MODEL=qwen3:1.7b ;;
-        2) AI_LOCAL_MODEL=qwen3:4b ;;
-        3) AI_LOCAL_MODEL=qwen3:8b ;;
-        4) AI_LOCAL_MODEL=qwen3:14b ;;
-        5) read -r -p 'Ollama model ID: ' AI_LOCAL_MODEL ;;
-      esac
+      read -r -p 'Ollama model ID: ' AI_LOCAL_MODEL
     fi
     choose 'Run on' 'CPU' 'NVIDIA GPU · test device access before starting'
     AI_GPU=cpu

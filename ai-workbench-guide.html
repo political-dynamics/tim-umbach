@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Set up local or cloud AI, manage folder and network permissions, use Playwright and transfer your Podman image to another Linux machine.">
+    <link rel="canonical" href="https://tim-umbach.de/ai-workbench-guide.html">
+    <meta name="theme-color" content="#131524">
+    <title>Tutorial · AI Workbench · Tim Umbach</title>
+    <link rel="icon" href="assets/density-ridges-icon.svg" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="assets/styles.css?v=20261223-workbench">
+    <link rel="stylesheet" href="assets/workbench.css?v=3">
+    <script src="assets/workbench.js?v=3" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Tim Umbach home">
+        <span class="brand-copy"><strong>Tim Umbach</strong><small>Data Scientist</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="./">About</a>
+        <details class="nav-work-menu">
+          <summary><span class="nav-work-label">Work</span><span class="nav-work-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="nav-work-menu-panel">
+            <a href="./#work">All work</a>
+            <a href="job-radar.html">Job Radar</a>
+            <a href="election-lab.html">Election Lab</a>
+            <a href="amrum.html">Amrum Price Lab</a>
+            <a href="ai-workbench.html">AI Workbench</a>
+          </div>
+        </details>
+        <a aria-current="page" class="tutorial-link" href="ai-workbench-guide.html">Tutorial</a>
+        <a href="cv.html">CV</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="manual-head">
+        <div class="section-shell">
+          <a class="label" href="ai-workbench.html">← AI Workbench</a>
+          <h1>Workbench <em>Tutorial</em></h1>
+          <p>Choose a model, control what it can access and move your setup to another Linux computer.</p>
+          <p><a href="ai-workbench.html#install">Installation guide</a> · <a href="downloads/ai-workbench.zip" download>Download ZIP ↓</a></p>
+        </div>
+      </div>
+      <div class="section-shell guide manual">
+        <nav class="topics" aria-label="Tutorial topics">
+          <span class="label">In this guide</span>
+          <a href="#modes">Choose your AI</a>
+          <a href="#local">Local quick start</a>
+          <a href="#cloud">Cloud quick start</a>
+          <a href="#permissions">File access</a>
+          <a href="#network">Playwright &amp; internet</a>
+          <a href="#backup">Back up the image</a>
+          <a href="#transfer">Move to another PC</a>
+        </nav>
+        <div class="chapters">
+          <section id="modes">
+            <span class="label">01 / Start here</span>
+            <h2>Choose your AI</h2>
+            <p>After <a href="ai-workbench.html#install">installing Workbench</a>, open a Linux terminal as your regular user. Run this command every time you want to start a session.</p>
+            <pre><code>~/.local/bin/ai-workbench</code></pre>
+            <div class="choices">
+              <a href="#local"><strong class="local">Local AI</strong><span>Private files, offline sessions and no account. Allow disk space and RAM for the model.</span></a>
+              <a href="#cloud"><strong class="cloud">Cloud API</strong><span>Use OpenCode with a provider key. The relay can send project contents to the selected provider.</span></a>
+              <a href="#subscription"><strong>Subscription</strong><span>Sign in to a supported official client. It replaces the OpenCode interface and has direct internet access.</span></a>
+            </div>
+            <p class="caption">Commands run in your Linux terminal unless marked “inside Workbench”. Select any screenshot to enlarge it. The launcher menus use simulated Podman responses and an example home directory.</p>
+          </section>
+          <section id="local">
+            <span class="label">02 / Offline</span>
+            <h2>Local quick start</h2>
+            <p>For your first session, start with a small model on the CPU. The model download needs internet. After that you can work offline.</p>
+            <div class="walkthrough">
+              <p>At each prompt, type the number and press <kbd>Enter</kbd>. Pressing <kbd>Enter</kbd> alone accepts the number in brackets.</p>
+              <nav class="step-index" aria-label="Tutorial steps">
+                <a href="#launch">1. Start</a>
+                <a href="#models">2. Family</a>
+                <a href="#download">3. Size</a>
+                <a href="#processor">4. Confirm</a>
+                <a href="#workspace">5. Folder</a>
+                <a href="#access">6. Access</a>
+              </nav>
+              <article id="launch">
+                <h3>1. Choose Local AI</h3>
+                <p>Press <kbd>1</kbd> for <strong>Local AI</strong>. The assistant will run offline once the model is on your computer.</p>
+                <a href="assets/workbench/launch.png"><img src="assets/workbench/launch.png" width="1053" height="546" alt="The welcome menu lists Local AI first, followed by three API options and a subscription option."></a>
+              </article>
+              <article id="models">
+                <h3>2. Pick a family</h3>
+                <p>Choose <kbd>1</kbd> for Qwen 3 to follow this example. Llama 3.2, Ministral 3, Gemma 4 and GPT-OSS use the same hardware check. Installed models also appear as shortcuts. Use the custom ID option for other local Ollama models.</p>
+                <a href="assets/workbench/models.png"><img src="assets/workbench/models.png" width="1053" height="450" alt="Local AI menu with five model families and a custom Ollama ID option."></a>
+              </article>
+              <article id="download">
+                <h3>3. Choose a size and processor</h3>
+                <p>Workbench checks RAM, CPU capacity, storage and available NVIDIA memory. It recommends the largest estimated fit per device and lists smaller choices. The estimate assumes a 16K context. If there’s no fit, try a lighter family.</p>
+                <a href="assets/workbench/download.png"><img src="assets/workbench/download.png" width="1395" height="642" alt="Example hardware check recommending Qwen 3 14B on CPU with three smaller sizes available."></a>
+                <p>Select <strong>CPU · qwen3:1.7b</strong> for a small first download. Its number depends on your computer. Choose <strong>Back to families</strong> to compare without downloading. NVIDIA selections get an additional Podman device check before launch.</p>
+              </article>
+              <article id="processor">
+                <h3>4. Confirm the download</h3>
+                <p>Check the model name. Type <kbd>y</kbd> and press <kbd>Enter</kbd> to download without sharing a project. If the model is already installed, you’ll skip this prompt.</p>
+                <a href="assets/workbench/processor.png"><img src="assets/workbench/processor.png" width="1215" height="114" alt="The launcher asks whether to download qwen3:1.7b online. Enter alone declines."></a>
+              </article>
+              <article id="workspace">
+                <h3>5. Choose one workspace</h3>
+                <p>Press <kbd>1</kbd> for <strong>Music</strong>. Workbench creates <code>~/AI-Workbench/private/Music</code> if needed. Inside the container, that folder is called <code>/workspace</code>.</p>
+                <a href="assets/workbench/workspace.png"><img src="assets/workbench/workspace.png" width="1179" height="402" alt="Workspace choices include Music, Research, Documents, an existing folder and the entire default workspace."></a>
+              </article>
+              <article id="access">
+                <h3>6. Set file access</h3>
+                <p>Press <kbd>Enter</kbd> for <strong>Read only</strong> on your first visit. Choose <kbd>2</kbd> only when you want to let the assistant create, change or delete files in that folder.</p>
+                <a href="assets/workbench/access.png"><img src="assets/workbench/access.png" width="1053" height="258" alt="Access to the private Music folder defaults to read only. Option 2 enables writing."></a>
+                <p>Look for the green <strong class="local">PRIVATE</strong> label and the Agent window. To change permissions later, exit and reopen the same folder.</p>
+              </article>
+              <div class="step-controls" hidden>
+                <button type="button" class="previous">← Back</button>
+                <span role="status" aria-live="polite"></span>
+                <button type="button" class="next">Next →</button>
+              </div>
+              <dialog class="zoom" aria-label="Enlarged launcher screenshot">
+                <form method="dialog"><button autofocus>Close ×</button></form>
+                <div tabindex="0" aria-label="Scroll to see the full menu"></div>
+              </dialog>
+              <h3 id="navigation">Switch windows and leave safely</h3>
+              <p>Press <kbd>Ctrl</kbd> + <kbd>B</kbd>, release both keys, then press <kbd>1</kbd> for Agent, <kbd>2</kbd> for Music or <kbd>3</kbd> for Research. All three windows share your chosen folder.</p>
+              <p>Save your files in <code>/workspace</code> before pressing <kbd>Ctrl</kbd> + <kbd>B</kbd>, then <kbd>d</kbd>. This stops running processes. To return, run the launcher again and choose the same model and folder.</p>
+            </div>
+          </section>
+
+          <section id="cloud">
+            <span class="label">03 / Provider access</span>
+            <h2>Cloud quick start</h2>
+            <p>Cloud mode keeps OpenCode in the container. A relay on your computer forwards model requests to the provider. You don’t need Ollama or a local model for this route.</p>
+            <h3>1. Choose a provider and get a key</h3>
+            <p>For a first test, sign in to <a href="https://openrouter.ai/settings/keys">OpenRouter</a> and create a key. Check your account limits and copy the key somewhere private. Even the free option needs a key.</p>
+            <details>
+              <summary>Using OpenCode Go or another provider?</summary>
+              <p>For <a href="https://opencode.ai/console/go">OpenCode Go</a>, choose a plan and <a href="https://opencode.ai/docs/console/harnesses">create a personal API key</a>. Pick <kbd>2</kbd> in the launcher and choose a model within your allowance.</p>
+              <p>For a custom API, choose <kbd>4</kbd>. Enter an HTTPS base URL ending in the provider’s API prefix, such as <code>https://openrouter.ai/api/v1</code>, and its exact model ID. The relay adds <code>/chat/completions</code>. Use a text model with tool support. Providers that only support other API formats won’t work here.</p>
+            </details>
+            <h3>2. Select a model</h3>
+            <p>Run <code>~/.local/bin/ai-workbench</code>. Press <kbd>3</kbd> for OpenRouter, then <kbd>1</kbd> for the <a href="https://openrouter.ai/openrouter/free">Free Models Router</a>. Availability varies. Check current prices before choosing a paid option.</p>
+            <a class="capture" href="assets/workbench/router.png"><img src="assets/workbench/router.png" width="1305" height="594" loading="lazy" alt="OpenRouter’s menu with Free Models Router first, four paid presets and a custom model option."></a>
+            <h3>3. Check what you’re sharing</h3>
+            <p>Choose Music and <strong>Read only</strong>. Verify the displayed provider, model and folder. The cloud Music folder is separate from the private one. Use an empty folder for this test. Read-only files can still be sent to a provider.</p>
+            <a class="capture" href="assets/workbench/confirm.png"><img src="assets/workbench/confirm.png" width="1305" height="354" loading="lazy" alt="The cloud confirmation shows a read-only Music project and asks for CLOUD before requesting a key."></a>
+            <h3>4. Connect and check the response</h3>
+            <p>Type <code>CLOUD</code> and press <kbd>Enter</kbd>. Paste the key only at the hidden API key prompt, never into chat. Press <kbd>Enter</kbd> again. The relay holds the key for this session and asks again next time.</p>
+            <p>Look for the amber <strong class="cloud">CLOUD</strong> label. Ask the agent to reply with “ready” without opening files. A reply confirms the connection. For an authentication error, check the key and provider. For a rate limit, wait or review your plan.</p>
+            <h3 id="subscription">Already paying for a subscription?</h3>
+            <p>Choose <kbd>5</kbd> in the main menu for <a href="https://developers.openai.com/codex/auth/">Codex</a>, <a href="https://code.claude.com/docs/en/cli-reference">Claude Code</a> or <a href="https://antigravity.google/docs/cli/reference/">Google Antigravity</a>. Check plan eligibility, select a trusted folder and type <code>ONLINE</code> only if you accept direct network access. Follow the client’s sign-in link.</p>
+            <p>These clients run outside OpenCode’s relay and permission rules. A separate volume for each client and folder stores credentials and history. Code run by the client can access them. Keep untrusted projects out of these sessions.</p>
+          </section>
+
+          <section id="permissions">
+            <span class="label">04 / Permissions</span>
+            <h2>Control file access</h2>
+            <p>At the workspace prompt, choose a preset or <strong>Existing folder elsewhere</strong>. Enter a Linux path and use <kbd>Tab</kbd> to complete it. Workbench shares the selected folder and its contents at <code>/workspace</code>. Avoid selecting a home directory or a folder with keys, private notes or unrelated projects.</p>
+            <h3>Inspect files without editing them</h3>
+            <p>Press <kbd>Enter</kbd> at the access prompt to accept <strong>Read only</strong>. Check for <code>(ro)</code> beside the path. To try the same setting from the command line after the local quick start, run these commands.</p>
+            <pre><code>mkdir -p ~/AI-Workbench/private/Practice
+AI_LOCAL_MODEL=qwen3:1.7b ~/.local/bin/ai-workbench private ~/AI-Workbench/private/Practice --shell</code></pre>
+            <p>Inside Workbench, check the mount flags. Look for <code>ro</code> in the output, then return to Linux.</p>
+            <pre><code>grep ' /workspace ' /proc/mounts
+exit</code></pre>
+            <h3>Allow changes to a working copy</h3>
+            <p>Reopen the folder and choose <strong>Read and write</strong>, or add <code>--rw</code>. This allows deletion as well as saving. Substitute your installed model ID if different.</p>
+            <pre><code>AI_LOCAL_MODEL=qwen3:1.7b ~/.local/bin/ai-workbench private ~/AI-Workbench/private/Practice --shell --rw</code></pre>
+            <p>Inside Workbench, the same mount check should now show <code>rw</code>. Linux ownership and permissions still apply. An OpenCode approval prompt cannot override a read-only mount. To revoke writes, leave the session and relaunch without <code>--rw</code>.</p>
+          </section>
+
+          <section id="network">
+            <span class="label">05 / Browser access</span>
+            <h2>Playwright &amp; internet</h2>
+            <p>Three settings matter. The project mount controls where screenshots can be saved. Playwright controls browser features such as geolocation. The container controls which network destinations a browser can reach.</p>
+            <h3>Take an offline screenshot</h3>
+            <p>Start the <a href="#permissions">writable Practice shell</a>. Inside Workbench, paste this example into fish. It opens a small page in the bundled Chromium browser and saves a PNG in the shared folder. Use a fresh folder to avoid replacing an existing preview.</p>
+            <pre><code>python -c 'from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    page = browser.new_page()
+    page.set_content("&lt;h1&gt;Hello, Till!&lt;/h1&gt;")
+    page.screenshot(path="/workspace/preview.png")
+    browser.close()'</code></pre>
+            <p>Open <code>~/AI-Workbench/private/Practice/preview.png</code> on your computer. For your own trusted offline page, put <code>index.html</code> in Practice and replace the <code>page.set_content</code> line with <code>page.goto("file:///workspace/index.html")</code>, keeping its indentation. Remote fonts and scripts won’t load.</p>
+            <h3>Grant a browser permission</h3>
+            <p>Basic screenshots need no special site permissions. For a test page served at a local origin inside the same container, these lines grant geolocation to that origin only. Insert them after creating the page and before navigating. Clear the grant when the test ends.</p>
+            <pre><code>page.context.grant_permissions(
+    ["geolocation"], origin="http://127.0.0.1:8000"
+)
+page.goto("http://127.0.0.1:8000")
+page.context.clear_permissions()</code></pre>
+            <p>The local server must already be running. A grant won’t start a server or provide internet access. See the <a href="https://playwright.dev/python/docs/api/class-browsercontext#browser-context-grant-permissions">Playwright permissions reference</a>.</p>
+            <h3>When you need a live website</h3>
+            <p>Private mode has no external route. Cloud mode allows model requests through the relay only. Neither has a general web switch. Approving a shell command, changing file access or adding an API key won’t open the network.</p>
+            <p>For an online capture, use an internet-connected Linux terminal <strong>outside Workbench</strong>. If you have the Playwright CLI and its Chromium browser installed there, save a screenshot to the Practice folder, then open that folder read-only in Workbench.</p>
+            <pre><code>mkdir -p ~/AI-Workbench/private/Practice
+playwright screenshot --browser chromium https://example.org ~/AI-Workbench/private/Practice/web.png</code></pre>
+            <p>For full client internet access, the separate <a href="#subscription">subscription option</a> asks you to type <code>ONLINE</code>. Only grant it to a client and project you trust. This does not enable browsing in an existing OpenCode session.</p>
+          </section>
+
+          <section id="backup">
+            <span class="label">06 / Podman</span>
+            <h2>Back up the image</h2>
+            <p>The image contains the installed tools. Workbench starts a disposable container from it each time. Your launcher, project files, downloaded models and conversations live separately.</p>
+            <h3>Save the tools and launcher</h3>
+            <p>Close active sessions. In a Linux terminal, use the same account that installed Workbench. Check the image size and architecture. Have the matching installer in <code>~/Downloads/ai-workbench</code> and enough free space for the archive.</p>
+            <pre><code>podman images localhost/ai-workbench
+uname -m
+df -h ~</code></pre>
+            <p>Use a new folder for each backup. Run the block below once. If the folder exists, choose another name first. <a href="https://docs.podman.io/en/latest/markdown/podman-save.1.html">Podman save</a> keeps the image layers and tag.</p>
+            <pre><code>mkdir -m 700 ~/workbench-backup &amp;&amp;
+cd ~/workbench-backup &amp;&amp;
+cp ~/Downloads/ai-workbench/install-ai-workbench.sh . &amp;&amp;
+podman save -o workbench.tar localhost/ai-workbench:installed &amp;&amp;
+sha256sum workbench.tar install-ai-workbench.sh &gt; SHA256SUMS</code></pre>
+            <h3>Keep your files and models separately</h3>
+            <p>Copy <code>~/AI-Workbench</code> and any custom project folders to a trusted backup drive. Encrypt sensitive backups. OpenCode history and subscription credentials are in separate Podman volumes. These steps leave those volumes behind. Plan to sign in again.</p>
+            <details>
+              <summary>Optional · Take Ollama and its models offline</summary>
+              <p>If you already downloaded models, save both the Ollama image and its <a href="https://docs.podman.io/en/latest/markdown/podman-volume-export.1.html">model volume</a>. Run once after the main backup. The model archive may be large and contain Ollama keys. Keep it private.</p>
+              <pre><code>cd ~/workbench-backup &amp;&amp;
+podman save -o ollama.tar docker.io/ollama/ollama:latest &amp;&amp;
+podman volume export ai-workbench-ollama-models --output models.tar &amp;&amp;
+sha256sum ollama.tar models.tar &gt;&gt; SHA256SUMS</code></pre>
+            </details>
+          </section>
+
+          <section id="transfer">
+            <span class="label">07 / Restore</span>
+            <h2>Move to another PC</h2>
+            <p>Copy the entire <code>workbench-backup</code> folder to the new Linux home directory by external drive or a secure file transfer. Compare <code>uname -m</code> on both computers. If the architecture differs, <a href="ai-workbench.html#install">build a fresh image</a> on the destination instead.</p>
+            <h3>1. Check the transfer</h3>
+            <p>Use a trusted backup and a fresh destination. Loading an image can replace an existing tag. Verify every file shows <strong>OK</strong>. Stop if the checksum command fails.</p>
+            <pre><code>cd ~/workbench-backup &amp;&amp; sha256sum -c SHA256SUMS</code></pre>
+            <h3>2. Restore the tools</h3>
+            <p>Run the installer in launcher-only mode. It checks rootless Podman and can offer to install missing host packages. Then <a href="https://docs.podman.io/en/latest/markdown/podman-load.1.html">load the image</a> and verify the tag and installed tools.</p>
+            <pre><code>cd ~/workbench-backup &amp;&amp;
+sh install-ai-workbench.sh --update-launcher &amp;&amp;
+podman load -i workbench.tar &amp;&amp;
+podman image exists localhost/ai-workbench:installed &amp;&amp;
+~/.local/bin/ai-workbench check</code></pre>
+            <h3>3. Restore your projects and local model</h3>
+            <p>Copy project folders back to their chosen locations. For online setup, open the launcher and download your model again. If you brought both optional archives, restore them first on a machine without an existing Workbench model volume.</p>
+            <details>
+              <summary>Restore the offline model backup</summary>
+              <p>Run once. <a href="https://docs.podman.io/en/latest/markdown/podman-volume-import.1.html">Podman import for volumes</a> merges files, so the commands stop if the named volume already exists. Don’t delete a populated volume to retry.</p>
+              <pre><code>cd ~/workbench-backup &amp;&amp;
+podman load -i ollama.tar &amp;&amp;
+podman volume create ai-workbench-ollama-models &amp;&amp;
+podman volume import ai-workbench-ollama-models models.tar</code></pre>
+            </details>
+            <p>Run <code>~/.local/bin/ai-workbench</code> and open a restored folder read-only. Check the file list before enabling edits. For an independent check, download the <a href="downloads/ai-workbench/test-ai-workbench.sh" download>test script</a>.</p>
+            <p><a href="#main">Back to the guide ↑</a> · <a href="ai-workbench.html#files">All downloads →</a></p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer section-shell">
+      <div><strong>Tim Umbach · Hamburg</strong></div>
+      <p><a href="./#work">All work</a> · <a href="contact.html">Contact</a> · <a href="impressum.html" lang="de">Impressum</a></p>
+    </footer>
+  </body>
+</html>

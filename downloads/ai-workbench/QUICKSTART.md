@@ -8,7 +8,7 @@ Tim Tom
 
 ## Start with the menu
 
-On Linux, open a terminal and run `~/.local/bin/ai-workbench`. Choose **Local AI → Check resources and suggest a model**. Pick a suggestion and approve the download if needed. Choose **Music** and **Read and write** to save the exercise in `~/AI-Workbench/private/Music`. Use a folder with no important originals. Skip to step 3 to try the prompt.
+On Linux, open a terminal and run `~/.local/bin/ai-workbench`. Choose **Local AI → Qwen 3** or another family. Pick a CPU or NVIDIA size from the hardware check and approve the download if needed. Choose **Music** and **Read and write** to save the exercise in `~/AI-Workbench/private/Music`. Use a folder with no important originals. Skip to step 3 to try the prompt.
 
 The steps below show how to open a shell manually in a separate row-study folder.
 

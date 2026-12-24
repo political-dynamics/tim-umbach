@@ -149,3 +149,42 @@ blockquote { border-color: var(--persimmon); }
 .zoom div { overflow: auto; max-height: 75vh; }
 .zoom img { width: 100%; min-width: 660px; border: 0; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.utilities { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 18px; font: .85rem/1.6 var(--mono); }
+.utilities a, .topics a { color: var(--lavender); }
+.benefits h3:first-child { margin-top: 0; }
+.manual-head { background: linear-gradient(110deg, #1d2039, #31264d); border-bottom: 1px solid #625788; }
+.manual-head > div { max-width: 1120px; padding-block: clamp(32px, 5vw, 64px); }
+.manual-head h1 { font-size: clamp(2.4rem, 6vw, 5.2rem); margin-block: 18px; line-height: 1.06; }
+.manual-head p { margin: 8px 0 0; max-width: 65ch; }
+.manual { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 7%; align-items: start; }
+.topics { display: grid; gap: 4px; position: sticky; top: 16px; padding-top: 40px; }
+.topics .label { margin: 0 12px 12px; }
+.topics a { padding: 10px 12px; font-weight: 650; font-size: .92rem; border-radius: 6px; text-decoration: none; }
+.topics a:hover { background: #222641; }
+.topics a[aria-current] { color: var(--paper); background: var(--persimmon); }
+.manual section { display: block; padding-block: 44px; }
+.manual h2 { margin: 10px 0 22px; font-size: clamp(2rem, 3.6vw, 2.8rem); }
+.manual h3 { scroll-margin-top: 24px; }
+.manual .caption { font-size: .86rem; color: #b6bbd6; }
+.choices { display: grid; gap: 10px; margin: 24px 0; }
+.choices a { display: grid; grid-template-columns: 9rem 1fr; gap: 10px; background: #1e223a; border: 1px solid #494669; border-radius: 9px; color: var(--ink); text-decoration: none; padding: 18px; }
+.choices a:hover { border-color: var(--blue); }
+.choices strong { color: var(--lavender); }
+.choices .local { color: var(--matcha); }
+.manual .cloud { color: var(--amber); }
+.capture { display: block; cursor: zoom-in; }
+.capture img { width: 100%; height: auto; border: 1px solid #927bbf; border-radius: 12px; }
+.capture:hover img { border-color: var(--blue); }
+@media (max-width: 900px) {
+  .manual { display: block; }
+  .topics { position: static; display: flex; flex-wrap: wrap; gap: 6px; padding-top: 22px; }
+  .topics .label { width: 100%; margin: 0 0 6px; }
+  .topics a { padding: 7px 10px; font-size: .82rem; background: #232640; }
+  .manual section { padding-block: 32px; }
+}
+@media (max-width: 560px) {
+  .choices a { grid-template-columns: 1fr; gap: 3px; }
+  .manual-head h1 { font-size: 9.4vw; }
+  .manual pre { font-size: .9rem; }
+}

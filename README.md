@@ -282,7 +282,8 @@ The Work page links to `ai-workbench.html`. Its scripts and guides are static co
 ```bash
 cp ../ai-workbench/{install-ai-workbench.sh,test-ai-workbench.sh,uninstall-ai-workbench.sh,QUICKSTART.md,README.md} downloads/ai-workbench/
 (cd downloads/ai-workbench && sha256sum *.sh > SHA256SUMS.txt)
+python3 scripts/package_workbench.py
 python3 -m unittest discover -s tests -p test_workbench.py
 ```
 
-Review the script diff and the guide together before publishing. The checksum list detects download errors. It does not authenticate the publisher.
+Rebuild the ZIP after editing either Workbench page, its assets or downloads. Review the script diff and the guide together before publishing. The checksum list detects download errors. It does not authenticate the publisher.
