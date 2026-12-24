@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Run OpenCode in a Linux container with read-only project access by default. Work offline with a local model or limit cloud requests to your chosen provider.">
+    <meta name="description" content="Use AI to explore unpublished research on Linux. In private mode, your prompts, notes and data stay on your computer, without going to a cloud provider.">
     <link rel="canonical" href="https://tim-umbach.de/ai-workbench.html">
     <meta name="theme-color" content="#131524">
     <title>AI Workbench · Tim Umbach</title>
@@ -42,8 +42,8 @@
           <div>
             <p class="label">Linux · Privacy &amp; security</p>
             <h1 id="title">AI <em>Workbench</em></h1>
-            <p class="lead">I built this for my brother Till so he could ask AI about a score without uploading it or giving the assistant access to his whole computer.</p>
-            <p>Choose which folder OpenCode can read. It opens read-only by default. In private mode, the assistant and the model run on your machine with no internet access.</p>
+            <p class="lead">Your research, your rules. Share only what you choose.</p>
+            <p>Ask AI to challenge a draft or analyse your data before you publish. In private mode, everything runs offline on your computer, so cloud providers never receive your work for training.</p>
             <div class="actions">
               <a class="download" href="downloads/ai-workbench.zip" download>Download ZIP <span aria-hidden="true">↓</span></a>
               <a class="tutorial-button" href="ai-workbench-guide.html">Tutorial →</a>
@@ -69,7 +69,7 @@
 <i>    / &gt;o&lt; \  /)</i>
    (_/   \_)/</pre>
               <strong>Welcome back, Till</strong>
-              <small>~/AI-Workbench/private/Music</small>
+              <small>~/AI-Workbench/private/Research</small>
             </div>
             <div class="screen" id="music" hidden>
               <p>~/Music <i>❯ umbach --midi</i></p>
@@ -95,19 +95,16 @@
       </nav>
       <div class="section-shell guide">
         <section id="why">
-          <header><span class="label">01 / Privacy &amp; security</span><h2>What can the assistant access?</h2></header>
+          <header><span class="label">01 / Privacy &amp; security</span><h2>Your research stays with you.</h2></header>
           <div class="benefits">
-            <h3>Files are read-only by default</h3>
-            <p>OpenCode runs in a Podman container. It can read every file in the folder you select, so leave out passwords and unrelated documents. It can only change or delete project files if you <a href="ai-workbench-guide.html#permissions">enable write access</a>.</p>
-            <h3>Private mode blocks internet access</h3>
-            <p>Download a model once, then run it offline with Ollama. Even if your computer is online, commands and browser tools inside the private session have no route to the internet.</p>
-            <h3>Cloud mode limits where requests go</h3>
-            <p>A relay sends model requests to your chosen provider and keeps the API key outside the container. The provider can still receive file contents, even with read-only access.</p>
-            <p>Subscription clients such as Codex and Claude Code have direct internet access. Workbench asks you to type <code>ONLINE</code> before starting one. <a href="ai-workbench-guide.html#network">Compare network permissions</a>.</p>
-            <h3>Install the tools together</h3>
-            <p>Podman keeps Python, LilyPond, music21, Chromium and the document tools in one image. Your Linux system can keep its own package versions. <a href="ai-workbench-guide.html#backup">Save the image</a> to take the same tools to another computer.</p>
-            <h3>Change models without rebuilding</h3>
-            <p>Check which models fit your hardware or use a cloud provider for a larger task. <a href="ai-workbench-guide.html#modes">Compare the options</a> before you choose a folder.</p>
+            <h3>Put a draft to the test before you share it</h3>
+            <p>Ask which claims in a chapter need stronger evidence, compare two sets of annotations or trace a motif across a collection of scores. I built Workbench for my brother Till so he could explore ideas like these before sharing them.</p>
+            <h3>Keep unpublished work out of cloud training</h3>
+            <p><a href="ai-workbench-guide.html#local">Download a local model</a> once. In private mode, Workbench blocks internet access for the model, the assistant and its tools. You can still look up a citation in your usual browser while the AI works offline.</p>
+            <h3>Protect your original sources</h3>
+            <p>Choose a folder for the assistant to read. It opens read-only by default, so the assistant can check your dataset without changing a single entry. To try a new analysis, <a href="ai-workbench-guide.html#permissions">allow edits on a working copy</a>.</p>
+            <h3>Know what changes when you go online</h3>
+            <p>Cloud mode and subscription clients can send prompts and file contents to a provider, even from a read-only folder. Whether the provider can use them for training depends on its terms and your account settings. For unpublished material, choose <a href="ai-workbench-guide.html#network">private mode</a>.</p>
           </div>
         </section>
 
