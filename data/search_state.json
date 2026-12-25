@@ -12,7 +12,7 @@
   "bootstrap_completed_at": "2026-07-20T11:38:56+00:00",
   "bootstrap_accepted_results": 10,
   "bootstrap_error_types": [],
-  "request_date_utc": "2026-12-24",
+  "request_date_utc": "2026-12-25",
   "request_count": 10,
   "daily_attempted_queries": [
     "\"1KOMMA5°\" Hamburg Adresse Standort (site:1komma5.com OR site:1komma5grad.jobs.personio.com OR site:1komma5grad.jobs.personio.de)",
@@ -28,7 +28,7 @@
   ],
   "query": "(\"Data Scientist\" OR \"Experimentation Scientist\" OR \"Business Analyst\" OR \"Analytics Consultant\") (\"remote Germany\" OR \"deutschlandweit remote\") job",
   "status": "success",
-  "updated_at": "2026-12-24T07:57:20+00:00",
-  "accepted_results": 10,
+  "updated_at": "2026-12-25T11:34:19+00:00",
+  "accepted_results": 11,
   "daily_error_types": []
 }

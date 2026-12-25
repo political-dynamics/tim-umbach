@@ -1,9 +1,9 @@
 {
-  "request_date_utc": "2026-12-24",
+  "request_date_utc": "2026-12-25",
   "request_count": 1,
-  "query": "Product Analyst",
+  "query": "Experimentation",
   "status": "success",
-  "updated_at": "2026-12-24T07:57:12+00:00",
-  "listing_count": 11,
-  "accepted_results": 3
+  "updated_at": "2026-12-25T11:34:11+00:00",
+  "listing_count": 50,
+  "accepted_results": 10
 }
