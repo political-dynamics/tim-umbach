@@ -12,10 +12,10 @@
   "bootstrap_completed_at": "2026-07-20T11:38:56+00:00",
   "bootstrap_accepted_results": 10,
   "bootstrap_error_types": [],
-  "request_date_utc": "2026-12-25",
+  "request_date_utc": "2026-12-26",
   "request_count": 10,
   "daily_attempted_queries": [
-    "\"1KOMMA5°\" Hamburg Adresse Standort (site:1komma5.com OR site:1komma5grad.jobs.personio.com OR site:1komma5grad.jobs.personio.de)",
+    "\"Capgemini Invent\" Hamburg Adresse Standort (site:capgemini.com)",
     "(\"Data Scientist\" OR \"Analytics Manager\" OR \"Head of Analytics\" OR \"Data Analyst\") Hamburg (\"career\" OR \"Karriere\" OR \"Stellenangebot\")",
     "(\"Analytics Manager\" OR \"Manager Business Analytics\" OR \"Lead Analyst\" OR \"Head of Data\" OR \"Business Intelligence Manager\") (Hamburg OR \"remote Germany\")",
     "(\"Data Consultant\" OR \"Analytics Consultant\" OR \"Data Strategy\" OR \"Business Intelligence Consultant\" OR \"Datenanalyse Berater\") Hamburg (Capgemini OR Deloitte OR PwC OR Sopra OR Accenture)",
@@ -28,7 +28,7 @@
   ],
   "query": "(\"Data Scientist\" OR \"Experimentation Scientist\" OR \"Business Analyst\" OR \"Analytics Consultant\") (\"remote Germany\" OR \"deutschlandweit remote\") job",
   "status": "success",
-  "updated_at": "2026-12-25T11:34:19+00:00",
+  "updated_at": "2026-12-26T11:01:20+00:00",
   "accepted_results": 11,
   "daily_error_types": []
 }
