@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-26T10:58:00+00:00",
-    "dawum_updated_at": "2026-12-22T14:23:23+01:00",
+    "generated_at": "2026-12-27T11:09:28+00:00",
+    "dawum_updated_at": "2026-12-26T13:38:24+01:00",
     "method_version": "1.2",
     "license": {
       "Name": "ODC Open Database License",
@@ -17,12 +17,12 @@
     },
     "candidate_search": {
       "status": "success",
-      "last_attempted_at": "2026-12-20T10:07:45+00:00",
+      "last_attempted_at": "2026-12-27T11:09:23+00:00",
       "requests_used": 4,
-      "last_successful_at": "2026-12-20T10:07:45+00:00",
-      "verified_candidates": 11,
+      "last_successful_at": "2026-12-27T11:09:23+00:00",
+      "verified_candidates": 12,
       "shared_daily_limit": 10,
-      "message": "Brave candidate search: weekly refresh not due; cached evidence used"
+      "message": "Brave candidate search: success (4/7 weekly requests, 12 names verified)"
     },
     "sources": [
       {
@@ -375,7 +375,7 @@
             "source_status": "brave_verified",
             "source_url": "https://simple.wikipedia.org/wiki/2029_German_federal_election",
             "source_title": "2029 German federal election - Simple English Wikipedia, the free encyclopedia",
-            "source_checked_at": "2026-12-20T10:07:45+00:00"
+            "source_checked_at": "2026-12-27T11:09:23+00:00"
           },
           {
             "name": "Alice Weidel",
@@ -385,7 +385,7 @@
             "source_status": "brave_verified",
             "source_url": "https://simple.wikipedia.org/wiki/2029_German_federal_election",
             "source_title": "2029 German federal election - Simple English Wikipedia, the free encyclopedia",
-            "source_checked_at": "2026-12-20T10:07:45+00:00"
+            "source_checked_at": "2026-12-27T11:09:23+00:00"
           },
           {
             "name": "Franziska Brantner",
@@ -717,7 +717,7 @@
             "source_status": "brave_verified",
             "source_url": "https://simple.wikipedia.org/wiki/2029_German_federal_election",
             "source_title": "2029 German federal election - Simple English Wikipedia, the free encyclopedia",
-            "source_checked_at": "2026-12-20T10:07:45+00:00"
+            "source_checked_at": "2026-12-27T11:09:23+00:00"
           },
           {
             "name": "Alice Weidel",
@@ -727,7 +727,7 @@
             "source_status": "brave_verified",
             "source_url": "https://simple.wikipedia.org/wiki/2029_German_federal_election",
             "source_title": "2029 German federal election - Simple English Wikipedia, the free encyclopedia",
-            "source_checked_at": "2026-12-20T10:07:45+00:00"
+            "source_checked_at": "2026-12-27T11:09:23+00:00"
           },
           {
             "name": "Franziska Brantner",
@@ -759,7 +759,7 @@
             "party": "CDU",
             "color": "#282828",
             "vote": 28.6,
-            "low": 26.8,
+            "low": 26.9,
             "high": 30.4,
             "threshold_probability": 100,
             "seats": 63
@@ -768,8 +768,8 @@
             "party": "AfD",
             "color": "#4d91c6",
             "vote": 18.8,
-            "low": 17.1,
-            "high": 20.5,
+            "low": 17.2,
+            "high": 20.4,
             "threshold_probability": 100,
             "seats": 42
           },
@@ -795,8 +795,8 @@
             "party": "Linke",
             "color": "#a44d8c",
             "vote": 7.7,
-            "low": 6.2,
-            "high": 9.3,
+            "low": 6.3,
+            "high": 9.2,
             "threshold_probability": 100,
             "seats": 17
           },
@@ -836,11 +836,11 @@
               "Grüne"
             ],
             "tolerated_by": [],
-            "majority_probability": 71,
+            "majority_probability": 72,
             "seat_share": 51.3,
             "missing_parties": [],
             "formation_prior": 90.0,
-            "formation_probability": 34.7,
+            "formation_probability": 34.8,
             "party_colors": [
               "#282828",
               "#62a654"
@@ -858,7 +858,7 @@
             "seat_share": 69.7,
             "missing_parties": [],
             "formation_prior": 48.0,
-            "formation_probability": 23.3,
+            "formation_probability": 23.2,
             "party_colors": [
               "#282828",
               "#d64b4b",
@@ -872,7 +872,7 @@
               "SPD"
             ],
             "tolerated_by": [],
-            "majority_probability": 59,
+            "majority_probability": 60,
             "seat_share": 50.8,
             "missing_parties": [],
             "formation_prior": 72.0,
@@ -890,7 +890,7 @@
             "tolerated_by": [
               "CDU"
             ],
-            "majority_probability": 93,
+            "majority_probability": 94,
             "seat_share": 53.8,
             "missing_parties": [],
             "formation_prior": 3.1,
@@ -907,7 +907,7 @@
               "Linke"
             ],
             "tolerated_by": [],
-            "majority_probability": 1,
+            "majority_probability": 0,
             "seat_share": 46.2,
             "missing_parties": [],
             "formation_prior": 26.0,
@@ -1070,7 +1070,7 @@
             "source_status": "brave_verified",
             "source_url": "https://bundestagwahlumfrage.de/analyse/nrw-landtagswahl-2027-analyse-afd-wuest/",
             "source_title": "NRW Wahlen 2027: Umfragen, Kandidaten & die Wüst-Frage | Wahl Watch Berlin",
-            "source_checked_at": "2026-12-20T10:07:45+00:00"
+            "source_checked_at": "2026-12-27T11:09:23+00:00"
           },
           {
             "name": "Martin Vincentz",
@@ -1080,7 +1080,7 @@
             "source_status": "brave_verified",
             "source_url": "https://bundestagwahlumfrage.de/analyse/nrw-landtagswahl-2027-analyse-afd-wuest/",
             "source_title": "NRW Wahlen 2027: Umfragen, Kandidaten & die Wüst-Frage | Wahl Watch Berlin",
-            "source_checked_at": "2026-12-20T10:07:45+00:00"
+            "source_checked_at": "2026-12-27T11:09:23+00:00"
           },
           {
             "name": "Mona Neubaur",
@@ -1088,9 +1088,9 @@
             "probability": 0,
             "color": "#62a654",
             "source_status": "brave_verified",
-            "source_url": "https://gruene-nrw.de/2026/10/gruene-nrw-stellen-sich-fuer-die-landtagswahl-auf/",
-            "source_title": "Grüne NRW stellen sich für die Landtagswahl auf | GRÜNE NRW",
-            "source_checked_at": "2026-12-06T13:29:06+00:00"
+            "source_url": "https://www.fr.de/politik/landtagswahl-nrw-94623996.html",
+            "source_title": "NRW-Wahl 2027: Alle News zur Landtagswahl Nordrhein-Westfalen",
+            "source_checked_at": "2026-12-27T11:09:23+00:00"
           }
         ],
         "unresolved_probability": 17
@@ -1101,7 +1101,7 @@
             "party": "CDU",
             "color": "#282828",
             "vote": 29.0,
-            "low": 27.1,
+            "low": 27.2,
             "high": 30.9,
             "threshold_probability": 100,
             "seats": 64
@@ -1110,7 +1110,7 @@
             "party": "AfD",
             "color": "#4d91c6",
             "vote": 18.7,
-            "low": 17.0,
+            "low": 17.1,
             "high": 20.4,
             "threshold_probability": 100,
             "seats": 41
@@ -1137,8 +1137,8 @@
             "party": "Linke",
             "color": "#a44d8c",
             "vote": 7.6,
-            "low": 6.0,
-            "high": 9.2,
+            "low": 6.1,
+            "high": 9.1,
             "threshold_probability": 99,
             "seats": 17
           },
@@ -1195,11 +1195,11 @@
               "SPD"
             ],
             "tolerated_by": [],
-            "majority_probability": 67,
+            "majority_probability": 68,
             "seat_share": 51.3,
             "missing_parties": [],
             "formation_prior": 72.0,
-            "formation_probability": 24.0,
+            "formation_probability": 24.1,
             "party_colors": [
               "#282828",
               "#d64b4b"
@@ -1217,7 +1217,7 @@
             "seat_share": 70.3,
             "missing_parties": [],
             "formation_prior": 48.0,
-            "formation_probability": 21.4,
+            "formation_probability": 21.3,
             "party_colors": [
               "#282828",
               "#d64b4b",
@@ -1249,7 +1249,7 @@
               "Linke"
             ],
             "tolerated_by": [],
-            "majority_probability": 1,
+            "majority_probability": 0,
             "seat_share": 46.2,
             "missing_parties": [],
             "formation_prior": 26.0,
@@ -1412,7 +1412,7 @@
             "source_status": "brave_verified",
             "source_url": "https://bundestagwahlumfrage.de/analyse/nrw-landtagswahl-2027-analyse-afd-wuest/",
             "source_title": "NRW Wahlen 2027: Umfragen, Kandidaten & die Wüst-Frage | Wahl Watch Berlin",
-            "source_checked_at": "2026-12-20T10:07:45+00:00"
+            "source_checked_at": "2026-12-27T11:09:23+00:00"
           },
           {
             "name": "Martin Vincentz",
@@ -1422,7 +1422,7 @@
             "source_status": "brave_verified",
             "source_url": "https://bundestagwahlumfrage.de/analyse/nrw-landtagswahl-2027-analyse-afd-wuest/",
             "source_title": "NRW Wahlen 2027: Umfragen, Kandidaten & die Wüst-Frage | Wahl Watch Berlin",
-            "source_checked_at": "2026-12-20T10:07:45+00:00"
+            "source_checked_at": "2026-12-27T11:09:23+00:00"
           },
           {
             "name": "Mona Neubaur",
@@ -1430,9 +1430,9 @@
             "probability": 0,
             "color": "#62a654",
             "source_status": "brave_verified",
-            "source_url": "https://gruene-nrw.de/2026/10/gruene-nrw-stellen-sich-fuer-die-landtagswahl-auf/",
-            "source_title": "Grüne NRW stellen sich für die Landtagswahl auf | GRÜNE NRW",
-            "source_checked_at": "2026-12-06T13:29:06+00:00"
+            "source_url": "https://www.fr.de/politik/landtagswahl-nrw-94623996.html",
+            "source_title": "NRW-Wahl 2027: Alle News zur Landtagswahl Nordrhein-Westfalen",
+            "source_checked_at": "2026-12-27T11:09:23+00:00"
           }
         ],
         "unresolved_probability": 16
@@ -1771,7 +1771,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.welt.de/politik/deutschland/article6af87ab39849eea0701e2d64/schleswig-holstein-guenther-will-cdu-bei-wahl-2027-wieder-ueber-40-prozent-fuehren.html",
             "source_title": "Schleswig-Holstein: Günther will CDU bei Wahl 2027 wieder über 40 Prozent führen - WELT",
-            "source_checked_at": "2026-12-20T10:07:45+00:00"
+            "source_checked_at": "2026-12-27T11:09:23+00:00"
           },
           {
             "name": "AfD candidate (unnamed)",
@@ -2119,7 +2119,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.welt.de/politik/deutschland/article6af87ab39849eea0701e2d64/schleswig-holstein-guenther-will-cdu-bei-wahl-2027-wieder-ueber-40-prozent-fuehren.html",
             "source_title": "Schleswig-Holstein: Günther will CDU bei Wahl 2027 wieder über 40 Prozent führen - WELT",
-            "source_checked_at": "2026-12-20T10:07:45+00:00"
+            "source_checked_at": "2026-12-27T11:09:23+00:00"
           },
           {
             "name": "AfD candidate (unnamed)",
@@ -2481,7 +2481,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.stern.de/politik/deutschland/hamburger-buergerschaftswahl--alle-spitzenkandidaten-im-ueberblick-35510790.html",
             "source_title": "Hamburger Bürgerschaftswahl: Alle Spitzenkandidaten im Überblick | STERN.de",
-            "source_checked_at": "2026-12-20T10:07:45+00:00"
+            "source_checked_at": "2026-12-27T11:09:23+00:00"
           },
           {
             "name": "Katharina Fegebank",
@@ -2491,7 +2491,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.ndr.de/nachrichten/hamburg/Buergerschaftswahl-Hamburg-So-lief-Triell-der-Spitzenkandidaten,triell208.html",
             "source_title": "Bürgerschaftswahl Hamburg: So lief das Triell der Spitzenkandidaten | ndr.de",
-            "source_checked_at": "2026-12-20T10:07:45+00:00"
+            "source_checked_at": "2026-12-27T11:09:23+00:00"
           },
           {
             "name": "AfD candidate (unnamed)",
@@ -2832,7 +2832,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.stern.de/politik/deutschland/hamburger-buergerschaftswahl--alle-spitzenkandidaten-im-ueberblick-35510790.html",
             "source_title": "Hamburger Bürgerschaftswahl: Alle Spitzenkandidaten im Überblick | STERN.de",
-            "source_checked_at": "2026-12-20T10:07:45+00:00"
+            "source_checked_at": "2026-12-27T11:09:23+00:00"
           },
           {
             "name": "Katharina Fegebank",
@@ -2842,7 +2842,7 @@
             "source_status": "brave_verified",
             "source_url": "https://www.ndr.de/nachrichten/hamburg/Buergerschaftswahl-Hamburg-So-lief-Triell-der-Spitzenkandidaten,triell208.html",
             "source_title": "Bürgerschaftswahl Hamburg: So lief das Triell der Spitzenkandidaten | ndr.de",
-            "source_checked_at": "2026-12-20T10:07:45+00:00"
+            "source_checked_at": "2026-12-27T11:09:23+00:00"
           },
           {
             "name": "AfD candidate (unnamed)",
