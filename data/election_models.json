@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-27T11:09:28+00:00",
+    "generated_at": "2026-12-27T18:33:19+00:00",
     "dawum_updated_at": "2026-12-26T13:38:24+01:00",
     "method_version": "1.2",
     "license": {
@@ -22,7 +22,7 @@
       "last_successful_at": "2026-12-27T11:09:23+00:00",
       "verified_candidates": 12,
       "shared_daily_limit": 10,
-      "message": "Brave candidate search: success (4/7 weekly requests, 12 names verified)"
+      "message": "Brave candidate search: weekly refresh not due; cached evidence used"
     },
     "sources": [
       {
