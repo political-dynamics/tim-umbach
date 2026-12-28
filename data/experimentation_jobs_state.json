@@ -1,8 +1,9 @@
 {
-  "request_date_utc": "2026-12-27",
+  "request_date_utc": "2026-12-28",
   "request_count": 1,
-  "query": "Data Analyst",
-  "status": "error",
-  "updated_at": "2026-12-27T11:13:51+00:00",
-  "error_type": "URLError"
+  "query": "Product Analyst",
+  "status": "success",
+  "updated_at": "2026-12-28T13:08:22+00:00",
+  "listing_count": 11,
+  "accepted_results": 3
 }
