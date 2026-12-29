@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T13:08:22+00:00",
+  "updated_at": "2026-12-29T12:34:53+00:00",
   "jobs": [
     {
       "title": "Senior Data Analyst (Engineer)",
@@ -165,9 +165,9 @@
       "date_posted": "2026-12-04",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-25",
-      "experimentation_query_date": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "freshness": "Experimentation Jobs refresh 2026-12-29",
+      "experimentation_query_date": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     {
       "title": "Data Analyst – Marketing Data Analytics",
@@ -179,9 +179,9 @@
       "date_posted": "2026-12-04",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-25",
-      "experimentation_query_date": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "freshness": "Experimentation Jobs refresh 2026-12-29",
+      "experimentation_query_date": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     {
       "title": "Senior CRO & Funnel Marketing Manager",
@@ -235,9 +235,9 @@
       "date_posted": "2026-12-12",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-26",
-      "experimentation_query_date": "2026-12-26",
-      "last_seen": "2026-12-26"
+      "freshness": "Experimentation Jobs refresh 2026-12-29",
+      "experimentation_query_date": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     {
       "title": "E-Commerce Consultant / Conversion Rate Optimierung & Datenanalyst (m/w/d)",
@@ -263,9 +263,9 @@
       "date_posted": "2026-12-21",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-26",
-      "experimentation_query_date": "2026-12-26",
-      "last_seen": "2026-12-26"
+      "freshness": "Experimentation Jobs refresh 2026-12-29",
+      "experimentation_query_date": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     {
       "title": "Data Analyst (Mensch) mit dem Schwerpunkt Go-to-Market & Insights",
@@ -277,9 +277,9 @@
       "date_posted": "2026-12-21",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-28",
-      "experimentation_query_date": "2026-12-28",
-      "last_seen": "2026-12-28"
+      "freshness": "Experimentation Jobs refresh 2026-12-29",
+      "experimentation_query_date": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     {
       "title": "Experimentation & Analytics Team Lead",
@@ -291,9 +291,9 @@
       "date_posted": "2026-12-21",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-28",
-      "experimentation_query_date": "2026-12-28",
-      "last_seen": "2026-12-28"
+      "freshness": "Experimentation Jobs refresh 2026-12-29",
+      "experimentation_query_date": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     {
       "title": "Growth Manager E-Commerce (CRO & Funnels) · Remote",
@@ -305,9 +305,9 @@
       "date_posted": "2026-12-21",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-25",
-      "experimentation_query_date": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "freshness": "Experimentation Jobs refresh 2026-12-29",
+      "experimentation_query_date": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     {
       "title": "CRO Manager E-Commerce · Remote",
@@ -319,9 +319,23 @@
       "date_posted": "2026-12-21",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-25",
-      "experimentation_query_date": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "freshness": "Experimentation Jobs refresh 2026-12-29",
+      "experimentation_query_date": "2026-12-29",
+      "last_seen": "2026-12-29"
+    },
+    {
+      "title": "Data Scientist – Recommendation",
+      "company": "ABOUT YOU",
+      "location": "Hamburg or Berlin, Germany",
+      "work_mode": "Hybrid",
+      "level": "",
+      "url": "https://experimentationjobs.com/job/about-you-data-scientist-recommendation-hamburg-or-berlin-germany/",
+      "date_posted": "2026-12-28",
+      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
+      "discovery_source": "Experimentation Jobs",
+      "freshness": "Experimentation Jobs refresh 2026-12-29",
+      "experimentation_query_date": "2026-12-29",
+      "last_seen": "2026-12-29"
     }
   ]
 }
