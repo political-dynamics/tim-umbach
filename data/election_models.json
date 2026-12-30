@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-29T12:31:37+00:00",
-    "dawum_updated_at": "2026-12-26T13:38:24+01:00",
+    "generated_at": "2026-12-30T11:39:28+00:00",
+    "dawum_updated_at": "2026-12-29T23:52:11+01:00",
     "method_version": "1.2",
     "license": {
       "Name": "ODC Open Database License",
@@ -751,71 +751,71 @@
       "election_date_iso": "2027-06-30",
       "head_title": "Minister-President",
       "seat_count": 195,
-      "poll_count": 3,
-      "latest_poll": "2026-11-15",
+      "poll_count": 4,
+      "latest_poll": "2026-12-29",
       "poll_only": {
         "parties": [
           {
             "party": "CDU",
             "color": "#282828",
-            "vote": 28.6,
-            "low": 26.9,
-            "high": 30.4,
+            "vote": 27.3,
+            "low": 25.6,
+            "high": 29.1,
             "threshold_probability": 100,
-            "seats": 63
+            "seats": 61
           },
           {
             "party": "AfD",
             "color": "#4d91c6",
-            "vote": 18.8,
-            "low": 17.2,
-            "high": 20.4,
+            "vote": 21.5,
+            "low": 19.4,
+            "high": 23.7,
             "threshold_probability": 100,
-            "seats": 42
+            "seats": 48
           },
           {
             "party": "Grüne",
             "color": "#62a654",
-            "vote": 16.7,
-            "low": 15.3,
-            "high": 18.0,
+            "vote": 17.3,
+            "low": 15.8,
+            "high": 18.6,
             "threshold_probability": 100,
-            "seats": 37
+            "seats": 38
           },
           {
             "party": "SPD",
             "color": "#d64b4b",
-            "vote": 16.0,
-            "low": 14.6,
-            "high": 17.5,
+            "vote": 14.8,
+            "low": 13.4,
+            "high": 16.3,
             "threshold_probability": 100,
-            "seats": 36
+            "seats": 33
           },
           {
             "party": "Linke",
             "color": "#a44d8c",
-            "vote": 7.7,
-            "low": 6.3,
-            "high": 9.2,
-            "threshold_probability": 100,
-            "seats": 17
+            "vote": 7.0,
+            "low": 5.7,
+            "high": 8.5,
+            "threshold_probability": 98,
+            "seats": 15
           },
           {
             "party": "Sonstige",
             "color": "#aaa19b",
             "vote": 5.8,
-            "low": 4.5,
-            "high": 7.2,
-            "threshold_probability": 75,
+            "low": 4.6,
+            "high": 7.3,
+            "threshold_probability": 78,
             "seats": 0
           },
           {
             "party": "FDP",
             "color": "#e9bf35",
-            "vote": 3.3,
-            "low": 2.0,
-            "high": 4.9,
-            "threshold_probability": 9,
+            "vote": 3.1,
+            "low": 1.8,
+            "high": 4.7,
+            "threshold_probability": 7,
             "seats": 0
           },
           {
@@ -836,11 +836,11 @@
               "Grüne"
             ],
             "tolerated_by": [],
-            "majority_probability": 72,
-            "seat_share": 51.3,
+            "majority_probability": 57,
+            "seat_share": 50.8,
             "missing_parties": [],
             "formation_prior": 90.0,
-            "formation_probability": 34.8,
+            "formation_probability": 37.4,
             "party_colors": [
               "#282828",
               "#62a654"
@@ -855,10 +855,10 @@
             ],
             "tolerated_by": [],
             "majority_probability": 100,
-            "seat_share": 69.7,
+            "seat_share": 67.7,
             "missing_parties": [],
             "formation_prior": 48.0,
-            "formation_probability": 23.2,
+            "formation_probability": 31.3,
             "party_colors": [
               "#282828",
               "#d64b4b",
@@ -872,11 +872,11 @@
               "SPD"
             ],
             "tolerated_by": [],
-            "majority_probability": 60,
-            "seat_share": 50.8,
+            "majority_probability": 11,
+            "seat_share": 48.2,
             "missing_parties": [],
             "formation_prior": 72.0,
-            "formation_probability": 23.1,
+            "formation_probability": 5.9,
             "party_colors": [
               "#282828",
               "#d64b4b"
@@ -890,11 +890,11 @@
             "tolerated_by": [
               "CDU"
             ],
-            "majority_probability": 94,
-            "seat_share": 53.8,
+            "majority_probability": 98,
+            "seat_share": 55.9,
             "missing_parties": [],
             "formation_prior": 3.1,
-            "formation_probability": 1.6,
+            "formation_probability": 2.2,
             "party_colors": [
               "#4d91c6"
             ]
@@ -908,10 +908,10 @@
             ],
             "tolerated_by": [],
             "majority_probability": 0,
-            "seat_share": 46.2,
+            "seat_share": 44.1,
             "missing_parties": [],
             "formation_prior": 26.0,
-            "formation_probability": 0.1,
+            "formation_probability": 0.0,
             "party_colors": [
               "#d64b4b",
               "#62a654",
@@ -927,7 +927,7 @@
             ],
             "tolerated_by": [],
             "majority_probability": 0,
-            "seat_share": 37.4,
+            "seat_share": 36.4,
             "missing_parties": [
               "FDP"
             ],
@@ -948,7 +948,7 @@
               "BSW"
             ],
             "majority_probability": 0,
-            "seat_share": 21.5,
+            "seat_share": 24.6,
             "missing_parties": [
               "BSW"
             ],
@@ -967,7 +967,7 @@
               "FDP"
             ],
             "majority_probability": 0,
-            "seat_share": 21.5,
+            "seat_share": 24.6,
             "missing_parties": [
               "FDP"
             ],
@@ -987,7 +987,7 @@
               "CDU"
             ],
             "majority_probability": 0,
-            "seat_share": 53.8,
+            "seat_share": 55.9,
             "missing_parties": [
               "BSW"
             ],
@@ -1007,7 +1007,7 @@
               "FDP"
             ],
             "majority_probability": 0,
-            "seat_share": 21.5,
+            "seat_share": 24.6,
             "missing_parties": [
               "BSW",
               "FDP"
@@ -1028,7 +1028,7 @@
               "FDP"
             ],
             "majority_probability": 0,
-            "seat_share": 53.8,
+            "seat_share": 55.9,
             "missing_parties": [
               "FDP"
             ],
@@ -1049,7 +1049,7 @@
               "FDP"
             ],
             "majority_probability": 0,
-            "seat_share": 53.8,
+            "seat_share": 55.9,
             "missing_parties": [
               "BSW",
               "FDP"
@@ -1065,7 +1065,7 @@
           {
             "name": "Hendrik Wüst",
             "party": "CDU",
-            "probability": 81,
+            "probability": 75,
             "color": "#282828",
             "source_status": "brave_verified",
             "source_url": "https://bundestagwahlumfrage.de/analyse/nrw-landtagswahl-2027-analyse-afd-wuest/",
@@ -1093,71 +1093,71 @@
             "source_checked_at": "2026-12-27T11:09:23+00:00"
           }
         ],
-        "unresolved_probability": 17
+        "unresolved_probability": 23
       },
       "economy": {
         "parties": [
           {
             "party": "CDU",
             "color": "#282828",
-            "vote": 29.0,
-            "low": 27.2,
-            "high": 30.9,
+            "vote": 27.8,
+            "low": 26.0,
+            "high": 29.6,
             "threshold_probability": 100,
-            "seats": 64
+            "seats": 61
           },
           {
             "party": "AfD",
             "color": "#4d91c6",
-            "vote": 18.7,
-            "low": 17.1,
-            "high": 20.4,
+            "vote": 21.5,
+            "low": 19.2,
+            "high": 23.7,
             "threshold_probability": 100,
-            "seats": 41
+            "seats": 47
           },
           {
             "party": "Grüne",
             "color": "#62a654",
-            "vote": 16.9,
-            "low": 15.5,
-            "high": 18.3,
+            "vote": 17.5,
+            "low": 16.1,
+            "high": 18.9,
             "threshold_probability": 100,
-            "seats": 37
+            "seats": 39
           },
           {
             "party": "SPD",
             "color": "#d64b4b",
-            "vote": 16.0,
-            "low": 14.5,
-            "high": 17.4,
+            "vote": 14.8,
+            "low": 13.3,
+            "high": 16.2,
             "threshold_probability": 100,
-            "seats": 36
+            "seats": 33
           },
           {
             "party": "Linke",
             "color": "#a44d8c",
-            "vote": 7.6,
-            "low": 6.1,
-            "high": 9.1,
-            "threshold_probability": 99,
-            "seats": 17
+            "vote": 6.9,
+            "low": 5.4,
+            "high": 8.4,
+            "threshold_probability": 96,
+            "seats": 15
           },
           {
             "party": "Sonstige",
             "color": "#aaa19b",
-            "vote": 5.7,
-            "low": 4.3,
-            "high": 7.1,
-            "threshold_probability": 73,
+            "vote": 5.8,
+            "low": 4.4,
+            "high": 7.2,
+            "threshold_probability": 76,
             "seats": 0
           },
           {
             "party": "FDP",
             "color": "#e9bf35",
-            "vote": 3.1,
-            "low": 1.7,
-            "high": 4.6,
-            "threshold_probability": 5,
+            "vote": 2.9,
+            "low": 1.5,
+            "high": 4.4,
+            "threshold_probability": 3,
             "seats": 0
           },
           {
@@ -1165,7 +1165,7 @@
             "color": "#7d365f",
             "vote": 2.9,
             "low": 1.4,
-            "high": 4.4,
+            "high": 4.3,
             "threshold_probability": 3,
             "seats": 0
           }
@@ -1178,31 +1178,14 @@
               "Grüne"
             ],
             "tolerated_by": [],
-            "majority_probability": 84,
-            "seat_share": 51.8,
+            "majority_probability": 71,
+            "seat_share": 51.3,
             "missing_parties": [],
             "formation_prior": 90.0,
-            "formation_probability": 37.2,
+            "formation_probability": 41.8,
             "party_colors": [
               "#282828",
               "#62a654"
-            ]
-          },
-          {
-            "name": "Grand coalition",
-            "parties": [
-              "CDU",
-              "SPD"
-            ],
-            "tolerated_by": [],
-            "majority_probability": 68,
-            "seat_share": 51.3,
-            "missing_parties": [],
-            "formation_prior": 72.0,
-            "formation_probability": 24.1,
-            "party_colors": [
-              "#282828",
-              "#d64b4b"
             ]
           },
           {
@@ -1214,14 +1197,31 @@
             ],
             "tolerated_by": [],
             "majority_probability": 100,
-            "seat_share": 70.3,
+            "seat_share": 68.2,
             "missing_parties": [],
             "formation_prior": 48.0,
-            "formation_probability": 21.3,
+            "formation_probability": 28.2,
             "party_colors": [
               "#282828",
               "#d64b4b",
               "#62a654"
+            ]
+          },
+          {
+            "name": "Grand coalition",
+            "parties": [
+              "CDU",
+              "SPD"
+            ],
+            "tolerated_by": [],
+            "majority_probability": 15,
+            "seat_share": 48.2,
+            "missing_parties": [],
+            "formation_prior": 72.0,
+            "formation_probability": 7.1,
+            "party_colors": [
+              "#282828",
+              "#d64b4b"
             ]
           },
           {
@@ -1232,11 +1232,11 @@
             "tolerated_by": [
               "CDU"
             ],
-            "majority_probability": 97,
-            "seat_share": 53.8,
+            "majority_probability": 99,
+            "seat_share": 55.4,
             "missing_parties": [],
             "formation_prior": 3.1,
-            "formation_probability": 1.5,
+            "formation_probability": 2.0,
             "party_colors": [
               "#4d91c6"
             ]
@@ -1250,10 +1250,10 @@
             ],
             "tolerated_by": [],
             "majority_probability": 0,
-            "seat_share": 46.2,
+            "seat_share": 44.6,
             "missing_parties": [],
             "formation_prior": 26.0,
-            "formation_probability": 0.1,
+            "formation_probability": 0.0,
             "party_colors": [
               "#d64b4b",
               "#62a654",
@@ -1269,7 +1269,7 @@
             ],
             "tolerated_by": [],
             "majority_probability": 0,
-            "seat_share": 37.4,
+            "seat_share": 36.9,
             "missing_parties": [
               "FDP"
             ],
@@ -1290,7 +1290,7 @@
               "BSW"
             ],
             "majority_probability": 0,
-            "seat_share": 21.0,
+            "seat_share": 24.1,
             "missing_parties": [
               "BSW"
             ],
@@ -1309,7 +1309,7 @@
               "FDP"
             ],
             "majority_probability": 0,
-            "seat_share": 21.0,
+            "seat_share": 24.1,
             "missing_parties": [
               "FDP"
             ],
@@ -1329,7 +1329,7 @@
               "CDU"
             ],
             "majority_probability": 0,
-            "seat_share": 53.8,
+            "seat_share": 55.4,
             "missing_parties": [
               "BSW"
             ],
@@ -1349,7 +1349,7 @@
               "FDP"
             ],
             "majority_probability": 0,
-            "seat_share": 21.0,
+            "seat_share": 24.1,
             "missing_parties": [
               "BSW",
               "FDP"
@@ -1370,7 +1370,7 @@
               "FDP"
             ],
             "majority_probability": 0,
-            "seat_share": 53.8,
+            "seat_share": 55.4,
             "missing_parties": [
               "FDP"
             ],
@@ -1391,7 +1391,7 @@
               "FDP"
             ],
             "majority_probability": 0,
-            "seat_share": 53.8,
+            "seat_share": 55.4,
             "missing_parties": [
               "BSW",
               "FDP"
@@ -1407,7 +1407,7 @@
           {
             "name": "Hendrik Wüst",
             "party": "CDU",
-            "probability": 83,
+            "probability": 77,
             "color": "#282828",
             "source_status": "brave_verified",
             "source_url": "https://bundestagwahlumfrage.de/analyse/nrw-landtagswahl-2027-analyse-afd-wuest/",
@@ -1435,7 +1435,7 @@
             "source_checked_at": "2026-12-27T11:09:23+00:00"
           }
         ],
-        "unresolved_probability": 16
+        "unresolved_probability": 21
       }
     },
     "schleswig-holstein": {

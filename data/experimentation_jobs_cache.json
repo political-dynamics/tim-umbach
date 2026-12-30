@@ -1,34 +1,6 @@
 {
-  "updated_at": "2026-12-29T12:34:53+00:00",
+  "updated_at": "2026-12-30T11:42:33+00:00",
   "jobs": [
-    {
-      "title": "Senior Data Analyst (Engineer)",
-      "company": "Adjoe",
-      "location": "Hamburg, Germany",
-      "work_mode": "Hybrid",
-      "level": "",
-      "url": "https://experimentationjobs.com/job/adjoe-senior-data-analyst-engineer-hamburg-germany/",
-      "date_posted": "2026-08-05",
-      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
-      "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-10-30",
-      "experimentation_query_date": "2026-10-30",
-      "last_seen": "2026-10-30"
-    },
-    {
-      "title": "E-Commerce Consultant / CRO & Datenanalyst:in (m/w/d)",
-      "company": "tante-e",
-      "location": "Germany (Remote)",
-      "work_mode": "Remote",
-      "level": "",
-      "url": "https://experimentationjobs.com/job/tante-e-e-commerce-consultant-cro-datenanalystin-mwd-germany-remote/",
-      "date_posted": "2026-08-21",
-      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
-      "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-10-30",
-      "experimentation_query_date": "2026-10-30",
-      "last_seen": "2026-10-30"
-    },
     {
       "title": "Senior Data Analyst – Experimentation & A/B Testing",
       "company": "adjoe",
@@ -42,48 +14,6 @@
       "freshness": "Experimentation Jobs refresh 2026-11-14",
       "experimentation_query_date": "2026-11-14",
       "last_seen": "2026-11-14"
-    },
-    {
-      "title": "Data Analyst – Everyday Banking",
-      "company": "N26",
-      "location": "Berlin, Germany",
-      "work_mode": "Remote",
-      "level": "",
-      "url": "https://experimentationjobs.com/job/n26-data-analyst-everyday-banking-berlin-germany/",
-      "date_posted": "2026-09-20",
-      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
-      "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-10-30",
-      "experimentation_query_date": "2026-10-30",
-      "last_seen": "2026-10-30"
-    },
-    {
-      "title": "Fullstack Shopify Entwickler*in (m/w/d) – Schwerpunkt A/B-Testing & CRO – Remote",
-      "company": "Naturtreu",
-      "location": "Germany (Remote)",
-      "work_mode": "Remote",
-      "level": "",
-      "url": "https://experimentationjobs.com/job/naturtreu-fullstack-shopify-entwicklerin-mwd-schwerpunkt-ab-testing-cro-remote/",
-      "date_posted": "2026-09-28",
-      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
-      "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-10-30",
-      "experimentation_query_date": "2026-10-30",
-      "last_seen": "2026-10-30"
-    },
-    {
-      "title": "Data Analyst, ML & Experimentation",
-      "company": "Adjoe",
-      "location": "Hamburg, Germany",
-      "work_mode": "Hybrid",
-      "level": "",
-      "url": "https://experimentationjobs.com/job/adjoe-data-analyst-ml-experimentation-hamburg-germany/",
-      "date_posted": "2026-10-11",
-      "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
-      "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-10-30",
-      "experimentation_query_date": "2026-10-30",
-      "last_seen": "2026-10-30"
     },
     {
       "title": "Marketing & Growth Data Analyst",
@@ -235,9 +165,9 @@
       "date_posted": "2026-12-12",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-29",
-      "experimentation_query_date": "2026-12-29",
-      "last_seen": "2026-12-29"
+      "freshness": "Experimentation Jobs refresh 2026-12-30",
+      "experimentation_query_date": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     {
       "title": "E-Commerce Consultant / Conversion Rate Optimierung & Datenanalyst (m/w/d)",
@@ -263,9 +193,9 @@
       "date_posted": "2026-12-21",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-29",
-      "experimentation_query_date": "2026-12-29",
-      "last_seen": "2026-12-29"
+      "freshness": "Experimentation Jobs refresh 2026-12-30",
+      "experimentation_query_date": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     {
       "title": "Data Analyst (Mensch) mit dem Schwerpunkt Go-to-Market & Insights",
@@ -333,9 +263,9 @@
       "date_posted": "2026-12-28",
       "description": "Experimentation or product-analytics role discovered on Experimentation Jobs. Open the original listing to validate the full requirements and remote-work eligibility.",
       "discovery_source": "Experimentation Jobs",
-      "freshness": "Experimentation Jobs refresh 2026-12-29",
-      "experimentation_query_date": "2026-12-29",
-      "last_seen": "2026-12-29"
+      "freshness": "Experimentation Jobs refresh 2026-12-30",
+      "experimentation_query_date": "2026-12-30",
+      "last_seen": "2026-12-30"
     }
   ]
 }
