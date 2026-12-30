@@ -22,6 +22,8 @@ def offline_html(page):
         return f'href="{href}"'
 
     html = (ROOT / page).read_text(encoding="utf-8")
+    # Keep analytics and its consent prompt out of the offline guide.
+    html = "".join(line for line in html.splitlines(keepends=True) if "assets/analytics." not in line)
     return re.sub(r'href="([^"]+)"', rewrite, html).encode()
 
 

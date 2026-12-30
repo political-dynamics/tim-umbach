@@ -287,3 +287,20 @@ python3 -m unittest discover -s tests -p test_workbench.py
 ```
 
 Rebuild the ZIP after editing either Workbench page, its assets or downloads. Review the script diff and the guide together before publishing. The checksum list detects download errors. It does not authenticate the publisher.
+
+## Google Analytics
+
+All nine HTML pages load `assets/analytics.js`. The Google tag loads only
+after opt-in. The footer reopens the choice. See the analytics section of
+`impressum.html` for the visitor notice.
+
+In GA4 Traffic acquisition, filter session source / medium to `cv / pdf`.
+The session campaign is `cv_en` or `cv_de`. Session manual ad content
+distinguishes `website`, `contact` and `portfolio`. Preserve these six URLs when
+replacing the public PDFs. For other external links, `?ref=newsletter`
+sets a referral source if there is no utm_source. Use generic labels only.
+
+The `cv_click` event records `cv_language` and `cv_action` (open or download).
+The `contact_click` event records `method` (email, contact_page or a profile
+domain). Register these parameters as event-scoped custom dimensions in
+GA4 for reporting. Clicks do not confirm a completed download or sent email.
